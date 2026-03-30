@@ -1,0 +1,114 @@
+/* Bebas Neue (titres) */
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('../assets/font/Bebas_Neue/BebasNeue-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* Cormorant Garamond (variable) */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/font/Cormorant_Garamond/CormorantGaramond-VariableFont_wght.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: normal;
+}
+
+/* DM Sans (variable) */
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../assets/font/DM_Sans/DMSans-VariableFont_opsz\,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+:root {
+    /* Palette de couleur utilisé : https://octet.design/colors/palette/black-background-color-palette-1731321338/ */
+    --color-cursed-black: #131313;
+    --color-nero: #262625;
+    --color-private-black: #4b4a48;
+    --color-steel-wool: #777674;
+    --color-rainy-grey: #a4a4a4;
+    /* Palette jaune utilisé : https://www.figma.com/colors/dark-yellow/ */
+    --color-dark-yellow: #453306;
+    --color-mid-dark-yellow: #6E5415;
+    --color-yellow: #EBBE4D;
+    --color-or: #BA8E23;
+
+    /* Palette texte */
+    --color-main-text: #EAEAEA;
+    /* ou #F1F1F1 */
+    --color-secondary-text: #CFCFCF;
+    --color-secondary-text2: #BDBDBD;
+    --color-extra-text: #FFF4CC;
+    /* ou #FFEFD5 */
+
+    --font-sensationnel: 'Bebas Neue', sans-serif; /* pour titre */
+    --font-main: 'Cormorant Garamond', serif; /* pour texte courant */
+    --font-secondary: 'DM Sans', sans-serif; /* pour texte secondaire */
+
+    --transition-second: 300ms;
+    --transition-type: ease-out;
+
+    --shadow-gold: 0 0 40px rgba(201, 168, 76, 0.25);
+
+    /* A utiliser pour les padding des éléments, les gap des flex... */
+    --espacement-petit: 15px;
+    --espacement-normal: 25px;
+
+    --text-size-big-big: 2em;
+    --text-size-big: 1.5em;
+    --text-size-main-big: 1.1em;
+    --text-size-main: 1em;
+    --text-size-main-little: 0.9em;
+    --text-size-little: 0.7em;
+    
+    --text-bold: 700;
+    --text-main: normal;
+    --text-thin: 300;
+
+    --border-radius: 5px;
+
+    --main-padding: 350px;
+}
+
+main {
+    padding: 0px var(--main-padding);
+    background: var(--color-cursed-black);
+    font-family: var(--font-main);
+    color: var(--color-main-text);
+}
+/* CLASSES GENERIQUES */
+.text-c-yellow {
+    color: var(--color-yellow);
+}
+
+/* BOUTONS */
+.btn {
+    padding: var(--espacement-petit) var(--espacement-normal);
+    border-radius: var(--border-radius);
+    font-size: var(--text-size-main);
+    font-family: var(--font-secondary);
+    text-transform: uppercase;
+    font-weight: var(--text-bold);
+    text-decoration: none;
+}
+.main-btn {
+    background: var(--color-yellow);
+    color: var(--color-cursed-black);
+    transition: background var(--transition-second) var(--transition-type);
+}
+.main-btn:hover, .main-btn:focus {
+    background: var(--color-extra-text);
+    box-shadow: var(--shadow-gold);
+}
+.secondary-btn {
+    background: transparent;
+    color: var(--color-main-text);
+    border: solid 1px var(--color-main-text);
+    transition: border var(--transition-second) var(--transition-type), color var(--transition-second) var(--transition-type);
+}
+.secondary-btn:hover, .secondary-btn:focus {
+    color: var(--color-yellow);
+    border: solid 1px var(--color-yellow);
+}

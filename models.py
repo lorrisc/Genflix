@@ -1,6 +1,7 @@
 import hashlib
 import secrets
 from extensions import db
+from sqlalchemy import JSON
 
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -31,7 +32,12 @@ class Viewed(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
     film = db.Column(db.String(80), nullable=True)
     series = db.Column(db.String(80), nullable=True)
-    genre = db.Column(db.ARRAY(db.String(80)), nullable=True)
+
+    # Attention db.ARRAY ne marchait pas quand j'ai démarré app.py (Lorris)
+    # Encore en développement ? Testé ? J'ai donc modifié pour JSON pour le moment
+    # Modifié pour que ça marche de mon côté, aux dev backend de prendre une décision
+    # genre = db.Column(db.ARRAY(db.String(80)), nullable=True)
+    genre = db.Column(JSON)
     rate = db.Column(db.Integer, nullable=True)
     user = db.relationship("User", backref="viewed")
 

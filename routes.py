@@ -1,7 +1,4 @@
 import os
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 
 from flask import Blueprint, request, session, g, send_file
 from werkzeug.security import generate_password_hash, check_password_hash

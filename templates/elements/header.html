@@ -1,0 +1,32 @@
+<header>
+    <h1><a href="/">Genflix</a></h1>
+
+    <div id="headerNav">
+        <nav>
+            {% if page == "home" %}
+            <ul>
+                <li>
+                    <a href="#featureContainer">Fonctionnalités</a>
+                </li>
+                <li>
+                    <a href="#top10Container">Top 10</a>
+                </li>
+                <li>
+                    <a href="#fonctionnementContainer">L'algorithme</a>
+                </li>
+                <li>
+                    <a href="#ctaContainer">Allons-y...</a>
+                </li>
+            </ul>
+            {% endif %}
+        </nav>
+    </div>
+    
+    <div id="headerBtns">
+        {% if page == "home" %}
+        <a href="/login" class="btn secondary-btn">se connecter</a>
+        <a href="/register" class="btn main-btn">Commencer l'aventure</a>
+        {% endif %}
+    </div>
+
+</header>

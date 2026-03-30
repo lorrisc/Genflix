@@ -1,0 +1,50 @@
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--espacement-petit) var(--main-padding);
+    background: var(--color-cursed-black);
+    box-sizing: border-box;
+}
+
+header a {
+    text-decoration: none;
+}
+
+/* Titre */
+header h1 {
+    font-size: var(--text-size-big);
+    font-weight: var(--text-bold);
+    letter-spacing: 2px;
+}
+header h1 a {
+    color: var(--color-yellow);
+    font-family: var(--font-sensationnel);
+}
+
+/* Barre de navigation */
+#headerNav ul{
+    display: flex;
+    align-items: center;
+    gap: var(--espacement-normal);
+}
+#headerNav  ul a{
+    color: var(--color-secondary-text);
+    font-family: var(--font-secondary);
+    transition: color var(--transition-second) var(--transition-type);
+    font-size: var(--text-size-main-little);
+}
+#headerNav  ul a:hover, #headerNav  ul a:focus{
+    color: var(--color-secondary-text2);
+}
+
+/* Boutons à droite */
+#headerBtns {
+    display: flex;
+    align-items: center;
+    gap: var(--espacement-normal);
+}
