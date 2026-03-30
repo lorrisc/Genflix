@@ -6,7 +6,6 @@ class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
     password_hash = db.Column(db.String(255), nullable=False)
-    genre = db.Column(db.ARRAY(db.String(80)), nullable=True)
 
     @classmethod
     def get_by_username(cls, username):
@@ -27,20 +26,25 @@ class User(db.Model):
             db.session.commit()
         return user
 
-class viewed(db.Model):
+class Viewed(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
-    film = db.Column(db.String(80), nullable=False)
-    series = db.Column(db.String(80), nullable=False)
+    film = db.Column(db.String(80), nullable=True)
+    series = db.Column(db.String(80), nullable=True)
+    genre = db.Column(db.ARRAY(db.String(80)), nullable=True)
+    rate = db.Column(db.Integer, nullable=True)
+    user = db.relationship("User", backref="viewed")
 
     @classmethod
-    def manage_viewed(cls, user_id, film, series):
+    def manage_viewed(cls, user_id, film, series, genre, rate=None):
         viewed_entry = cls.query.filter_by(user_id=user_id).first()
         if viewed_entry:
             viewed_entry.film = film
             viewed_entry.series = series
+            viewed_entry.genre = genre
+            viewed_entry.rate = rate
         else:
-            viewed_entry = cls(user_id=user_id, film=film, series=series)
+            viewed_entry = cls(user_id=user_id, film=film, series=series, genre=genre, rate=rate)
             db.session.add(viewed_entry)
         db.session.commit()
         return viewed_entry

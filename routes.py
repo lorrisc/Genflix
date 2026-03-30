@@ -7,7 +7,7 @@ from flask import Blueprint, request, session, g, send_file
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from extensions import db
-from models import User, ApiKey
+from models import User, Viewed
 
 from google import genai
 from dotenv import load_dotenv
@@ -35,30 +35,6 @@ def login_required(f):
     wrapper.__name__ = f.__name__
     return wrapper
 
-
-def auth_required(f):
-    def wrapper(*args, **kwargs):
-        user = None
-
-        if "user" in session:
-            user = User.get_by_username(session["user"])
-
-        if user is None:
-            api_key_header = request.headers.get("X-API-Key")
-            if api_key_header is not None:
-                api_key = ApiKey.get_by_key(api_key_header)
-                if api_key is not None:
-                    user = api_key.user
-
-        if user is None:
-            return {"error": "non autorisé"}, 401
-
-        g.user = user
-        return f(*args, **kwargs)
-
-    wrapper.__name__ = f.__name__
-    return wrapper
-
 class recommandation(BaseModel):
     films: List[str] = Field(description="Liste de films recommandé selon les données de l'utilisateur")
     series: List[str] = Field(description="Liste de séries recommandé selon les données de l'utilisateur")
@@ -68,14 +44,14 @@ def build_prompt(user):
     Tu es un expert en recommandation de films et séries. En te basant sur les données suivantes de l'utilisateur, recommande lui 5 films et 5 séries qu'il pourrait aimer.
     """
 
-    if user.favoris_films:
-        prompt += f"Films favoris de l'utilisateur: {', '.join(user.favoris_films)}\n"
+    if user.viewed:
+        prompt += f"Films favoris de l'utilisateur: {', '.join([v.film for v in user.viewed if v.film])}\n"
 
-    if user.favoris_series:
-        prompt += f"Séries favorites de l'utilisateur: {', '.join(user.favoris_series)}\n"
+    if user.viewed:
+        prompt += f"Séries favorites de l'utilisateur: {', '.join([v.series for v in user.viewed if v.series])}\n"
 
-    if user.genres_preferees:
-        prompt += f"Genres préférés de l'utilisateur: {', '.join(user.genres_preferees)}\n"
+    if user.genre:
+        prompt += f"Genres préférés de l'utilisateur: {', '.join(user.genre)}\n"
 
     return prompt
 
@@ -133,10 +109,39 @@ def logout():
     return {"ok": True}
 
 @api.route("/api/recommandation", methods=["POST"])
-@auth_required
-def recommandation():
+@login_required
+def recommandation_():
     data = request.get_json() or {}
     user_id = g.user.id
 
 
-    return 
+    return
+
+@api.route("/addviewed", methods=["POST"])
+@login_required
+def add_viewed():
+    data = request.get_json() or {}
+    user_id = g.user.id
+    if(data.get("type") == "film"):
+        film = data.get("name", "").strip()
+        series = None
+    else:        
+        series = data.get("name", "").strip()
+        film = None
+    genre = data.get("genre", "").strip()
+    rate = data.get("rate", 0)
+
+    viewed_entry = Viewed.manage_viewed(user_id, film, series, genre, rate)
+    return {"ok": True}
+
+@api.route("/api/search", methods=["GET"])
+def search():
+    query = request.args.get("query", "").strip()
+    if not query:
+        return {"error": "Query parameter is required"}, 400
+
+    results = {
+        "films": [f"Film {i} - {query}" for i in range(1, 6)],
+        "series": [f"Série {i} - {query}" for i in range(1, 6)]
+    }
+    return results
