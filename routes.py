@@ -1,0 +1,142 @@
+import os
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+from flask import Blueprint, request, session, g, send_file
+from werkzeug.security import generate_password_hash, check_password_hash
+
+from extensions import db
+from models import User, ApiKey
+
+from google import genai
+from dotenv import load_dotenv
+from pydantic import BaseModel, Field
+from typing import List, Optional
+
+load_dotenv()
+
+api = Blueprint("api", __name__)
+
+
+def login_required(f):
+    def wrapper(*args, **kwargs):
+        if "user" not in session:
+            return {"error": "non autorisé"}, 401
+
+        user = User.get_by_username(session["user"])
+        if user is None:
+            session.clear()
+            return {"error": "non autorisé"}, 401
+
+        g.user = user
+        return f(*args, **kwargs)
+
+    wrapper.__name__ = f.__name__
+    return wrapper
+
+
+def auth_required(f):
+    def wrapper(*args, **kwargs):
+        user = None
+
+        if "user" in session:
+            user = User.get_by_username(session["user"])
+
+        if user is None:
+            api_key_header = request.headers.get("X-API-Key")
+            if api_key_header is not None:
+                api_key = ApiKey.get_by_key(api_key_header)
+                if api_key is not None:
+                    user = api_key.user
+
+        if user is None:
+            return {"error": "non autorisé"}, 401
+
+        g.user = user
+        return f(*args, **kwargs)
+
+    wrapper.__name__ = f.__name__
+    return wrapper
+
+class recommandation(BaseModel):
+    films: List[str] = Field(description="Liste de films recommandé selon les données de l'utilisateur")
+    series: List[str] = Field(description="Liste de séries recommandé selon les données de l'utilisateur")
+
+def build_prompt(user):
+    prompt = """
+    Tu es un expert en recommandation de films et séries. En te basant sur les données suivantes de l'utilisateur, recommande lui 5 films et 5 séries qu'il pourrait aimer.
+    """
+
+    if user.favoris_films:
+        prompt += f"Films favoris de l'utilisateur: {', '.join(user.favoris_films)}\n"
+
+    if user.favoris_series:
+        prompt += f"Séries favorites de l'utilisateur: {', '.join(user.favoris_series)}\n"
+
+    if user.genres_preferees:
+        prompt += f"Genres préférés de l'utilisateur: {', '.join(user.genres_preferees)}\n"
+
+    return prompt
+
+def call_gemini(user):
+    API_KEY = os.getenv("API_KEY")
+    client = genai.Client(vertexai=True, api_key=API_KEY)
+
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=build_prompt(user),
+        config={
+            "response_mime_type": "application/json",
+            "response_json_schema": recommandation.model_json_schema(),
+        }
+    )
+    return recommandation.model_validate(response.text)
+
+
+@api.route("/api/register", methods=["POST"])
+def register():
+    data = request.get_json() or {}
+    username = data.get("username", "").strip()
+    password = data.get("password", "").strip()
+
+    if not username or not password:
+        return {"error": "Champs requis"}, 400
+
+    if User.get_by_username(username) is not None:
+        return {"error": "Nom d'utilisateur déjà utilisé"}, 400
+
+    User.add_user(username, generate_password_hash(password))
+    session["user"] = username
+    return {"ok": True}
+
+
+@api.route("/api/login", methods=["POST"])
+def login():
+    data = request.get_json() or {}
+    username = data.get("username", "").strip()
+    password = data.get("password", "").strip()
+
+    user = User.get_by_username(username)
+
+    if user is None or not check_password_hash(user.password_hash, password):
+        return {"error": "Identifiants invalides"}, 401
+
+    session["user"] = username
+    return {"ok": True}
+
+
+@api.route("/api/logout", methods=["GET"])
+@login_required
+def logout():
+    session.clear()
+    return {"ok": True}
+
+@api.route("/api/recommandation", methods=["POST"])
+@auth_required
+def recommandation():
+    data = request.get_json() or {}
+    user_id = g.user.id
+
+
+    return 
