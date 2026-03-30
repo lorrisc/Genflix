@@ -54,7 +54,7 @@ def build_prompt(user):
 
 def call_gemini(user):
     API_KEY = os.getenv("API_KEY")
-    client = genai.Client(vertexai=True, api_key=API_KEY)
+    client = genai.Client(api_key=API_KEY)
 
     response = client.models.generate_content(
         model="gemini-2.5-flash",
@@ -64,7 +64,7 @@ def call_gemini(user):
             "response_json_schema": recommandation.model_json_schema(),
         }
     )
-    return recommandation.model_validate(response.text)
+    return recommandation.model_validate_json(response.text)
 
 
 @api.route("/api/register", methods=["POST"])
@@ -109,10 +109,8 @@ def logout():
 @login_required
 def recommandation_():
     data = request.get_json() or {}
-    user_id = g.user.id
 
-
-    return
+    return call_gemini(user=g.user).model_dump()
 
 @api.route("/addviewed", methods=["POST"])
 @login_required
@@ -125,10 +123,16 @@ def add_viewed():
     else:        
         series = data.get("name", "").strip()
         film = None
-    genre = data.get("genre", "").strip()
+    genre_or = data.get("genre", [])
+    if isinstance(genre_or, str):
+        genre = [g.strip() for g in genre_or.split(",") if g.strip()]
+    elif isinstance(genre_or, list):
+        genre = [str(g).strip() for g in genre_or if str(g).strip()]
+    else:
+        genre = []
     rate = data.get("rate", 0)
 
-    viewed_entry = Viewed.manage_viewed(user_id, film, series, genre, rate)
+    Viewed.add_viewed(user_id, film, series, genre, rate)
     return {"ok": True}
 
 @api.route("/api/search", methods=["GET"])

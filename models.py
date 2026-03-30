@@ -19,13 +19,17 @@ class User(db.Model):
         db.session.commit()
         return user
 
-    @classmethod
-    def update_genre(cls, user_id, genres):
-        user = cls.query.get(user_id)
-        if user:
-            user.genre = genres
-            db.session.commit()
-        return user
+    @property
+    def genre(self):
+        values =[]
+        for viewed in self.viewed:
+            origin = viewed.genre
+            it = origin if isinstance(origin, list) else [origin] if origin else []
+            for i in it:
+                i = str(i).strip()
+                if i and i not in values:
+                    values.append(i)
+        return values
 
 class Viewed(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -42,15 +46,21 @@ class Viewed(db.Model):
     user = db.relationship("User", backref="viewed")
 
     @classmethod
-    def manage_viewed(cls, user_id, film, series, genre, rate=None):
-        viewed_entry = cls.query.filter_by(user_id=user_id).first()
-        if viewed_entry:
-            viewed_entry.film = film
-            viewed_entry.series = series
-            viewed_entry.genre = genre
-            viewed_entry.rate = rate
+    def add_viewed(cls, user_id, film=None, series=None, genre=None, rate=None):
+        if not film and not series:
+            return None
+        
+        if film:
+            viewed_entry = cls.query.filter_by(user_id=user_id, film=film).first()
         else:
+            viewed_entry = cls.query.filter_by(user_id=user_id, series=series).first()
+        
+        if viewed_entry is None:
             viewed_entry = cls(user_id=user_id, film=film, series=series, genre=genre, rate=rate)
             db.session.add(viewed_entry)
+            db.session.commit()
+        else:
+            viewed_entry.genre = genre
+            viewed_entry.rate = rate
         db.session.commit()
         return viewed_entry
