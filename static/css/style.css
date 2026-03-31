@@ -41,6 +41,7 @@
     --color-mid-dark-yellow: #6E5415;
     --color-yellow: #EBBE4D;
     --color-yellow-soft: #ebbe4d46;
+    --color-yellow-ultra-soft: #ebbe4d13;
     --color-or: #BA8E23;
 
     --color-green: green;
@@ -73,6 +74,7 @@
     --shadow-red-little:0 0 10px rgba(128, 0, 0, 0.25);
 
     /* A utiliser pour les padding des éléments, les gap des flex... */
+    --espacement-extra-petit: 10px;
     --espacement-petit: 15px;
     --espacement-normal: 25px;
     --espacement-normal-large: 35px;
@@ -90,6 +92,7 @@
     --text-main: normal;
     --text-thin: 300;
 
+    --border-radius-extra-large: 50px;
     --border-radius-large: 15px;
     --border-radius: 5px;
 
@@ -164,4 +167,13 @@ main > section {
 .secondary-btn:hover, .secondary-btn:focus {
     color: var(--color-yellow);
     border: solid 1px var(--color-yellow);
+}
+
+.bulle {
+    padding: var(--espacement-extra-petit) var(--espacement-normal);
+    border-radius: var(--border-radius-extra-large);
+    border: solid 1px var(--color-yellow);
+    min-width: 100px;
+    background: var(--color-yellow-ultra-soft);
+    font-family: var(--font-secondary);
 }

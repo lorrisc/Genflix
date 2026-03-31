@@ -1,0 +1,35 @@
+#rejoignezNousContent {
+    text-align: center;
+}
+#rejoignezNousContent h2 {
+    font-size: 6rem;
+    display: flex;
+    flex-direction: column;
+    line-height: 0.8;
+}
+
+#rejoignezNousContent h2 span.normal {
+    text-transform: uppercase;
+    font-family: var(--font-sensationnel);
+    font-weight: var(--text-bold);
+}
+#rejoignezNousContent h2 span.text-c-yellow {
+    font-weight: var(--text-thin);
+    font-style: italic;
+}
+
+#rejoignezNousContent__trust {
+    display: flex;
+    gap: var(--espacement-normal);
+}
+
+#rejoignezNousContent__btns {
+    display: flex;
+    gap: var(--espacement-normal);
+}
+
+#rejoignezNousContent p {
+    font-size: var(--text-size-main);
+    color: var(--color-secondary-text);
+    width: 50%;
+}
