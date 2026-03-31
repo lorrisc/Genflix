@@ -35,6 +35,10 @@ def login_page():
 @app.route("/register", methods=["GET"])
 def register_page():
     return render_template("register.html", page="auth", auth_mode="register")
+
+@app.route("/forgot-password", methods=["GET"])
+def forgot_password_page():
+    return render_template("forgot_password.html", page="auth", auth_mode="forgot")
     
 @app.route("/legal", methods=["GET"])
 def legal():
