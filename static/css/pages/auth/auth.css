@@ -130,6 +130,20 @@
     box-shadow: var(--shadow-gold-little);
 }
 
+.authForgotLink {
+    color: var(--color-secondary-text);
+    text-decoration: none;
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+    align-self: flex-end;
+    transition: color var(--transition-second) var(--transition-type);
+}
+
+.authForgotLink:hover,
+.authForgotLink:focus {
+    color: var(--color-yellow);
+}
+
 .authForm__submit {
     width: 100%;
     text-align: center;
