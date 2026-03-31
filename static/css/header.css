@@ -9,6 +9,7 @@ header {
     padding: var(--espacement-petit) var(--main-padding);
     background: var(--color-cursed-black);
     box-sizing: border-box;
+    z-index: 100;
 }
 
 header a {

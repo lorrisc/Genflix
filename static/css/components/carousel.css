@@ -1,0 +1,57 @@
+/* Carousel récupéré sur : https://blog.logto.io/fr/animation-de-carrousel-defilement-infini-css */
+.carouselContainer {
+    position: relative;
+    overflow: clip;
+    height: 300px;
+    width: 100vw;
+}
+.carousel {
+    height: 100%;
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+
+    position: absolute;
+    width: 100vw;
+    top: 0;
+    left: 0;
+
+    > * {
+        flex: 0 0 100%;
+    }
+
+    &:hover .group {
+      animation-play-state: paused;
+    }
+}
+
+.card {
+    width: 100%;
+    border-radius: var(--border-radius-large);
+    padding: var(--espacement-normal);
+    height: 100%;
+    background: blue;
+    box-sizing: border-box;
+    min-width: 200px;
+}
+
+.group {
+    display: flex;
+    gap: var(--espacement-normal);
+    /* Ajoutez un padding à droite pour créer un espace entre la dernière et la première carte. */
+    padding-right: var(--espacement-normal);
+
+    will-change: transform; /* Nous devons être sympas avec le navigateur - lui indiquer ce que nous allons animer. */
+    animation: scrolling 40s linear infinite;
+}
+
+
+@keyframes scrolling {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}

@@ -9,6 +9,9 @@
     <link href="{{url_for('static', filename='css/style.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/home/firstContent.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/home/featuresContent.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/home/top10.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/components/carousel.css') }}" rel="stylesheet">
 </head>
 <body>
     {% include 'elements/header.html' %}
@@ -115,6 +118,150 @@ c-1168 0 -2123 -3 -2122 -7 0 -5 23 -25 50 -46 28 -21 571 -438 1207 -926 636
                     </div>
                 </div>
             </article>
+        </section>
+
+        <section id="featuresContent" class="bg-nero fl-vertical gap-large al-center">
+            <h2>Nos fonctionnalités... qui vous manquent</h2>
+            <p>Un espace centralisé pour vivre pleinement votre passion du cinéma, sans friction.</p>
+            <article id="featuresContent__cardContainer">
+                <div class="fc_cc_card">
+                    <!-- https://emojipedia.org/fr/troph%C3%A9e -->
+                    <span class="fc_cc_card_icon">🏆</span>
+                    <h3>Top 10</h3>
+                    <p>Suivez chaque semaine le classement des films les plus populaire. Ne manquez plus aucune pépite.</p>
+                </div>
+                <div class="fc_cc_card">
+                    <!-- https://emojipedia.org/fr/livres -->
+                    <span class="fc_cc_card_icon">📚</span>
+                    <h3>Ma cinémathèque</h3>
+                    <p>Retrouvez tous vos films vus en un clin d'œil. Définissez vos préférences : aimé, neutre, pas votre tasse de thé. Chaque avis enrichit votre profil.</p>
+                </div>
+                <div class="fc_cc_card">
+                    <!-- https://emojipedia.org/fr/robot -->
+                    <span class="fc_cc_card_icon">🤖</span>
+                    <h3>Recommandations IA</h3>
+                    <p>Notre algorithme apprend de vos goûts pour vous proposer les films et séries que vous allez adorer !</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="top10Content" class="fl-vertical gap-large al-center">
+            <h2>
+                <span class="normal">Le top </span>
+                <span class="text-c-yellow">10</span>
+                <span class="normal"> de la semaine</span>
+            </h2>
+            <p>Mis à jour chaque lundi. Ces films font vibrer le globe. Découvrez les avant tous le monde !</p>
+            <div class="carouselContainer">
+                <article id="top10Content__cardContainer" class="carousel">
+                    <!-- Carousel récupéré sur : https://blog.logto.io/fr/animation-de-carrousel-defilement-infini-css -->
+                    <div class="group">
+                        <div class="card">
+                            <span class="cardFilm__rank">1</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_game_of_thrones.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Game of Thrones</p>
+                        </div>
+                        <div class="card">
+                            <span class="cardFilm__rank">2</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_breaking_bad.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Breaking Bad</p>
+                        </div>
+                        <div class="card">
+                            <span class="cardFilm__rank">3</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_chernobyl.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Interstellar</p>
+                        </div>
+                        <div class="card">
+                            <span class="cardFilm__rank">4</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_game_of_thrones.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Game of Thrones</p>
+                        </div>
+                        <div class="card">
+                            <span class="cardFilm__rank">5</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_breaking_bad.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Breaking Bad</p>
+                        </div>
+                        <div class="card">
+                            <span class="cardFilm__rank">6</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_chernobyl.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Interstellar</p>
+                        </div>
+                        <div class="card">
+                            <span class="cardFilm__rank">7</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_game_of_thrones.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Game of Thrones</p>
+                        </div>
+                        <div class="card">
+                            <span class="cardFilm__rank">8</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_breaking_bad.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Breaking Bad</p>
+                        </div>
+                        <div class="card">
+                            <span class="cardFilm__rank">9</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_chernobyl.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Interstellar</p>
+                        </div>
+                        <div class="card">
+                            <span class="cardFilm__rank">10</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_chernobyl.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Interstellar</p>
+                        </div>
+                    </div>
+                    <!-- Ajoutez `aria-hidden` pour masquer les cartes dupliquées aux lecteurs d'écran. -->
+                    <div aria-hidden class="group">
+                        <div class="card">
+                            <span class="cardFilm__rank">1</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_game_of_thrones.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Game of Thrones</p>
+                        </div>
+                        <div class="card">
+                            <span class="cardFilm__rank">2</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_breaking_bad.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Breaking Bad</p>
+                        </div>
+                        <div class="card">
+                            <span class="cardFilm__rank">3</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_chernobyl.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Interstellar</p>
+                        </div>
+                        <div class="card">
+                            <span class="cardFilm__rank">4</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_game_of_thrones.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Game of Thrones</p>
+                        </div>
+                        <div class="card">
+                            <span class="cardFilm__rank">5</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_breaking_bad.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Breaking Bad</p>
+                        </div>
+                        <div class="card">
+                            <span class="cardFilm__rank">6</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_chernobyl.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Interstellar</p>
+                        </div>
+                        <div class="card">
+                            <span class="cardFilm__rank">7</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_game_of_thrones.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Game of Thrones</p>
+                        </div>
+                        <div class="card">
+                            <span class="cardFilm__rank">8</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_breaking_bad.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Breaking Bad</p>
+                        </div>
+                        <div class="card">
+                            <span class="cardFilm__rank">9</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_chernobyl.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Interstellar</p>
+                        </div>
+                        <div class="card">
+                            <span class="cardFilm__rank">10</span>
+                            <img src="{{url_for('static', filename='assets/images/affiche_chernobyl.jpg') }}" alt="Afficher du dit film">
+                            <p class="cardFilm__titre">Interstellar</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
         </section>
     </main>
 </body>
