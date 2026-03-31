@@ -1,0 +1,36 @@
+#content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espacement-large);
+    text-align: center;
+}
+main h2 {
+    font-size: 4rem;
+    display: flex;
+    flex-direction: column;
+    text-transform: uppercase;
+    font-family: var(--font-sensationnel);
+    font-weight: var(--text-bold);
+}
+main h3 {
+    font-family: var(--font-sensationnel);
+    font-weight: var(--text-bold);
+    font-size: var(--text-size-extra-big);
+    
+}
+#content > article {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacement-extra-petit);
+    width: 50%;
+}
+
+#content p {
+    color: var(--color-secondary-text);
+    font-size: var(--text-size-main-big);
+}
+
+#content a {
+    color: var(--color-yellow);
+}

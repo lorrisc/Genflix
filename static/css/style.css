@@ -110,6 +110,7 @@ main {
     font-family: var(--font-main);
     color: var(--color-main-text);
     font-size: var(--text-size-main);
+    min-height: 100vh;
 }
 
 

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGU - Genflix</title>
+
+    <link href="{{url_for('static', filename='css/reset.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/conformite/conformite.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% include 'elements/header.html' %}
+
+    <main>
+        <section id="content">
+            <h2>Conditions Générales d’Utilisation</h2>
+
+            <article>
+                <h3>Objet</h3>
+                <p>Les présentes CGU définissent les règles d’utilisation du site.</p>
+            </article>
+
+            <article>
+                <h3>Création de compte</h3>
+                <p>L’utilisateur s’engage à fournir des informations exactes.</p>
+            </article>
+
+            <article>
+                <h3>Utilisation du service</h3>
+                <p>Le site permet de :</p>
+                <p>- Suivre ses films</p>
+                <p>- Recevoir des recommandations</p>
+                <p>- Consulter des contenus</p>
+            </article>
+
+            <article>
+                <h3>Responsabilité</h3>
+                <p>L’utilisateur est responsable de l’utilisation de son compte.</p>
+            </article>
+
+            <article>
+                <h3>Suppression de compte</h3>
+                <p>L’utilisateur peut supprimer son compte à tout moment.</p>
+            </article>
+
+            <article>
+                <h3>Modification</h3>
+                <p>Les CGU peuvent être modifiées à tout moment.</p>
+            </article>
+        </section>
+    </main>
+
+    {% include 'elements/footer.html' %}
+</body>
