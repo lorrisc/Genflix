@@ -1,6 +1,8 @@
 const registerForm = document.getElementById("registerForm");
 const step1 = document.getElementById("registerStep1");
 const step2 = document.getElementById("registerStep2");
+const goStep2 = document.getElementById("goStep2");
+const backStep1 = document.getElementById("backStep1");
 
 function showStep(stepName) {
     if (stepName === "step1") {
@@ -12,22 +14,12 @@ function showStep(stepName) {
     }
 }
 
-if (registerForm && step1 && step2) {
-    registerForm.addEventListener("submit", function (event) {
-        const submitter = event.submitter;
-        if (!submitter) {
-            return;
-        }
+if (registerForm && step1 && step2 && goStep2 && backStep1) {
+    goStep2.addEventListener("click", function () {
+        showStep("step2");
+    });
 
-        if (submitter.id === "goStep2") {
-            event.preventDefault();
-            showStep("step2");
-            return;
-        }
-
-        if (submitter.id === "backStep1") {
-            event.preventDefault();
-            showStep("step1");
-        }
+    backStep1.addEventListener("click", function () {
+        showStep("step1");
     });
 }
