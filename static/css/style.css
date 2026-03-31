@@ -99,6 +99,11 @@
     --main-padding: 350px;
 }
 
+body {
+    display: flex;
+    flex-direction: column;
+}
+
 main {
     padding: 0;
     background: var(--color-cursed-black);
@@ -106,6 +111,7 @@ main {
     color: var(--color-main-text);
     font-size: var(--text-size-main);
 }
+
 
 main > section {
     padding: 100px var(--main-padding);

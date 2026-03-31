@@ -8,6 +8,7 @@
     <link href="{{url_for('static', filename='css/reset.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/style.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/home/firstContent.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/home/featuresContent.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/home/top10.css') }}" rel="stylesheet">
@@ -307,5 +308,7 @@ c-1168 0 -2123 -3 -2122 -7 0 -5 23 -25 50 -46 28 -21 571 -438 1207 -926 636
         </section>
 
     </main>
+
+    {% include 'elements/footer.html' %}
 </body>
 </html>
