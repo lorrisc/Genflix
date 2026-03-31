@@ -65,6 +65,19 @@
     justify-content: flex-start;
 }
 
+.authBackLink {
+    color: var(--color-secondary-text);
+    text-decoration: none;
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+    transition: color var(--transition-second) var(--transition-type);
+}
+
+.authBackLink:hover,
+.authBackLink:focus {
+    color: var(--color-yellow);
+}
+
 .authCard h3 {
     font-family: var(--font-sensationnel);
     font-size: var(--text-size-big-big);
@@ -115,6 +128,20 @@
     outline: none;
     border-color: var(--color-yellow);
     box-shadow: var(--shadow-gold-little);
+}
+
+.authForgotLink {
+    color: var(--color-secondary-text);
+    text-decoration: none;
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+    align-self: flex-end;
+    transition: color var(--transition-second) var(--transition-type);
+}
+
+.authForgotLink:hover,
+.authForgotLink:focus {
+    color: var(--color-yellow);
 }
 
 .authForm__submit {

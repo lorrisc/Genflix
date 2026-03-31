@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genflix</title>
+
+    <link href="{{url_for('static', filename='css/reset.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/style.css') }}?v=260331" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/home/firstContent.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/home/featuresContent.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/home/top10.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/home/algorithmeContent.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/home/rejoignezNous.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/components/carousel.css') }}" rel="stylesheet">
+
+    {% include 'elements/meta-favicon.html' %}
+</head>
+<body>
+    {% include 'elements/header.html' %}
+
+    <main>
+        <div style="padding-top: 200px;flex-direction: column;" temp="ELEMENT A SUPPRIMER">
+            <p>Page du dashboard de l'utilisateur connecté</p>
+            <p>Doit accueillir :</p>
+            <p>- Section pour ses recommandations personnels (avec carousel ultra sexy qui doit être scrollable)</p>
+            <p>- Section pour voir le top10 (style carousel mais sans animation infini pour que l'utilisateur soit autonome sur le scroll)</p>
+            <p>- Section pour les séries visualisés par l'utilsiateur. Meme style que top10 avec bouton d'ajout de séries</p>
+            <p>Le bouton d'ajout de série doit ouvrir une popup impactante permettant de rechercher une séries, confirmer la dites séries, indiquer si aimé, neutre, pas aimé. Puis ajout dans la section des séries visualisés</p>
+            <p>Il doit aussi être possible de cliquer sur n'importe qu'elle série pour afficher une popup permettant de voir sa couverture, sa description et info de base. La popup doit aussi afficher les plateformes où la dite série est disponible. Les séries proches seront également affiché. Si l'utilisateur a déjà vu la série alors il faudra l'indiquer et donner la possiblité de modifier son avis aimé, neutre, pas aimé.</p>
+        </div>
+
+    </main>
+
+    {% include 'elements/footer.html' %}
+</body>
+</html>

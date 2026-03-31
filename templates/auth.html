@@ -8,7 +8,11 @@
     <link href="{{url_for('static', filename='css/reset.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/style.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/auth/auth.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/auth/auth-gen.css') }}" rel="stylesheet">
+
+    {% include 'elements/meta-favicon.html' %}
 </head>
 <body>
     {% include 'elements/header.html' %}
@@ -19,24 +23,24 @@
                 <h2>
                     <span>Votre</span>
                     <span class="text-c-yellow">nouvelle</span>
-                    <span>expérience</span>
+                    <span>experience</span>
                 </h2>
                 <p>
-                    Connectez-vous pour retrouver vos séries vues, enrichir votre profil
-                    et accéder à des recommandations personnalisées.
+                    Connectez-vous pour retrouver vos series vues, enrichir votre profil
+                    et acceder a des recommandations personnalisees.
                 </p>
             </article>
 
             <article id="authSection__right">
                 <div class="authCard">
                     <div class="authCard__topActions">
-                        <a href="/" class="btn secondary-btn">Retour au menu</a>
+                        <a href="/" class="authBackLink">&larr; Retour a l'accueil</a>
                     </div>
 
                     <h3>Connexion</h3>
                     <p class="authCard__subtitle">Heureux de vous revoir sur Genflix.</p>
 
-                    <form method="post" action="#" class="authForm">
+                    <form class="authForm">
                         <div class="authForm__field">
                             <label for="username">Email ou pseudo</label>
                             <input
@@ -48,26 +52,34 @@
                             >
                         </div>
 
+                        
                         <div class="authForm__field">
                             <label for="password">Mot de passe</label>
                             <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                placeholder="Votre mot de passe"
-                                required
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Votre mot de passe"
+                            required
                             >
                         </div>
+                        
+                        <p class="errorMsg"></p>
+
+                        <a href="/forgot-password" class="authForgotLink">Mot de passe oublie ?</a>
 
                         <button type="submit" class="btn main-btn authForm__submit">
                             Se connecter
                         </button>
                     </form>
 
-                    <a href="#" class="authCard__secondaryLink">Pas encore de compte ? S'inscrire</a>
+                    <a href="/register" class="authCard__secondaryLink">Pas encore de compte ? S'inscrire</a>
                 </div>
             </article>
         </section>
     </main>
+
+    {% include 'elements/footer.html' %}
+    <script src="{{url_for('static', filename='js/pages/auth/auth.js') }}" defer></script>
 </body>
 </html>

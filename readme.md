@@ -37,3 +37,21 @@ Pousser la branche sur Github
 git push -u origin frontEnd/homePage
 git push -u origin ou_mon_nom_de_branche
 ```
+
+Faire sa pull request sur Github -> merge si pas de conflit / réparer si conflit
+
+Se placer sur une branche
+
+```
+git checkout main
+```
+
+Récupérer les changements
+```
+git pull origin main
+```
+
+Ou récupérer et rejouer ses commits locaux par-dessus
+```
+git pull --rebase origin main
+```

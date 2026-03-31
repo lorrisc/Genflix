@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - Genflix</title>
+
+    <link href="{{url_for('static', filename='css/reset.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/auth/register.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/auth/auth-gen.css') }}" rel="stylesheet">
+
+    {% include 'elements/meta-favicon.html' %}
+</head>
+<body>
+    {% include 'elements/header.html' %}
+
+    <main>
+        <section id="registerSection">
+            <article id="registerSection__left">
+                <h2>
+                    <span>Votre</span>
+                    <span class="text-c-yellow">nouvelle</span>
+                    <span>experience</span>
+                </h2>
+                <p>
+                    Creez votre compte et personnalisez votre experience en quelques etapes.
+                </p>
+            </article>
+
+            <article id="registerSection__right">
+                <div class="registerCard">
+                    <div class="registerCard__topActions">
+                        <a href="/" class="registerBackLink">&larr; Retour a l'accueil</a>
+                    </div>
+
+                    <form id="registerForm">
+                        <div id="registerStep1" class="registerStep">
+                            <h3>Inscription</h3>
+                            <p class="registerCard__subtitle">Etape 1/2 - Informations de connexion</p>
+
+                            <div class="registerForm__field">
+                                <label for="register_username">Email ou pseudo</label>
+                                <input type="text" id="register_username" name="username" placeholder="ex: Genflix@email.com" required>
+                            </div>
+
+                            <div class="registerForm__field">
+                                <label for="register_password">Mot de passe</label>
+                                <input type="password" id="register_password" name="password" placeholder="Votre mot de passe" required>
+                            </div>
+
+                            <p class="errorMsg"></p>
+
+                            <button id="goStep2" type="button" class="btn main-btn registerContinueBtn">Continuer</button>
+                        </div>
+
+                        <div id="registerStep2" class="registerStep registerStep--hidden">
+                            <h3>Personnalisation</h3>
+                            <p class="registerCard__subtitle">Etape 2/2 - Optionnel</p>
+
+                            <div class="registerForm__field">
+                                <label for="register_age">Age (optionnel)</label>
+                                <input type="number" id="register_age" name="age" min="13" max="120" placeholder="ex: 24">
+                            </div>
+
+                            <div class="registerForm__field">
+                                <label for="register_country">Country (optionnel)</label>
+                                <input type="text" id="register_country" name="country" placeholder="ex: France">
+                            </div>
+
+                            <p class="errorMsg"></p>
+
+                            <div class="registerStep__actions">
+                                <button id="backStep1" type="button" class="registerNextLink">&larr; Retour</button>
+                                <button id="submitRegister" type="submit" class="btn main-btn registerSubmit">S'inscrire</button>
+                            </div>
+
+                        </div>
+                    </form>
+
+                    <a href="/login" class="registerCard__secondaryLink">Deja un compte ? Se connecter</a>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    {% include 'elements/footer.html' %}
+    <script src="{{url_for('static', filename='js/pages/auth/register.js') }}" defer></script>
+</body>
+</html>

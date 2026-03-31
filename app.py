@@ -24,13 +24,50 @@ with app.app_context():
 
 @app.route("/", methods=["GET"])
 def home():
-    if session.get("user") is not None:
-        return render_template("app.html")
+    username = session.get("user")
+    if username is not None:
+        user = User.get_by_username(username)
+        if user is None:
+            session.clear()
+            return redirect("/")
+
+        return render_template("dashboard.html", page="dashboard", user_connect=True, user=user)
     return render_template("home.html", page="home")
 
+@app.route("/account", methods=["GET"])
+def account():
+    username = session.get("user")
+    if username is not None:
+        user = User.get_by_username(username)
+        if user is None:
+            session.clear()
+            return redirect("/")
+
+        return render_template("account.html", page="account", user_connect=True, user=user)
+    return render_template("home.html", page="home")
+    
 @app.route("/login", methods=["GET"])
 def login_page():
-    return render_template("auth.html", page="auth")
+    # TODO (pour Pierre) auth_mode n'est pas utilisé ? (idem pour /register /forgot-password)
+    # A priori pas utile ?
+    if session.get("user") is not None:
+        return redirect("/")
+    return render_template("auth.html", page="auth", auth_mode="login")
+
+@app.route("/logout", methods=["GET"])
+def logout_page():
+    session.clear()
+    return redirect("/")
+
+@app.route("/register", methods=["GET"])
+def register_page():
+    if session.get("user") is not None:
+        return redirect("/")
+    return render_template("register.html", page="auth", auth_mode="register")
+
+@app.route("/forgot-password", methods=["GET"])
+def forgot_password_page():
+    return render_template("forgot_password.html", page="auth", auth_mode="forgot")
     
 @app.route("/legal", methods=["GET"])
 def legal():
@@ -44,19 +81,9 @@ def confidentialite():
 def cgu():
     return render_template("cgu.html", page="conformite")
 
-@app.route("/dashboard", methods=["GET"])
-def dashboard():
-    username = session.get("user")
-    if username is None:
-        return redirect("/")
-
-    user = User.get_by_username(username)
-    if user is None:
-        session.clear()
-        return redirect("/")
-
-    return render_template("dashboard.html", user=user)
-
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    # app.run(host="127.0.0.1", port=5000, debug=True)
+    # Pour ouverture sur l'extérieur (exemple : sur son mobile dans le meme réseau)
+    # Récupérer ipv4 via ipconfig pour tester sur mobile
+    app.run(host="0.0.0.0", port=5000, debug=True)

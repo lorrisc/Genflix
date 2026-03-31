@@ -1,0 +1,216 @@
+#registerSection {
+    padding-top: 150px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    align-items: stretch;
+    gap: var(--espacement-large);
+}
+
+#registerSection__left {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--espacement-normal);
+}
+
+#registerSection__left h2 {
+    font-size: 8rem;
+    display: flex;
+    flex-direction: column;
+    line-height: 0.8;
+}
+
+#registerSection__left h2 span:first-child,
+#registerSection__left h2 span:last-child {
+    text-transform: uppercase;
+    font-family: var(--font-sensationnel);
+    font-weight: var(--text-bold);
+}
+
+#registerSection__left h2 span.text-c-yellow {
+    font-weight: var(--text-thin);
+}
+
+#registerSection__left p {
+    color: var(--color-secondary-text);
+    line-height: 1.7;
+    font-size: var(--text-size-big);
+    max-width: 650px;
+}
+
+#registerSection__right {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.registerCard {
+    width: 100%;
+    max-width: 550px;
+    background: var(--color-nero);
+    border: 1px solid var(--color-yellow-soft);
+    border-radius: var(--border-radius-large);
+    box-shadow: var(--shadow-gold-little);
+    padding: var(--espacement-normal-large);
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacement-normal);
+}
+
+.registerCard__topActions {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.registerBackLink {
+    color: var(--color-secondary-text);
+    text-decoration: none;
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+    transition: color var(--transition-second) var(--transition-type);
+}
+
+.registerBackLink:hover,
+.registerBackLink:focus {
+    color: var(--color-yellow);
+}
+
+.registerStep h3 {
+    font-family: var(--font-sensationnel);
+    font-size: var(--text-size-big-big);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.registerStep--hidden {
+    display: none;
+}
+
+.registerCard__subtitle {
+    color: var(--color-secondary-text);
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+    margin-bottom: var(--espacement-normal);
+}
+
+.registerForm__field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: var(--espacement-normal);
+}
+
+.registerForm__field label {
+    color: var(--color-main-text);
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+}
+
+.registerForm__field input {
+    height: 48px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--color-private-black);
+    background: var(--color-cursed-black);
+    color: var(--color-main-text);
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+    padding: 0 var(--espacement-petit);
+    box-sizing: border-box;
+}
+
+.registerForm__field input::placeholder {
+    color: var(--color-steel-wool);
+}
+
+.registerForm__field input:focus {
+    outline: none;
+    border-color: var(--color-yellow);
+    box-shadow: var(--shadow-gold-little);
+}
+
+.registerNextLink {
+    border: none;
+    background: transparent;
+    color: var(--color-secondary-text);
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+    padding: 0;
+    cursor: pointer;
+    transition: color var(--transition-second) var(--transition-type);
+}
+
+.registerNextLink:hover,
+.registerNextLink:focus {
+    color: var(--color-yellow);
+}
+
+.registerContinueBtn {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+}
+
+.registerStep__actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espacement-normal);
+}
+
+.registerSubmit {
+    border: none;
+    cursor: pointer;
+}
+
+.registerCard__secondaryLink {
+    color: var(--color-secondary-text);
+    text-decoration: none;
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+    text-align: center;
+    transition: color var(--transition-second) var(--transition-type);
+}
+
+.registerCard__secondaryLink:hover,
+.registerCard__secondaryLink:focus {
+    color: var(--color-yellow);
+}
+
+@media (max-width: 1200px) {
+    #registerSection {
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    #registerSection__left,
+    #registerSection__right {
+        width: 100%;
+    }
+
+    #registerSection__left h2 {
+        font-size: 5.5rem;
+    }
+
+    #registerSection__left p {
+        max-width: none;
+        font-size: var(--text-size-main-big);
+    }
+}
+
+@media (max-width: 768px) {
+    #registerSection {
+        gap: var(--espacement-normal-large);
+    }
+
+    #registerSection__left h2 {
+        font-size: 4rem;
+    }
+
+    .registerStep__actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

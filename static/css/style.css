@@ -67,6 +67,7 @@
     --transition-second-slow: 600ms;
     --transition-type: ease-out;
 
+    --shadow-black: 0 4px 12px rgba(0, 0, 0, 0.5);
     --shadow-gold: 0 0 40px rgba(201, 168, 76, 0.25);
     --shadow-gold-little: 0 0 10px rgba(201, 168, 76, 0.25);
     --shadow-green:0 0 40px rgba(0, 128, 0, 0.25);
@@ -100,6 +101,40 @@
     --main-padding: 350px;
 }
 
+@media (max-width: 1854px) {
+    :root {
+        --main-padding: 250px;
+        --espacement-petit: 13px;
+        --espacement-normal: 21px;
+        --espacement-normal-large: 29px;
+        --espacement-large: 60px;
+    }
+}
+
+@media (max-width: 1600px) {
+    :root {
+        --main-padding: 150px;
+        --espacement-extra-petit: 5px;
+        --espacement-petit: 11px;
+        --espacement-normal: 17px;
+        --espacement-normal-large: 23px;
+        --espacement-large: 45px;
+        --text-size-extra-big: 2.5rem;
+        --text-size-big-big: 1.6rem;
+        --text-size-big: 1.3rem;
+    }
+}
+
+@media (max-width: 1350px) {
+    :root {
+        --main-padding: 50px;
+        --espacement-petit: 9px;
+        --espacement-normal: 13px;
+        --espacement-normal-large: 17px;
+        --espacement-large: 30px;
+    }
+}
+
 body {
     display: flex;
     flex-direction: column;
@@ -117,6 +152,26 @@ main {
 
 main > section {
     padding: 100px var(--main-padding);
+}
+
+@media (max-width: 1854px) {
+    main > section {
+        padding: 80px var(--main-padding);
+    }
+}
+
+@media (max-width: 1600px) {
+    main > section {
+        padding: 60px var(--main-padding);
+    }
+}
+@media (max-width: 430px) {
+    main > section {
+        padding: 60px 20px;
+    }
+    main {
+        padding-bottom: 100px;
+    }
 }
 
 .bg-nero {
@@ -156,6 +211,7 @@ main > section {
     text-transform: uppercase;
     font-weight: var(--text-bold);
     text-decoration: none;
+    box-sizing: border-box;
 }
 .main-btn {
     background: var(--color-yellow);
@@ -175,6 +231,18 @@ main > section {
 .secondary-btn:hover, .secondary-btn:focus {
     color: var(--color-yellow);
     border: solid 1px var(--color-yellow);
+}
+
+@media (max-width: 768px) {
+   .btn {
+        padding: var(--espacement-normal-large) var(--espacement-large);
+    }
+}
+@media (max-width: 430px) {
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
 }
 
 .bulle {
