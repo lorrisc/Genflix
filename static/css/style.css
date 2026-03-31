@@ -14,6 +14,13 @@
   font-style: normal;
 }
 
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/font/Cormorant_Garamond/CormorantGaramond-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: italic;
+}
+
 /* DM Sans (variable) */
 @font-face {
   font-family: 'DM Sans';
@@ -33,6 +40,7 @@
     --color-dark-yellow: #453306;
     --color-mid-dark-yellow: #6E5415;
     --color-yellow: #EBBE4D;
+    --color-yellow-soft: #ebbe4d46;
     --color-or: #BA8E23;
 
     /* Palette texte */
@@ -48,36 +56,71 @@
     --font-secondary: 'DM Sans', sans-serif; /* pour texte secondaire */
 
     --transition-second: 300ms;
+    --transition-second-slow: 600ms;
     --transition-type: ease-out;
 
     --shadow-gold: 0 0 40px rgba(201, 168, 76, 0.25);
+    --shadow-gold-little: 0 0 10px rgba(201, 168, 76, 0.25);
 
     /* A utiliser pour les padding des éléments, les gap des flex... */
     --espacement-petit: 15px;
     --espacement-normal: 25px;
+    --espacement-normal-large: 35px;
+    --espacement-large: 75px;
 
-    --text-size-big-big: 2em;
-    --text-size-big: 1.5em;
-    --text-size-main-big: 1.1em;
-    --text-size-main: 1em;
-    --text-size-main-little: 0.9em;
-    --text-size-little: 0.7em;
+    --text-size-extra-big: 3rem;
+    --text-size-big-big: 2rem;
+    --text-size-big: 1.5rem;
+    --text-size-main-big: 1.2rem;
+    --text-size-main: 1.15rem;
+    --text-size-main-little: 1rem;
+    --text-size-little: 0.7rem;
     
     --text-bold: 700;
     --text-main: normal;
     --text-thin: 300;
 
+    --border-radius-large: 15px;
     --border-radius: 5px;
 
     --main-padding: 350px;
 }
 
 main {
-    padding: 0px var(--main-padding);
+    padding: 0;
     background: var(--color-cursed-black);
     font-family: var(--font-main);
     color: var(--color-main-text);
+    font-size: var(--text-size-main);
 }
+
+main > section {
+    padding: 100px var(--main-padding);
+}
+
+.bg-nero {
+    background: var(--color-nero);
+}
+
+/* CONTAINERS */
+.fl-vertical {
+    display: flex;
+    flex-direction: column;
+}
+.fl-row {
+    display: flex;
+    flex-direction: row;
+}
+.gap-large {
+    gap: var(--espacement-large);
+}
+.gap-normal {
+    gap: var(--espacement-normal);
+}
+.al-center {
+    align-items: center;
+}
+
 /* CLASSES GENERIQUES */
 .text-c-yellow {
     color: var(--color-yellow);
@@ -87,7 +130,7 @@ main {
 .btn {
     padding: var(--espacement-petit) var(--espacement-normal);
     border-radius: var(--border-radius);
-    font-size: var(--text-size-main);
+    font-size: var(--text-size-main-little);
     font-family: var(--font-secondary);
     text-transform: uppercase;
     font-weight: var(--text-bold);
