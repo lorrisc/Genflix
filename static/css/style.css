@@ -32,6 +32,7 @@
 :root {
     /* Palette de couleur utilisé : https://octet.design/colors/palette/black-background-color-palette-1731321338/ */
     --color-cursed-black: #131313;
+    --color-cursed-black-transparent: #131313a8;
     --color-nero: #262625;
     --color-private-black: #4b4a48;
     --color-steel-wool: #777674;

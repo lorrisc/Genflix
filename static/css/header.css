@@ -7,7 +7,9 @@ header {
     align-items: center;
     justify-content: space-between;
     padding: var(--espacement-petit) var(--main-padding);
-    background: var(--color-cursed-black);
+    background: var(--color-cursed-black-transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* compatibilité Safari */
     box-sizing: border-box;
     z-index: 100;
 }
