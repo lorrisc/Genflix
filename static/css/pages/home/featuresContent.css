@@ -1,14 +1,10 @@
 #featuresContent__cardContainer {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     grid-template-rows: 1fr;
     grid-column-gap: var(--espacement-large);
     grid-row-gap: var(--espacement-large);
 }
-
-#featuresContent__cardContainer:nth-child(1) { grid-area: 1 / 1 / 2 / 2; }
-#featuresContent__cardContainer:nth-child(2) { grid-area: 1 / 2 / 2 / 3; }
-#featuresContent__cardContainer:nth-child(3) { grid-area: 1 / 3 / 2 / 4; }
 
 #featuresContent h2 {
     font-family: var(--font-sensationnel);
