@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Genflix</title>
+
+    <link href="{{url_for('static', filename='css/reset.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/auth/auth.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/auth/auth-gen.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% include 'elements/header.html' %}
+
+    <main>
+        <section id="authSection">
+            <div style="flex-direction: column;" temp="ELEMENT A SUPPRIMER">
+                <p>Page de mon compte</p>
+                <p>Ajouter les inputs pour voir et modifier ses infos de compte</p>
+                <p>Username et mot de passe non modifiable.</p>
+                <p>Possibilité d'ajouter une photo car aucune de base.</p>
+                <p>Pour prévisualiser la photo upload dans le input file c'est un peu technique. </p>
+                <p>Voici un tuto pas mal : </p>
+                <p>https://dev.to/mirzaleka/upload-the-image-with-a-preview-using-html-css-javascript-53cb</p>
+            </div>
+        </section>
+
+        
+    </main>
+
+    {% include 'elements/footer.html' %}
+    <script src="{{url_for('static', filename='js/pages/auth/auth.js') }}" defer></script>
+</body>
+</html>

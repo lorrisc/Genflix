@@ -102,6 +102,7 @@ header h1 a {
     color: var(--color-main-text);
     font-size: var(--text-size-main-little);
     transition: background 0.2s ease, color 0.2s ease;
+    font-family: var(--font-secondary);
 }
 
 .header__dropdown a:hover,

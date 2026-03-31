@@ -33,6 +33,18 @@ def home():
 
         return render_template("dashboard.html", page="dashboard", user_connect=True, user=user)
     return render_template("home.html", page="home")
+
+@app.route("/account", methods=["GET"])
+def account():
+    username = session.get("user")
+    if username is not None:
+        user = User.get_by_username(username)
+        if user is None:
+            session.clear()
+            return redirect("/")
+
+        return render_template("account.html", page="account", user_connect=True, user=user)
+    return render_template("home.html", page="home")
     
 @app.route("/login", methods=["GET"])
 def login_page():
