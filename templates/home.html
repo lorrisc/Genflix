@@ -8,10 +8,12 @@
     <link href="{{url_for('static', filename='css/reset.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/style.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/home/firstContent.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/home/featuresContent.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/home/top10.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/home/algorithmeContent.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/home/rejoignezNous.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/components/carousel.css') }}" rel="stylesheet">
 </head>
 <body>
@@ -288,7 +290,25 @@ c-1168 0 -2123 -3 -2122 -7 0 -5 23 -25 50 -46 28 -21 571 -438 1207 -926 636
                 </div>
             </article>
         </section>
+        <section id="rejoignezNousContent" class="fl-vertical gap-large al-center">
+            <h2>
+                <span class="normal">Rejoignez l'aventure</span>
+                <span class="text-c-yellow">GenFlix</span>
+            </h2>
+            <div id="rejoignezNousContent__trust">
+                <div class="bulle">Gratuit</div>
+                <div class="bulle">Solution souveraine</div>
+                <div class="bulle">Accès immédiat</div>
+            </div>
+            <p>Créez votre compte en 2 minutes. Indiquez vos préférences dès l'inscription pour de meilleurs recommandation. Aucune carte bancaire requise.</p>
+            <div id="rejoignezNousContent__btns">
+                <a href="/register" class="btn main-btn">S'inscrire gratuitement</a>
+                <a href="/login" class="btn secondary-btn">Se connecter</a>
+            </div>
+        </section>
 
     </main>
+
+    {% include 'elements/footer.html' %}
 </body>
 </html>

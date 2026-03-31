@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pol. de condidentialité - Genflix</title>
+
+    <link href="{{url_for('static', filename='css/reset.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/conformite/conformite.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% include 'elements/header.html' %}
+
+    <main>
+        <section id="content">
+            <h2>Politique de confidentialité</h2>
+
+            <article>
+                <h3>Collecte des données</h3>
+                <p>Nous collectons les informations suivantes lors de l’inscription et de l’utilisation du site :</p>
+                <p>- Email</p>
+                <p>- Mot de passe (chiffré)</p>
+                <p>- Préférences de films</p>
+                <p>- Historique de visionnage</p>
+            </article>
+
+            <article>
+                <h3>Finalité des données </h3>
+                <p>Les données sont utilisées pour :</p>
+                <p>- Permettre la connexion au compte</p>
+                <p>- Proposer des recommandations personnalisées</p>
+                <p>- Améliorer l’expérience utilisateur</p>
+            </article>
+            
+            <article>
+                <h3>Base légale</h3>
+                <p>Les données sont conservées tant que le compte est actif.</p>
+            </article>
+            
+            <article>
+                <h3>Durée de conservation</h3>
+                <p>Le traitement repose sur le consentement de l’utilisateur.</p>
+            </article>
+            
+            <article>
+                <h3>Droits des utilisateurs</h3>
+                <p>Conformément au RGPD, vous disposez des droits suivants :</p>
+                <p>- Accès</p>
+                <p>- Rectification</p>
+                <p>- Suppression</p>
+                <p>- Portabilité</p>
+                <br>
+                <p>Pour exercer ces droits : <a href="mailto:">ne-marche-pas@genflix.com</a></p>
+            </article>
+             
+            <article>
+                <h3>Sécurité</h3>
+                <p>Nous mettons en œuvre des mesures de sécurité pour protéger les données.</p>
+            </article>
+        </section>
+    </main>
+
+    {% include 'elements/footer.html' %}
+</body>

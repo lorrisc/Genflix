@@ -32,6 +32,7 @@
 :root {
     /* Palette de couleur utilisé : https://octet.design/colors/palette/black-background-color-palette-1731321338/ */
     --color-cursed-black: #131313;
+    --color-cursed-black-transparent: #131313a8;
     --color-nero: #262625;
     --color-private-black: #4b4a48;
     --color-steel-wool: #777674;
@@ -41,6 +42,7 @@
     --color-mid-dark-yellow: #6E5415;
     --color-yellow: #EBBE4D;
     --color-yellow-soft: #ebbe4d46;
+    --color-yellow-ultra-soft: #ebbe4d13;
     --color-or: #BA8E23;
 
     --color-green: green;
@@ -73,6 +75,7 @@
     --shadow-red-little:0 0 10px rgba(128, 0, 0, 0.25);
 
     /* A utiliser pour les padding des éléments, les gap des flex... */
+    --espacement-extra-petit: 10px;
     --espacement-petit: 15px;
     --espacement-normal: 25px;
     --espacement-normal-large: 35px;
@@ -90,10 +93,16 @@
     --text-main: normal;
     --text-thin: 300;
 
+    --border-radius-extra-large: 50px;
     --border-radius-large: 15px;
     --border-radius: 5px;
 
     --main-padding: 350px;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
 }
 
 main {
@@ -102,7 +111,9 @@ main {
     font-family: var(--font-main);
     color: var(--color-main-text);
     font-size: var(--text-size-main);
+    min-height: 100vh;
 }
+
 
 main > section {
     padding: 100px var(--main-padding);
@@ -164,4 +175,13 @@ main > section {
 .secondary-btn:hover, .secondary-btn:focus {
     color: var(--color-yellow);
     border: solid 1px var(--color-yellow);
+}
+
+.bulle {
+    padding: var(--espacement-extra-petit) var(--espacement-normal);
+    border-radius: var(--border-radius-extra-large);
+    border: solid 1px var(--color-yellow);
+    min-width: 100px;
+    background: var(--color-yellow-ultra-soft);
+    font-family: var(--font-secondary);
 }

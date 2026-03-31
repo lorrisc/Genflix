@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal - Genflix</title>
+
+    <link href="{{url_for('static', filename='css/reset.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/conformite/conformite.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% include 'elements/header.html' %}
+
+    <main>
+        <section id="content">
+            <h2>Mentions légales</h2>
+
+            <article>
+                <h3>Éditeur du site</h3>
+                <p>Nom du site : Genflix</p>
+                <p>Responsable de la publication : 4 étudiants</p>
+                <p>Statut : Étudiant</p>
+                <p>Email : <a href="mailto:">ne-marche-pas@genflix.com</a></p>
+            </article>
+
+            <article>
+                <h3>Hébergement</h3>
+                <p>Hébergeur : local</p>
+                <p>Adresse : C:\</p>
+                <p>Site web : <a href="http://127.0.0.1:5000/">http://127.0.0.1:5000/</a></p>
+            </article>
+
+            <article>
+                <h3>Propriété intellectuelle</h3>
+                <p>L’ensemble du contenu du site (textes, images, logos, etc.) est protégé par le droit d’auteur. Toute reproduction est interdite sans autorisation.</p>
+            </article>
+
+            <article>
+                <h3>Responsabilité</h3>
+                <p>Les éditeurs ne peuvent être tenu responsable des erreurs ou omissions dans les contenus proposés.</p>
+            </article>
+        </section>
+    </main>
+
+    {% include 'elements/footer.html' %}
+</body>

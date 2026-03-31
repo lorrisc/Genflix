@@ -31,6 +31,18 @@ def home():
 @app.route("/login", methods=["GET"])
 def login_page():
     return render_template("auth.html", page="auth")
+    
+@app.route("/legal", methods=["GET"])
+def legal():
+    return render_template("legal.html", page="conformite")
+
+@app.route("/confidentialite", methods=["GET"])
+def confidentialite():
+    return render_template("confidentialite.html", page="conformite")
+
+@app.route("/cgu", methods=["GET"])
+def cgu():
+    return render_template("cgu.html", page="conformite")
 
 @app.route("/dashboard", methods=["GET"])
 def dashboard():

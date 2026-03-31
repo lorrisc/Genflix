@@ -15,7 +15,20 @@
                     <a href="#algorithmeContent">L'algorithme</a>
                 </li>
                 <li>
-                    <a href="#ctaContainer">Allons-y...</a>
+                    <a href="#rejoignezNousContent">Allons-y...</a>
+                </li>
+            </ul>
+            {% endif %}
+            {% if page == "conformite" %}
+            <ul>
+                <li>
+                    <a href="/legal">Mentions légales</a>
+                </li>
+                <li>
+                    <a href="/confidentialite">Politique de confidentialité</a>
+                </li>
+                <li>
+                    <a href="/cgu">CGU</a>
                 </li>
             </ul>
             {% endif %}
@@ -23,7 +36,7 @@
     </div>
     
     <div id="headerBtns">
-        {% if page == "home" %}
+        {% if page == "home" or page == "conformite" %}
         <a href="/login" class="btn secondary-btn">se connecter</a>
         <a href="/register" class="btn main-btn">Commencer l'aventure</a>
         {% endif %}
