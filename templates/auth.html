@@ -8,6 +8,7 @@
     <link href="{{url_for('static', filename='css/reset.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/style.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/auth/auth.css') }}" rel="stylesheet">
 </head>
 <body>
@@ -19,18 +20,18 @@
                 <h2>
                     <span>Votre</span>
                     <span class="text-c-yellow">nouvelle</span>
-                    <span>expérience</span>
+                    <span>experience</span>
                 </h2>
                 <p>
-                    Connectez-vous pour retrouver vos séries vues, enrichir votre profil
-                    et accéder à des recommandations personnalisées.
+                    Connectez-vous pour retrouver vos series vues, enrichir votre profil
+                    et acceder a des recommandations personnalisees.
                 </p>
             </article>
 
             <article id="authSection__right">
                 <div class="authCard">
                     <div class="authCard__topActions">
-                        <a href="/" class="btn secondary-btn">Retour au menu</a>
+                        <a href="/" class="authBackLink">&larr; Retour au menu</a>
                     </div>
 
                     <h3>Connexion</h3>
@@ -64,10 +65,12 @@
                         </button>
                     </form>
 
-                    <a href="#" class="authCard__secondaryLink">Pas encore de compte ? S'inscrire</a>
+                    <a href="/register" class="authCard__secondaryLink">Pas encore de compte ? S'inscrire</a>
                 </div>
             </article>
         </section>
     </main>
+
+    {% include 'elements/footer.html' %}
 </body>
 </html>
