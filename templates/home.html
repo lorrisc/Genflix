@@ -11,6 +11,7 @@
     <link href="{{url_for('static', filename='css/pages/home/firstContent.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/home/featuresContent.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/home/top10.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/home/algorithmeContent.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/components/carousel.css') }}" rel="stylesheet">
 </head>
 <body>
@@ -263,6 +264,31 @@ c-1168 0 -2123 -3 -2122 -7 0 -5 23 -25 50 -46 28 -21 571 -438 1207 -926 636
                 </article>
             </div>
         </section>
+        <section id="algorithmeContent" class="bg-nero fl-vertical gap-large al-center">
+            <h2>L'algorithme selon votre avis</h2>
+            <p>Trois nuances pour exprimer votre ressenti. Simple, précis, personnel.</p>
+            <article id="algorithmeContent__cardContainer">
+                <div class="fc_cc_card">
+                    <!-- https://emojipedia.org/fr/c%C5%93ur-orange -->
+                    <span class="fc_cc_card_icon">🧡</span>
+                    <h3>Coup de coeur</h3>
+                    <p>Ce film ou série vous a marqué. Il nourrira vos recommandations et sera mis en avant dans votre profil.</p>
+                </div>
+                <div class="fc_cc_card">
+                    <!-- https://emojipedia.org/fr/visage-neutre -->
+                    <span class="fc_cc_card_icon">😐</span>
+                    <h3>Mitigé</h3>
+                    <p>Vous l'avez vu, c'était correct. L'algorithme en tiendra compte sans en faire une référence centrale.</p>
+                </div>
+                <div class="fc_cc_card">
+                    <!-- https://emojipedia.org/fr/pouce-vers-le-bas -->
+                    <span class="fc_cc_card_icon">👎</span>
+                    <h3>Pas pour moi</h3>
+                    <p>Votre retour nous évite de vous reproposer des films similaires. Chaque non nous rapproche du oui parfait.</p>
+                </div>
+            </article>
+        </section>
+
     </main>
 </body>
 </html>

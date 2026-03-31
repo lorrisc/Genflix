@@ -43,6 +43,12 @@
     --color-yellow-soft: #ebbe4d46;
     --color-or: #BA8E23;
 
+    --color-green: green;
+    --color-green-soft: rgba(0, 128, 0, 0.507);
+
+    --color-red: red;
+    --color-red-soft: rgba(255, 0, 0, 0.527);
+
     /* Palette texte */
     --color-main-text: #EAEAEA;
     /* ou #F1F1F1 */
@@ -61,6 +67,10 @@
 
     --shadow-gold: 0 0 40px rgba(201, 168, 76, 0.25);
     --shadow-gold-little: 0 0 10px rgba(201, 168, 76, 0.25);
+    --shadow-green:0 0 40px rgba(0, 128, 0, 0.25);
+    --shadow-green-little:0 0 10px rgba(0, 128, 0, 0.25);
+    --shadow-red:0 0 40px rgba(128, 0, 0, 0.25);
+    --shadow-red-little:0 0 10px rgba(128, 0, 0, 0.25);
 
     /* A utiliser pour les padding des éléments, les gap des flex... */
     --espacement-petit: 15px;
