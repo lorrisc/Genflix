@@ -25,11 +25,13 @@ with app.app_context():
 @app.route("/", methods=["GET"])
 def home():
     if session.get("user") is not None:
-        return render_template("dashboard.html")
+        return render_template("dashboard.html", page="dashboard", user_connect=True)
     return render_template("home.html", page="home")
 
 @app.route("/login", methods=["GET"])
 def login_page():
+    # TODO (pour Pierre) auth_mode n'est pas utilisé ? (idem pour /register /forgot-password)
+    # A priori pas utile ?
     return render_template("auth.html", page="auth", auth_mode="login")
 
 @app.route("/register", methods=["GET"])

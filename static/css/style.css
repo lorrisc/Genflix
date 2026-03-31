@@ -67,6 +67,7 @@
     --transition-second-slow: 600ms;
     --transition-type: ease-out;
 
+    --shadow-black: 0 4px 12px rgba(0, 0, 0, 0.5);
     --shadow-gold: 0 0 40px rgba(201, 168, 76, 0.25);
     --shadow-gold-little: 0 0 10px rgba(201, 168, 76, 0.25);
     --shadow-green:0 0 40px rgba(0, 128, 0, 0.25);
