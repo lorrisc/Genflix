@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Genflix</title>
+
+    <link href="{{url_for('static', filename='css/reset.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/auth/auth.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% include 'elements/header.html' %}
+
+    <main>
+        <section id="authSection">
+            <article id="authSection__left">
+                <h2>
+                    <span>Votre</span>
+                    <span class="text-c-yellow">nouvelle</span>
+                    <span>expérience</span>
+                </h2>
+                <p>
+                    Connectez-vous pour retrouver vos séries vues, enrichir votre profil
+                    et accéder à des recommandations personnalisées.
+                </p>
+            </article>
+
+            <article id="authSection__right">
+                <div class="authCard">
+                    <div class="authCard__topActions">
+                        <a href="/" class="btn secondary-btn">Retour au menu</a>
+                    </div>
+
+                    <h3>Connexion</h3>
+                    <p class="authCard__subtitle">Heureux de vous revoir sur Genflix.</p>
+
+                    <form method="post" action="#" class="authForm">
+                        <div class="authForm__field">
+                            <label for="username">Email ou pseudo</label>
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="ex: Genflix@email.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="authForm__field">
+                            <label for="password">Mot de passe</label>
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Votre mot de passe"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="btn main-btn authForm__submit">
+                            Se connecter
+                        </button>
+                    </form>
+
+                    <a href="#" class="authCard__secondaryLink">Pas encore de compte ? S'inscrire</a>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>
