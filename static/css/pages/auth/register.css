@@ -147,6 +147,12 @@
     color: var(--color-yellow);
 }
 
+.registerContinueBtn {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+}
+
 .registerStep__actions {
     display: flex;
     justify-content: space-between;
