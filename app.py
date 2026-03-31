@@ -30,11 +30,11 @@ def home():
 
 @app.route("/login", methods=["GET"])
 def login_page():
-    return render_template("auth.html", page="auth")
+    return render_template("auth.html", page="auth", auth_mode="login")
 
 @app.route("/register", methods=["GET"])
 def register_page():
-    return render_template("register.html", page="auth")
+    return render_template("register.html", page="auth", auth_mode="register")
     
 @app.route("/legal", methods=["GET"])
 def legal():
