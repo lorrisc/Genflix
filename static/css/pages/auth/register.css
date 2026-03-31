@@ -160,10 +160,6 @@
     gap: var(--espacement-normal);
 }
 
-.registerBackForm {
-    margin: 0;
-}
-
 .registerSubmit {
     border: none;
     cursor: pointer;

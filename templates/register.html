@@ -33,44 +33,44 @@
                         <a href="/" class="registerBackLink">&larr; Retour a l'accueil</a>
                     </div>
 
-                    <form id="registerStep1" class="registerStep" action="#" method="post">
-                        <h3>Inscription</h3>
-                        <p class="registerCard__subtitle">Etape 1/2 - Informations de connexion</p>
+                    <form id="registerForm" action="/dashboard" method="get">
+                        <div id="registerStep1" class="registerStep">
+                            <h3>Inscription</h3>
+                            <p class="registerCard__subtitle">Etape 1/2 - Informations de connexion</p>
 
-                        <div class="registerForm__field">
-                            <label for="register_username">Email ou pseudo</label>
-                            <input type="text" id="register_username" name="username" placeholder="ex: Genflix@email.com" required>
+                            <div class="registerForm__field">
+                                <label for="register_username">Email ou pseudo</label>
+                                <input type="text" id="register_username" name="username" placeholder="ex: Genflix@email.com" required>
+                            </div>
+
+                            <div class="registerForm__field">
+                                <label for="register_password">Mot de passe</label>
+                                <input type="password" id="register_password" name="password" placeholder="Votre mot de passe" required>
+                            </div>
+
+                            <button id="goStep2" type="submit" class="btn main-btn registerContinueBtn">Continuer</button>
                         </div>
 
-                        <div class="registerForm__field">
-                            <label for="register_password">Mot de passe</label>
-                            <input type="password" id="register_password" name="password" placeholder="Votre mot de passe" required>
-                        </div>
+                        <div id="registerStep2" class="registerStep registerStep--hidden">
+                            <h3>Personnalisation</h3>
+                            <p class="registerCard__subtitle">Etape 2/2 - Optionnel</p>
 
-                        <button type="submit" class="btn main-btn registerContinueBtn">Continuer</button>
+                            <div class="registerForm__field">
+                                <label for="register_age">Age (optionnel)</label>
+                                <input type="number" id="register_age" name="age" min="13" max="120" placeholder="ex: 24">
+                            </div>
+
+                            <div class="registerForm__field">
+                                <label for="register_country">Country (optionnel)</label>
+                                <input type="text" id="register_country" name="country" placeholder="ex: France">
+                            </div>
+
+                            <div class="registerStep__actions">
+                                <button id="backStep1" type="submit" class="registerNextLink" formnovalidate>&larr; Retour</button>
+                                <button id="submitRegister" type="submit" class="btn main-btn registerSubmit">S'inscrire</button>
+                            </div>
+                        </div>
                     </form>
-
-                    <form id="registerStep2" class="registerStep registerStep--hidden" action="/dashboard" method="get">
-                        <h3>Personnalisation</h3>
-                        <p class="registerCard__subtitle">Etape 2/2 - Optionnel</p>
-
-                        <div class="registerForm__field">
-                            <label for="register_age">Age (optionnel)</label>
-                            <input type="number" id="register_age" name="age" min="13" max="120" placeholder="ex: 24">
-                        </div>
-
-                        <div class="registerForm__field">
-                            <label for="register_country">Country (optionnel)</label>
-                            <input type="text" id="register_country" name="country" placeholder="ex: France">
-                        </div>
-
-                        <div class="registerStep__actions">
-                            <button type="submit" form="registerBackForm" class="registerNextLink">&larr; Retour</button>
-                            <button type="submit" class="btn main-btn registerSubmit">S'inscrire</button>
-                        </div>
-                    </form>
-
-                    <form id="registerBackForm" class="registerBackForm" action="#" method="post"></form>
 
                     <a href="/login" class="registerCard__secondaryLink">Deja un compte ? Se connecter</a>
                 </div>
