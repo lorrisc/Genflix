@@ -69,6 +69,7 @@ def call_gemini(user):
 
 @api.route("/api/register", methods=["POST"])
 def register():
+    # TODO: ajouter l'enregistrement des champs age et country en base
     data = request.get_json() or {}
     username = data.get("username", "").strip()
     password = data.get("password", "").strip()
@@ -81,6 +82,21 @@ def register():
 
     User.add_user(username, generate_password_hash(password))
     session["user"] = username
+    return {"ok": True}
+
+@api.route("/api/test-username", methods=["POST"])
+def testUsername():
+    # Route testant si un utilisateur existe avant même de créer un utilisateur
+    # Besoin car chemin utilisateur de création de compte dans deux modals différentes.
+    data = request.get_json() or {}
+    username = data.get("username", "").strip()
+
+    if not username:
+        return {"error": "Champs requis"}, 400
+
+    if User.get_by_username(username) is not None:
+        return {"error": "Nom d'utilisateur déjà utilisé"}, 400
+
     return {"ok": True}
 
 

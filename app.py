@@ -25,7 +25,7 @@ with app.app_context():
 @app.route("/", methods=["GET"])
 def home():
     if session.get("user") is not None:
-        return render_template("app.html")
+        return render_template("dashboard.html")
     return render_template("home.html", page="home")
 
 @app.route("/login", methods=["GET"])

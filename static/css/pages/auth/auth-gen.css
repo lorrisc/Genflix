@@ -1,0 +1,7 @@
+.errorMsg {
+    text-align: center;
+    color: var(--color-red);
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+    margin-bottom: 10px;
+}

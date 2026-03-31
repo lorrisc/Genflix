@@ -10,6 +10,7 @@
     <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/auth/register.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/auth/auth-gen.css') }}" rel="stylesheet">
 </head>
 <body>
     {% include 'elements/header.html' %}
@@ -33,7 +34,7 @@
                         <a href="/" class="registerBackLink">&larr; Retour a l'accueil</a>
                     </div>
 
-                    <form id="registerForm" action="/dashboard" method="get">
+                    <form id="registerForm">
                         <div id="registerStep1" class="registerStep">
                             <h3>Inscription</h3>
                             <p class="registerCard__subtitle">Etape 1/2 - Informations de connexion</p>
@@ -47,6 +48,8 @@
                                 <label for="register_password">Mot de passe</label>
                                 <input type="password" id="register_password" name="password" placeholder="Votre mot de passe" required>
                             </div>
+
+                            <p class="errorMsg"></p>
 
                             <button id="goStep2" type="button" class="btn main-btn registerContinueBtn">Continuer</button>
                         </div>
@@ -65,10 +68,13 @@
                                 <input type="text" id="register_country" name="country" placeholder="ex: France">
                             </div>
 
+                            <p class="errorMsg"></p>
+
                             <div class="registerStep__actions">
                                 <button id="backStep1" type="button" class="registerNextLink">&larr; Retour</button>
                                 <button id="submitRegister" type="submit" class="btn main-btn registerSubmit">S'inscrire</button>
                             </div>
+
                         </div>
                     </form>
 
