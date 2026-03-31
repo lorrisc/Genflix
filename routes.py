@@ -6,10 +6,12 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from extensions import db
 from models import User, Viewed
 
-from google import genai
+# from google import genai
+import google.generativeai as genai
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 from typing import List, Optional
+import requests
 
 load_dotenv()
 
@@ -152,13 +154,87 @@ def add_viewed():
     return {"ok": True}
 
 @api.route("/api/search", methods=["GET"])
-def search():
-    query = request.args.get("query", "").strip()
+@login_required
+def search_tvmaze():
+    query = request.args.get("name_movie", "").strip()
     if not query:
-        return {"error": "Query parameter is required"}, 400
+        return {"error": "Query is required"}, 400
 
-    results = {
-        "films": [f"Film {i} - {query}" for i in range(1, 6)],
-        "series": [f"Série {i} - {query}" for i in range(1, 6)]
-    }
-    return results
+    url = f"https://api.tvmaze.com/search/shows?q={query}"
+    
+    try:
+        response = requests.get(url, timeout=5)
+        response.raise_for_status()
+        data = response.json()
+
+        results = []
+        for item in data:
+            show = item.get("show", {})
+            results.append({
+                "id": show.get("id"),
+                "name": show.get("name"),
+                "language": show.get("language"),
+                "genres": show.get("genres"),
+                "image": show.get("image", {}).get("medium") if show.get("image") else None,
+                "summary": show.get("summary"),
+                "rating": show.get("rating", {}).get("average")
+            })
+        return {"shows": results}
+    except requests.exceptions.RequestException:
+        return {"error": "TVmaze API unreachable"}, 502
+
+
+@api.route("/api/getshow", methods=["GET"])
+@login_required
+def get_single_show():
+    query = request.args.get("name_movie", "").strip()
+    if not query:
+        return {"error": "Query is required"}, 400
+
+    url = f"https://api.tvmaze.com/singlesearch/shows?q={query}"
+    
+    try:
+        response = requests.get(url, timeout=5)
+        response.raise_for_status()
+        show = response.json()
+
+        result = {
+            "id": show.get("id"),
+            "name": show.get("name"),
+            "language": show.get("language"),
+            "genres": show.get("genres"),
+            "image": show.get("image", {}).get("medium") if show.get("image") else None,
+            "summary": show.get("summary"),
+            "rating": show.get("rating", {}).get("average")
+        }
+        return {"show": result}
+    except requests.exceptions.RequestException:
+        return {"error": "TVmaze API unreachable or show not found"}, 502
+
+@api.route("/api/network/<show_id>", methods=["GET"])
+@login_required
+def get_network_info(show_id):
+    url = f"https://api.tvmaze.com/shows/{show_id}"
+    
+    try:
+        response = requests.get(url, timeout=5)
+        if response.status_code == 404:
+            return {"error": "Show non trouvé"}, 404
+        response.raise_for_status()
+        
+        data = response.json()
+        
+        result = {
+            "name": data.get("name"),
+            "official_site": data.get("officialSite"),
+            "streaming": data.get("webChannel", {}).get("name") if data.get("webChannel") else None,
+            "tv_network": data.get("network", {}).get("name") if data.get("network") else None,
+            "imdb_link": f"https://www.imdb.com/title/{data.get('externals', {}).get('imdb')}/" if data.get('externals', {}).get('imdb') else None
+        }
+        return {"network_info": result}
+    except requests.exceptions.RequestException:
+        return {"error": "TVmaze API unreachable"}, 502
+
+
+
+
