@@ -10,6 +10,7 @@
     <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/auth/auth.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/auth/auth-gen.css') }}" rel="stylesheet">
 </head>
 <body>
     {% include 'elements/header.html' %}
@@ -37,7 +38,7 @@
                     <h3>Connexion</h3>
                     <p class="authCard__subtitle">Heureux de vous revoir sur Genflix.</p>
 
-                    <form method="post" action="#" class="authForm">
+                    <form class="authForm">
                         <div class="authForm__field">
                             <label for="username">Email ou pseudo</label>
                             <input
@@ -49,16 +50,19 @@
                             >
                         </div>
 
+                        
                         <div class="authForm__field">
                             <label for="password">Mot de passe</label>
                             <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                placeholder="Votre mot de passe"
-                                required
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Votre mot de passe"
+                            required
                             >
                         </div>
+                        
+                        <p class="errorMsg"></p>
 
                         <a href="/forgot-password" class="authForgotLink">Mot de passe oublie ?</a>
 
@@ -74,5 +78,6 @@
     </main>
 
     {% include 'elements/footer.html' %}
+    <script src="{{url_for('static', filename='js/pages/auth/auth.js') }}" defer></script>
 </body>
 </html>

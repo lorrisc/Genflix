@@ -24,16 +24,33 @@ with app.app_context():
 
 @app.route("/", methods=["GET"])
 def home():
-    if session.get("user") is not None:
-        return render_template("app.html")
-    return render_template("home.html", page="home")
+    username = session.get("user")
+    if username is not None:
+        user = User.get_by_username(username)
+        if user is None:
+            session.clear()
+            return redirect("/")
 
+        return render_template("dashboard.html", page="dashboard", user_connect=True, user=user)
+    return render_template("home.html", page="home")
+    
 @app.route("/login", methods=["GET"])
 def login_page():
+    # TODO (pour Pierre) auth_mode n'est pas utilisé ? (idem pour /register /forgot-password)
+    # A priori pas utile ?
+    if session.get("user") is not None:
+        return render_template("dashboard.html", page="dashboard", user_connect=True)
     return render_template("auth.html", page="auth", auth_mode="login")
+
+@app.route("/logout", methods=["GET"])
+def logout_page():
+    session.clear()
+    return redirect("/")
 
 @app.route("/register", methods=["GET"])
 def register_page():
+    if session.get("user") is not None:
+        return render_template("dashboard.html", page="dashboard", user_connect=True)
     return render_template("register.html", page="auth", auth_mode="register")
 
 @app.route("/forgot-password", methods=["GET"])
@@ -51,19 +68,6 @@ def confidentialite():
 @app.route("/cgu", methods=["GET"])
 def cgu():
     return render_template("cgu.html", page="conformite")
-
-@app.route("/dashboard", methods=["GET"])
-def dashboard():
-    username = session.get("user")
-    if username is None:
-        return redirect("/")
-
-    user = User.get_by_username(username)
-    if user is None:
-        session.clear()
-        return redirect("/")
-
-    return render_template("dashboard.html", user=user)
 
 
 if __name__ == "__main__":

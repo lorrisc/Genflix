@@ -1,6 +1,7 @@
 <header>
     <h1><a href="/">Genflix</a></h1>
 
+    {% if not user_connect %}
     <div id="headerNav">
         <nav>
             {% if page == "home" %}
@@ -47,11 +48,35 @@
             {% endif %}
         </nav>
     </div>
+    {% endif %}
+
     
+    {% if page == "home" or page == "conformite" %}
     <div id="headerBtns">
-        {% if page == "home" or page == "conformite" %}
         <a href="/login" class="btn secondary-btn">se connecter</a>
         <a href="/register" class="btn main-btn">Commencer l'aventure</a>
-        {% endif %}
     </div>
+    {% endif %}
+
+    {% if user_connect == True %}
+    <!-- Afficher photo de profil + lien dashboard / compte / logout -->
+    <div class="header__userProfile">
+        <button class="header__userProfile__ppContainer" aria-haspopup="true" aria-expanded="false">
+            <img src="https://img-19.commentcamarche.net/WNCe54PoGxObY8PCXUxMGQ0Gwss=/480x270/smart/d8c10e7fd21a485c909a5b4c5d99e611/ccmcms-commentcamarche/20456790.jpg" alt="Photo de profil de l'utilisateur" class="header__pp">
+        </button>
+        <nav class="header__dropdown">
+            <ul>
+                <li>
+                    <a href="/">Dashboard</a>
+                </li>
+                <li>
+                    <a href="/account">Mon compte</a>
+                </li>
+                <li>
+                    <a href="/logout" class="text-c-yellow">Déconnexion</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    {% endif %}
 </header>
