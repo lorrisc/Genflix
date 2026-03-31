@@ -33,13 +33,25 @@ def home():
 
         return render_template("dashboard.html", page="dashboard", user_connect=True, user=user)
     return render_template("home.html", page="home")
+
+@app.route("/account", methods=["GET"])
+def account():
+    username = session.get("user")
+    if username is not None:
+        user = User.get_by_username(username)
+        if user is None:
+            session.clear()
+            return redirect("/")
+
+        return render_template("account.html", page="account", user_connect=True, user=user)
+    return render_template("home.html", page="home")
     
 @app.route("/login", methods=["GET"])
 def login_page():
     # TODO (pour Pierre) auth_mode n'est pas utilisé ? (idem pour /register /forgot-password)
     # A priori pas utile ?
     if session.get("user") is not None:
-        return render_template("dashboard.html", page="dashboard", user_connect=True)
+        return redirect("/")
     return render_template("auth.html", page="auth", auth_mode="login")
 
 @app.route("/logout", methods=["GET"])
@@ -50,7 +62,7 @@ def logout_page():
 @app.route("/register", methods=["GET"])
 def register_page():
     if session.get("user") is not None:
-        return render_template("dashboard.html", page="dashboard", user_connect=True)
+        return redirect("/")
     return render_template("register.html", page="auth", auth_mode="register")
 
 @app.route("/forgot-password", methods=["GET"])
