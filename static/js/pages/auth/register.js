@@ -15,6 +15,14 @@ function showStep(stepName) {
 }
 
 if (registerForm && step1 && step2 && goStep2 && backStep1) {
+    registerForm.addEventListener("submit", function (event) {
+        const isStep1Visible = !step1.classList.contains("registerStep--hidden");
+        if (isStep1Visible) {
+            event.preventDefault();
+            showStep("step2");
+        }
+    });
+
     goStep2.addEventListener("click", function () {
         showStep("step2");
     });
