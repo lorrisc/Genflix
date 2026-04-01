@@ -530,8 +530,8 @@ def get_watchlist_ids():
     user_id = g.user.id
     
     try:
-        items = Watchlist.query.filter_by(user_id=user_id).all()
-        if not items:
+        shows = Watchlist.query.filter_by(user_id=user_id).all()
+        if not shows:
             return {
                 "status": "success",
                 "watchlist_shows_ids": [],
@@ -543,7 +543,7 @@ def get_watchlist_ids():
         return {
             "status": "success",
             "watchlist_shows_ids": watchlist_shows_ids,
-            "count": len(watchlist_ids)
+            "count": len(watchlist_shows_ids)
         }, 200
 
     except Exception:
