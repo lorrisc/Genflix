@@ -3,7 +3,7 @@ function displayTop10(series) {
     const top10Slider = top10Container.querySelector('.sliderContent');
     top10Slider.innerHTML = ""
     series.forEach((show, index) => {
-        const card = createElement("div", top10Slider, { class: "card" })
+        const card = createElement("div", top10Slider, { class: "card", attributes: {'title': 'Afficher info série'} })
         card.addEventListener('click', () => {
             buildModalMovie(show.id)
         })

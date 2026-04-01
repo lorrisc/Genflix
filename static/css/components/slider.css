@@ -53,6 +53,7 @@ main > section:has(.slider) {
     font-family: var(--font-secondary);
     background: transparent;
     border-radius: var(--border-radius-large);
+    cursor: pointer;
 }
 
 .slider .card img {

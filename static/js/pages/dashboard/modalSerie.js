@@ -57,6 +57,18 @@ async function buildModalMovie(idMovie) {
         popupViewMovie.classList.remove('active')
         return
     });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            popupViewMovie.classList.remove('active');
+            return
+        }
+    });
+    popupViewMovie.addEventListener('click', (e) => {
+        if (e.target === popupViewMovie) {
+            popupViewMovie.classList.remove('active');
+            return
+        }
+    });
     content.innerHTML = "";
 
     const infoSerieContainer = createElement("div", content, {id: 'popupViewMovie__infoSerie'})

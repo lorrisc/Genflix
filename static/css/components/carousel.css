@@ -75,6 +75,9 @@ main > section:has(.carousel) {
     font-family: var(--font-secondary);
     background: transparent;
 }
+#recommandationContent {
+    cursor: pointer;
+}
 
 .carousel .card img {
     position: absolute;

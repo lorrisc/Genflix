@@ -3,7 +3,7 @@ function displayHistorique(series) {
     const historiqueSlider = historiqueContainer.querySelector('.sliderContent');
     historiqueSlider.innerHTML = ""
     series.forEach((show, index) => {
-        const card = createElement("div", historiqueSlider, { class: "card" })
+        const card = createElement("div", historiqueSlider, { class: "card", attributes: {'title': 'Afficher info série'} })
         card.addEventListener('click', () => {
             buildModalMovie(show.show_id)
         })

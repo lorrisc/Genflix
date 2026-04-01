@@ -49,6 +49,7 @@ function sendNotation(btnJaimepas, btnneutre, btnjaime, element) {
             if (data.error) {
                 console.error("Erreur serveur :", data.error);
             } else if (data.ok) {
+                getHistorique()
                 console.log(`La note ${rate} pour "${element.name}" a bien été enregistrée !`);
             }
 
@@ -82,6 +83,19 @@ function addSerieManager() {
             popupAddView.classList.remove('active')
             return
         });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                popupAddView.classList.remove('active');
+                return
+            }
+        });
+        popupAddView.addEventListener('click', (e) => {
+            if (e.target === popupAddView) {
+                popupAddView.classList.remove('active');
+                return
+            }
+        });
+
         
         content.innerHTML = "";
 
@@ -93,18 +107,19 @@ function addSerieManager() {
             resultSearchContainer.innerHTML = "";
 
             if (searchValue.length > 2) { 
-                const loadingText = createElement("p", resultSearchContainer, { text: "Recherche en cours..." });
+                const loader = createElement("span", resultSearchContainer, { class: ["loader", 'abs-center']})
                 const data = await getSeries(searchValue);
-                loadingText.remove();
+                loader.remove();
 
                 if (data.length === 0) {
+                    resultSearchContainer.innerHTML = "";
                     createElement("p", resultSearchContainer, { text: "Aucun résultat trouvé." });
                     return;
                 }
 
                 data.forEach(element => {
                     const eltContainer = createElement("div", resultSearchContainer, { class: "searchPopup_movie"})
-                    const card = createElement("div", eltContainer, { class: "card" })
+                    const card = createElement("div", eltContainer, { class: "card", attributes: {'title': 'Afficher info série'} })
                     createElement("img", card, {attributes:{"src":element.image}})
                     card.addEventListener('click', () => {
                         buildModalMovie(element.id)

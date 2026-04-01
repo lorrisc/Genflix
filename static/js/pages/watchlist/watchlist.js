@@ -52,7 +52,8 @@ function createWatchlistCard(show) {
         class: "watchlistCard__poster",
         attributes: {
             src: show.image || "",
-            alt: "Affiche de " + (show.name || "serie")
+            alt: "Affiche de " + (show.name || "serie"),
+            'title': 'Afficher info série'
         }
     });
     img.addEventListener('click', () => {

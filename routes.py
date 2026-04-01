@@ -1,5 +1,5 @@
 import os
-from datetime import date
+from datetime import date, timedelta
 import time
 
 from flask import Blueprint, request, session, g, send_file, render_template
@@ -436,30 +436,34 @@ def get_network_info(show_id):
 @api.route("/api/top10", methods=["GET"])
 def top10_shows():
 # Pas de login required ici pour la route home (utilisateur non connecté)
-    # Retourne le top10 du jour selon tvmaze
-    today = date.today().isoformat()
+    # Retourne le top10 de la semaine selon tvmaze
+
     url = "https://api.tvmaze.com/schedule"
+    
+    seen_ids = set()
+    shows = []
+
     try:
-        response = requests.get(url, params={"date": today}, timeout=5)
-        response.raise_for_status()
+        for i in range(7):
+            day = (date.today() - timedelta(days=i)).isoformat()
+            response = requests.get(url, params={"date": day}, timeout=5)
+            response.raise_for_status()
 
-        seen_ids = set()
-        shows = []
-        for entry in response.json():
-            raw_show = entry.get("show", {})
-            show_id = raw_show.get("id")
-            if not show_id or show_id in seen_ids:
-                continue
-            seen_ids.add(show_id)
-            show = ShowCache.store(_format_show(raw_show))
-            if show.get("rating"):
-                shows.append(show)
+            for entry in response.json():
+                raw_show = entry.get("show", {})
+                show_id = raw_show.get("id")
+                if not show_id or show_id in seen_ids:
+                    continue
+                seen_ids.add(show_id)
+                show = ShowCache.store(_format_show(raw_show))
+                if show.get("rating"):
+                    shows.append(show)
 
+        # Tri par rating
         top10 = sorted(shows, key=lambda s: s["rating"], reverse=True)[:10]
         return {"shows": top10}
     except requests.exceptions.RequestException:
         return {"error": "TVmaze API unreachable"}, 502
-
 
 @api.route("/api/viewed", methods=["GET"])
 @login_required
