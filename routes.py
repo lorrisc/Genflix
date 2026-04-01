@@ -1,8 +1,10 @@
 import os
 from datetime import date
+import time
 
 from flask import Blueprint, request, session, g, send_file, render_template
 from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.utils import secure_filename
 
 from extensions import db
 from models import User, Viewed
@@ -16,6 +18,11 @@ import requests
 load_dotenv()
 
 api = Blueprint("api", __name__)
+
+PROFILE_UPLOAD_REL_DIR = os.path.join("static", "assets", "images", "profiles")
+PROFILE_UPLOAD_ABS_DIR = os.path.join(os.path.dirname(__file__), PROFILE_UPLOAD_REL_DIR)
+ALLOWED_PROFILE_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}
+MAX_PROFILE_PHOTO_SIZE = 2 * 1024 * 1024
 
 
 def login_required(f):
@@ -256,6 +263,48 @@ def account_update():
 
     db.session.commit()
     return {"ok": True}
+
+
+def _is_allowed_profile_extension(filename):
+    if "." not in filename:
+        return False
+    extension = filename.rsplit(".", 1)[1].lower()
+    return extension in ALLOWED_PROFILE_EXTENSIONS
+
+
+@api.route("/api/account/upload-photo", methods=["POST"])
+@login_required
+def account_upload_photo():
+    if request.content_length and request.content_length > MAX_PROFILE_PHOTO_SIZE:
+        return {"error": "Image trop lourde (max 2MB)"}, 400
+
+    photo = request.files.get("photo")
+    if photo is None or not photo.filename:
+        return {"error": "Aucun fichier recu"}, 400
+
+    safe_filename = secure_filename(photo.filename)
+    if not _is_allowed_profile_extension(safe_filename):
+        return {"error": "Format non autorise (jpg, jpeg, png, webp)"}, 400
+
+    extension = safe_filename.rsplit(".", 1)[1].lower()
+    unique_filename = f"user_{g.user.id}_{int(time.time())}.{extension}"
+
+    os.makedirs(PROFILE_UPLOAD_ABS_DIR, exist_ok=True)
+    save_path = os.path.join(PROFILE_UPLOAD_ABS_DIR, unique_filename)
+    photo.save(save_path)
+
+    old_photo_url = g.user.photo_url
+    if isinstance(old_photo_url, str) and old_photo_url.startswith("/static/assets/images/profiles/"):
+        old_relative_path = old_photo_url.lstrip("/").replace("/", os.sep)
+        old_absolute_path = os.path.normpath(os.path.join(os.path.dirname(__file__), old_relative_path))
+        upload_dir_norm = os.path.normpath(PROFILE_UPLOAD_ABS_DIR)
+        if old_absolute_path.startswith(upload_dir_norm) and os.path.exists(old_absolute_path):
+            os.remove(old_absolute_path)
+
+    g.user.photo_url = f"/{PROFILE_UPLOAD_REL_DIR.replace(os.sep, '/')}/{unique_filename}"
+    db.session.commit()
+
+    return {"ok": True, "photo_url": g.user.photo_url}
 
 @api.route("/api/recommandation", methods=["POST"])
 @login_required

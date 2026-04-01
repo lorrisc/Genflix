@@ -87,8 +87,17 @@
 
                         <div class="accountForm__field">
                             <label for="account_photo">Photo de profil</label>
-                            <!-- Inspiration pour une future preview de l'image:
+                            <!-- Preview d'image inspiree de:
                                  https://dev.to/mirzaleka/upload-the-image-with-a-preview-using-html-css-javascript-53cb -->
+                            <div class="accountPhotoPreviewWrap">
+                                <img
+                                    id="accountPhotoPreview"
+                                    class="accountPhotoPreview"
+                                    src="{{ user.photo_url if user is defined and user.photo_url else 'https://img-19.commentcamarche.net/WNCe54PoGxObY8PCXUxMGQ0Gwss=/480x270/smart/d8c10e7fd21a485c909a5b4c5d99e611/ccmcms-commentcamarche/20456790.jpg' }}"
+                                    data-default-photo="https://img-19.commentcamarche.net/WNCe54PoGxObY8PCXUxMGQ0Gwss=/480x270/smart/d8c10e7fd21a485c909a5b4c5d99e611/ccmcms-commentcamarche/20456790.jpg"
+                                    alt="Photo de profil"
+                                >
+                            </div>
                             <input type="file" id="account_photo" name="photo" accept="image/*">
                         </div>
 
