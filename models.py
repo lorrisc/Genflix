@@ -10,6 +10,10 @@ class User(db.Model):
     age = db.Column(db.Integer, nullable=True)
     country = db.Column(db.String(100), nullable=True)
     photo_url = db.Column(db.String(255), nullable=True)
+    #pour supprimer tous les viewed en cascade
+    viewed_items = db.relationship('Viewed', cascade="all, delete-orphan", backref='user_viewed')
+    #pour supprimer tous les watchlists en cascade
+    watchlist_items = db.relationship('Watchlist', cascade="all, delete-orphan", backref='owner')
 
     @classmethod
     def get_by_username(cls, username):
@@ -62,3 +66,29 @@ class Viewed(db.Model):
 
         db.session.commit()
         return viewed_entry
+
+
+class Watchlist(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    show_id = db.Column(db.Integer, nullable="False")
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    user = db.relationship("User", backref="watchlist_items")
+
+    @classmethod
+    def add_watchlist(cls, show_id, user_id):
+        watchlist = cls(
+            show_id=show_id,
+            user_id = user_id,
+        )
+        db.session.add(watchlist)
+        db.session.commit()
+        return watchlist
+
+    @classmethod
+    def remove_from_watchlist(cls, user_id, show_id):
+        item = cls.query.filter_by(user_id=user_id, show_id=show_id).first()
+        if item:
+            db.session.delete(item)
+            db.session.commit()
+            return True
+        return False
