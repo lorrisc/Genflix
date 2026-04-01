@@ -18,6 +18,7 @@ function removeCardFromDom(showId) {
     }
     if (watchlistContent && watchlistContent.children.length === 0) {
         setStatus("Votre watchlist est vide.");
+        showNotification('error', "Votre watchlist est vide.");
     }
 }
 
@@ -33,12 +34,16 @@ async function removeFromWatchlist(showId) {
 
         if (!response.ok) {
             setStatus(data.error || "Erreur lors de la suppression.");
+            showNotification('error', "Erreur lors de la suppression.");
             return;
+        } else {
+            showNotification('success', "Série supprimé de votre watchlist.");
         }
 
         removeCardFromDom(showId);
     } catch (error) {
         setStatus("Erreur reseau, veuillez reessayer.");
+        showNotification('error', "Erreur réseau, veuillez ressayer.");    
     }
 }
 
@@ -106,6 +111,7 @@ async function loadWatchlist() {
         if (!response.ok) {
             if (response.status === 401) {
                 setStatus("Vous devez etre connecte.");
+                showNotification('error', "Vous devez etre connecte.");
                 return;
             }
             setStatus(data.error || "Erreur lors du chargement.");
@@ -115,6 +121,7 @@ async function loadWatchlist() {
         renderWatchlist(data.watchlist || []);
     } catch (error) {
         setStatus("Erreur reseau, veuillez reessayer.");
+        showNotification('error', "veuillez reessayer.");
     }
 }
 

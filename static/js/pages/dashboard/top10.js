@@ -20,6 +20,7 @@ async function getTop10() {
         if (!response.ok) {
             if (response.status === 401) {
                 console.error("Vous devez être connecté pour voir le Top 10");
+                showNotification('error', "Erreur 401");
                 return;
             }
         }

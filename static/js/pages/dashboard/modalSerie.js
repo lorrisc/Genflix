@@ -4,6 +4,7 @@ async function getMovieInfo(idMovie) {
 
         if (!response.ok) {
             console.error("Erreur lors de la recherche (Statut:", response.status, ")")
+            showNotification('error', "Erreur");
             return [];
         }
 
@@ -11,12 +12,14 @@ async function getMovieInfo(idMovie) {
 
         if (data.error) {
             console.error("Erreur API backend:", data.error)
+            showNotification('error', "Erreur");
             return [];
         }
         return data.show || []
 
     } catch (error) {
         console.error("Une erreur réseau est survenue:", error);
+        showNotification('error', "Erreur");
         return []
     }
 }
@@ -27,6 +30,7 @@ async function getMovieNetwork(idMovie) {
 
         if (!response.ok) {
             console.error("Erreur lors de la recherche (Statut:", response.status, ")")
+            showNotification('error', "Erreur");
             return [];
         }
 
@@ -34,6 +38,7 @@ async function getMovieNetwork(idMovie) {
 
         if (data.error) {
             console.error("Erreur API backend:", data.error)
+            showNotification('error', "Erreur");
             return [];
         }
 
@@ -41,6 +46,7 @@ async function getMovieNetwork(idMovie) {
 
     } catch (error) {
         console.error("Une erreur réseau est survenue:", error);
+        showNotification('error', "Erreur");
         return []
     }
 }

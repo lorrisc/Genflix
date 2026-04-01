@@ -8,6 +8,7 @@ async function getSeries(searchValue) {
 
         if (!response.ok) {
             console.error("Erreur lors de la recherche (Statut:", response.status, ")")
+            showNotification('error', "Erreur lors de la recherche.");
             return [];
         }
 
@@ -15,6 +16,7 @@ async function getSeries(searchValue) {
 
         if (data.error) {
             console.error("Erreur API backend:", data.error)
+            showNotification('error', "Erreur lors de la recherche.");
             return [];
         }
 
@@ -22,10 +24,11 @@ async function getSeries(searchValue) {
 
     } catch (error) {
         console.error("Une erreur réseau est survenue:", error);
+        showNotification('error', "Erreur réseau.");
         return []
     }
 }
-function sendNotation(btnJaimepas, btnneutre, btnjaime, element) {
+function sendNotation(btnJaimepas, btnneutre, btnjaime, element, container) {
     const submitRating = async (rate) => {
         try {
             const response = await fetch('/addviewed', {
@@ -41,6 +44,7 @@ function sendNotation(btnJaimepas, btnneutre, btnjaime, element) {
 
             if (!response.ok) {
                 console.error("Erreur HTTP lors de l'enregistrement de la note :", response.status);
+                showNotification('error', "Erreur lors de l'enregistrement de la note.");
                 return;
             }
 
@@ -48,13 +52,17 @@ function sendNotation(btnJaimepas, btnneutre, btnjaime, element) {
 
             if (data.error) {
                 console.error("Erreur serveur :", data.error);
+                showNotification('error', "Erreur technique.");
             } else if (data.ok) {
                 getHistorique()
                 console.log(`La note ${rate} pour "${element.name}" a bien été enregistrée !`);
+                showNotification('success', `La note ${rate} pour "${element.name}" a bien été enregistrée !`);
+                container.remove();
             }
 
         } catch (error) {
             console.error("Une erreur réseau est survenue :", error);
+            showNotification('error', "Erreur technique.");
         }
     };
 
@@ -117,6 +125,7 @@ function addSerieManager() {
                     return;
                 }
 
+                resultSearchContainer.innerHTML = "";
                 data.forEach(element => {
                     const eltContainer = createElement("div", resultSearchContainer, { class: "searchPopup_movie"})
                     const card = createElement("div", eltContainer, { class: "card", attributes: {'title': 'Afficher info série'} })
@@ -128,12 +137,13 @@ function addSerieManager() {
                     const btnJaimepas = createElement("button", notation, { class: "searchPopup_movie__notation__btn__jaimepas", text: '👎'})
                     const btnneutre = createElement("button", notation, { class: "searchPopup_movie__notation__btn__neutre", text: '😐'})
                     const btnjaime = createElement("button", notation, { class: "searchPopup_movie__notation__btn__jaime", text: '🧡'})
-                    sendNotation(btnJaimepas, btnneutre, btnjaime, element) // Event listener pour envoyer au back son avis sur la série
+                    sendNotation(btnJaimepas, btnneutre, btnjaime, element, eltContainer) // Event listener pour envoyer au back son avis sur la série
                     createElement("h3", eltContainer, { text: element.name})
                 });
             }
         });
 
         popupAddView.classList.add('active');
+        inputSearch.focus()
     });
 }

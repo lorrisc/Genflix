@@ -39,6 +39,21 @@
     overflow: clip;
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
+    cursor: pointer;
+}
+
+.popup__content__content__containerCard .card::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 50%;
+    z-index: 1;
+    transition: background var(--transition-second) var(--transition-type), height var(--transition-second) var(--transition-type);
+}
+.popup__content__content__containerCard .card:hover::after, .popup__content__content__containerCard .card:focus::after {
+    /* focus inutile pour le moment il faut basculer les div en bouton pour pouvoir tabuler */
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
+
 }
 
 .popup__content__content__containerCard .card img {
