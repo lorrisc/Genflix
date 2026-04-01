@@ -54,3 +54,33 @@ function createElement(tag, parent, options = {}) {
 
     return element;
 }
+
+
+/**
+ * Affiche une notification à l'écran
+ * @param {string} type - 'success' pour vert, 'error' pour rouge
+ * @param {string} message - Le texte à afficher
+ */
+function showNotification(type, message) {
+    const container = document.getElementById('toast-container');
+    console.log(container);
+    
+    const toast = createElement('div', container, {class: ["toast", type]});
+    createElement('span', toast, {text : message});
+
+    const closeBtn = createElement('button', toast, {class: 'toast-close', html: '&times;'});
+    
+    closeBtn.onclick = function() {
+        toast.remove();
+    };
+
+    // Suppression au bout de 10 s
+    setTimeout(() => {
+        if (toast.parentElement) {
+            toast.remove();
+        }
+    }, 10000);
+}
+
+// showNotification('success', 'Les données ont été sauvegardées avec succès !');
+// showNotification('error', 'Erreur : Impossible de se connecter au serveur.');

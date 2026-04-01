@@ -9,6 +9,7 @@
     <link href="{{url_for('static', filename='css/style.css') }}?v=260331" rel="stylesheet">
     <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/toast.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/dashboard/dashboard-style.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/components/carousel.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/components/slider.css') }}" rel="stylesheet">
@@ -98,6 +99,8 @@
             <div class="popup__content__content"></div>
         </div>
     </div>
+
+    <div id="toast-container"></div>
 
     {% include 'elements/footer.html' %}
 </body>

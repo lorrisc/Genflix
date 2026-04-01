@@ -75,7 +75,7 @@ main > section:has(.carousel) {
     font-family: var(--font-secondary);
     background: transparent;
 }
-#recommandationContent {
+#recommandationContent__carsouselContainer {
     cursor: pointer;
 }
 
