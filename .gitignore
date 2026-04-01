@@ -6,4 +6,5 @@ instance/app.db
 app.db
 *.db
 instance/
+static/assets/images/profiles/
 static/assets/images/profiles

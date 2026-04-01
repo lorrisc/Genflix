@@ -85,8 +85,8 @@ function addSerieManager() {
         
         content.innerHTML = "";
 
-        const inputSearch = createElement("input", content, { attributes: { "type": "text", "placeholder": "Rechercher une série..." }});
-        const resultSearchContainer = createElement("div", content);
+        const inputSearch = createElement("input", content, { attributes: { "type": "text", "placeholder": "Rechercher une série...", "name": "serieName" }});
+        const resultSearchContainer = createElement("div", content, { class: "popup__content__content__containerCard" });
 
         inputSearch.addEventListener('input', async (event) => {
             const searchValue = event.target.value.trim();
@@ -103,15 +103,14 @@ function addSerieManager() {
                 }
 
                 data.forEach(element => {
-                    createElement("p", resultSearchContainer, { text: element.name });
                     const eltContainer = createElement("div", resultSearchContainer, { class: "searchPopup_movie"})
                     const card = createElement("div", eltContainer, { class: "card" })
                     createElement("img", card, {attributes:{"src":element.image}})
                     const notation = createElement("div", eltContainer, { class: "searchPopup_movie__notation"})
-                    const btnJaimepas = createElement("button", notation, { class: "searchPopup_movie__notation__btn__jaimepas", attributes: {'value': '👎'}})
-                    const btnneutre = createElement("button", notation, { class: "searchPopup_movie__notation__btn__neutre", attributes: {'value': '😐'}})
-                    const btnjaime = createElement("button", notation, { class: "searchPopup_movie__notation__btn__jaime", attributes: {'value': '🧡'}})
-                    sendNotation(btnJaimepas, btnneutre, btnjaime, element)
+                    const btnJaimepas = createElement("button", notation, { class: "searchPopup_movie__notation__btn__jaimepas", text: '👎'})
+                    const btnneutre = createElement("button", notation, { class: "searchPopup_movie__notation__btn__neutre", text: '😐'})
+                    const btnjaime = createElement("button", notation, { class: "searchPopup_movie__notation__btn__jaime", text: '🧡'})
+                    sendNotation(btnJaimepas, btnneutre, btnjaime, element) // Event listener pour envoyer au back son avis sur la série
                     createElement("h3", eltContainer, { text: element.name})
                 });
             }

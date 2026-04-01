@@ -1,0 +1,101 @@
+#popupAddView .popup__content__content {
+    padding: var(--espacement-petit) var(--espacement-normal);
+    gap: var(--espacement-normal);
+    display: flex;
+    flex-direction: column;
+}
+#popupAddView .popup__content__content input {
+    height: 48px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--color-private-black);
+    background: var(--color-cursed-black);
+    color: var(--color-main-text);
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+    padding: 0 var(--espacement-petit);
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.popup__content__content__containerCard {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacement-normal);
+}
+
+
+.popup__content__content__containerCard .searchPopup_movie {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: var(--border-radius-large);
+    overflow: clip;
+    width: 200px;
+    height: 350px;
+}
+
+.popup__content__content__containerCard .card {
+    position: relative;
+    overflow: clip;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.popup__content__content__containerCard .card img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.popup__content__content__containerCard .searchPopup_movie__notation {
+    width: 100%;
+    height: 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 1fr;
+    grid-column-gap: 0px;
+    grid-row-gap: 0px;
+}
+.popup__content__content__containerCard .searchPopup_movie__notation > button {
+    background: none;
+    border: 1px solid var(--color-private-black);
+    font-size: var(--text-size-big);
+    cursor: pointer;
+    transition: border var(--transition-second) var(--transition-type);
+}
+.popup__content__content__containerCard h3 {
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    box-sizing: border-box;
+    background: var(--color-nero);
+    font-weight: var(--text-bold);
+    font-family: var(--font-secondary);
+}
+
+
+.popup__content__content__containerCard .searchPopup_movie__notation > button:nth-child(3) {
+    background: var(--color-green-soft);
+    border: solid 1px var(--color-green-soft);
+}
+.popup__content__content__containerCard .searchPopup_movie__notation > button:nth-child(2) {
+    background: var(--color-yellow-soft);
+    border: solid 1px var(--color-yellow-soft);
+}
+.popup__content__content__containerCard .searchPopup_movie__notation > button:nth-child(1) {
+    background: var(--color-red-soft);
+    border: solid 1px var(--color-red-soft);
+}
+.popup__content__content__containerCard .searchPopup_movie__notation > button:nth-child(3):hover, .popup__content__content__containerCard .searchPopup_movie__notation > button:nth-child(3):focus {
+    border: solid 1px var(--color-green);
+}
+.popup__content__content__containerCard .searchPopup_movie__notation > button:nth-child(2):hover, .popup__content__content__containerCard .searchPopup_movie__notation > button:nth-child(2):focus {
+    border: solid 1px var(--color-yellow);
+}
+.popup__content__content__containerCard .searchPopup_movie__notation > button:nth-child(1):hover, .popup__content__content__containerCard .searchPopup_movie__notation > button:nth-child(1):focus {
+    border: solid 1px var(--color-red);
+}
