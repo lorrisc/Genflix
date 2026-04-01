@@ -125,6 +125,20 @@
     padding: var(--espacement-petit);
 }
 
+.accountPhotoPreviewWrap {
+    display: flex;
+    justify-content: center;
+}
+
+.accountPhotoPreview {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 1px solid var(--color-main-text);
+    object-fit: cover;
+    background: var(--color-cursed-black);
+}
+
 .accountForm__field input::placeholder {
     color: var(--color-steel-wool);
 }
