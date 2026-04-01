@@ -553,11 +553,7 @@ def get_watchlist_ids():
 
         return {
             "status": "success",
-<<<<<<< backend/watchlist
             "watchlist": result,
-=======
-            "watchlist_shows_ids": watchlist_shows_ids,
->>>>>>> main
             "count": len(watchlist_shows_ids)
         }, 200
 
