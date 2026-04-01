@@ -43,9 +43,27 @@ async function removeMovieInWatchList(showID, btn) {
     }
 }
 
+async function rejectMovie(showID, btn) {
+    try {
+        const response = await fetch(`/api/recommandation-refuse/${showID}`, { // TODO : Confirmer l'URL de la route une fois codé dans le backend
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
 
-function rejectMovie(showID) {
-    
+        const data = await response.json();
+
+        if (response.ok) {
+            console.log("Succès:", data.message);
+            btn.classList.add('desactive')
+        } else {
+            console.error("Erreur backend:", data.error || data.message);
+        }
+
+    } catch (error) {
+        console.error("Erreur réseau:", error);
+    }
 }
 
 function displayRecommendations(data) {
@@ -83,7 +101,7 @@ function displayRecommendations(data) {
                 }
             });
             btnNeMinteressePas.addEventListener('click', (e) => {
-                addMovieInWatchList(show.id)
+                rejectMovie(show.id, btnNeMinteressePas)
             });
         });
     };
