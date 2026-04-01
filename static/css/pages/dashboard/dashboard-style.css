@@ -92,3 +92,21 @@ main > section > p {
     background: var(--color-rainy-grey) !important;
     border-color: var(--color-rainy-grey) !important;
 }
+
+#top10Content .card .cardFilm__rank {
+    position: absolute;
+    top: 220px;  /* Décale le chiffre vers le haut pour chevaucher */
+    left: 0px; /* Décale le chiffre vers la gauche */
+    font-size: 120px; /* Taille massive */
+    font-weight: 900;
+    font-family: var(--font-sensationnel), sans-serif; /* Utilisez votre police la plus impactante */
+    z-index: 3;
+    color: var(--color-cursed-black);
+    text-shadow: 
+    -1px -1px 0 var(--color-yellow-soft),
+    1px -1px 0 var(--color-yellow-soft),
+    -1px  1px 0 var(--color-yellow-soft),
+    1px  1px 0 var(--color-yellow-soft);
+    /* Text shadow car -webkit-text-stroke ne permet pas de créer une petite bordure */
+    /* -webkit-text-stroke: 0.1px var(--color-yellow-soft); */
+}

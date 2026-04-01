@@ -434,8 +434,8 @@ def get_network_info(show_id):
 
 
 @api.route("/api/top10", methods=["GET"])
-@login_required
 def top10_shows():
+# Pas de login required ici pour la route home (utilisateur non connecté)
     # Retourne le top10 du jour selon tvmaze
     today = date.today().isoformat()
     url = "https://api.tvmaze.com/schedule"
