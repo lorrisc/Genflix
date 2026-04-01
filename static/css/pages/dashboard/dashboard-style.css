@@ -50,6 +50,7 @@ main > section > p {
 }
 #recommandationContent__carsouselContainer .cardContainer .card {
     flex-grow: 1;
+    border-radius: 0;
 }
 #recommandationContent__carsouselContainer .cardContainer .recommandationContent__carsouselContainer__containerBtns {
     width: 100%;
