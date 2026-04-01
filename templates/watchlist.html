@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watchlist - Genflix</title>
+
+    <link href="{{url_for('static', filename='css/reset.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/watchlist/watchlist.css') }}" rel="stylesheet">
+
+    <script src="{{url_for('static', filename='js/fct-generiques.js') }}"></script>
+    <script src="{{url_for('static', filename='js/pages/watchlist/watchlist.js') }}" defer></script>
+
+    {% include 'elements/meta-favicon.html' %}
+</head>
+<body>
+    {% include 'elements/header.html' %}
+
+    <main>
+        <section id="watchlistSection">
+            <div class="watchlistHeader">
+                <h2>Ma watchlist</h2>
+                <p>Retrouvez ici toutes les series que vous avez sauvegardees.</p>
+            </div>
+
+            <div id="watchlistStatus" class="watchlistStatus">Chargement...</div>
+            <div id="watchlistContent" class="watchlistGrid"></div>
+        </section>
+    </main>
+
+    {% include 'elements/footer.html' %}
+</body>
+</html>
