@@ -99,7 +99,7 @@
 .registerForm__field {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: var(--espacement-extra-petit);
     margin-bottom: var(--espacement-normal);
 }
 

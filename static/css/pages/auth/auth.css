@@ -99,7 +99,7 @@
 .authForm__field {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: var(--espacement-extra-petit);
 }
 
 .authForm__field label {
