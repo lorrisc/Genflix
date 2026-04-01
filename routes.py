@@ -538,7 +538,7 @@ def get_watchlist_ids():
                 "count": 0,
                 "message": "La watchlist est vide"
             }, 200
-            
+
         watchlist_shows_ids = [show.show_id for show in shows]
         return {
             "status": "success",
