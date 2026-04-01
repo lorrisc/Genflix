@@ -6,6 +6,25 @@ function displayHistorique(series) {
         const card = createElement("div", historiqueSlider, { class: "card" })
         createElement("img", card, { attributes: { "src": show.image, alt:"Affiche de " + show.name } })
         createElement("p", card, { class: "cardFilm__titre", text: show.name })
+
+        let className = null
+        let text = null
+
+        if (show.rate == 0) {
+            className = 'neutre'
+            textVal = '😐'
+        } else if (show.rate == 1) {
+            className = 'good'
+            textVal = '🧡'
+        } else if (show.rate == -1) {
+            className = 'pasbien'
+            textVal = '👎'
+        }
+
+        if (className && textVal) {
+            const divAvis = createElement("div", card, { class: [className, "card__avisUser"]})
+            createElement("p", divAvis, { text:textVal })
+        }
     });
 }
 

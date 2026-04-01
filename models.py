@@ -13,7 +13,7 @@ class User(db.Model):
     #pour supprimer tous les viewed en cascade
     viewed_items = db.relationship('Viewed', cascade="all, delete-orphan", backref='user_viewed')
     #pour supprimer tous les watchlists en cascade
-    watchlist_items = db.relationship('Watchlist', cascade="all, delete-orphan", backref='owner')
+    watchlist_items = db.relationship('Watchlist', cascade="all, delete-orphan", back_populates='user')
 
     @classmethod
     def get_by_username(cls, username):
@@ -72,7 +72,7 @@ class Watchlist(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     show_id = db.Column(db.Integer, nullable="False")
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
-    user = db.relationship("User", backref="watchlist_items")
+    user = db.relationship("User", back_populates="watchlist_items")
 
     @classmethod
     def add_watchlist(cls, show_id, user_id):
