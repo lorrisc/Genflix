@@ -1,0 +1,194 @@
+#accountSection {
+    padding-top: 150px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    align-items: stretch;
+    gap: var(--espacement-large);
+}
+
+#accountSection__left {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--espacement-normal);
+}
+
+#accountSection__left h2 {
+    font-size: 8rem;
+    display: flex;
+    flex-direction: column;
+    line-height: 0.8;
+}
+
+#accountSection__left h2 span:first-child,
+#accountSection__left h2 span:last-child {
+    text-transform: uppercase;
+    font-family: var(--font-sensationnel);
+    font-weight: var(--text-bold);
+}
+
+#accountSection__left h2 span.text-c-yellow {
+    font-weight: var(--text-thin);
+}
+
+#accountSection__left p {
+    color: var(--color-secondary-text);
+    line-height: 1.7;
+    font-size: var(--text-size-big);
+    max-width: 650px;
+}
+
+#accountSection__right {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.accountCard {
+    width: 100%;
+    max-width: 560px;
+    background: var(--color-nero);
+    border: 1px solid var(--color-yellow-soft);
+    border-radius: var(--border-radius-large);
+    box-shadow: var(--shadow-gold-little);
+    padding: var(--espacement-normal-large);
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacement-normal);
+}
+
+.accountCard__topActions {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.accountBackLink {
+    color: var(--color-secondary-text);
+    text-decoration: none;
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+    transition: color var(--transition-second) var(--transition-type);
+}
+
+.accountBackLink:hover,
+.accountBackLink:focus {
+    color: var(--color-yellow);
+}
+
+.accountCard h3 {
+    font-family: var(--font-sensationnel);
+    font-size: var(--text-size-big-big);
+    text-transform: uppercase;
+}
+
+.accountCard__subtitle {
+    color: var(--color-secondary-text);
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+}
+
+.accountForm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacement-normal);
+}
+
+.accountForm__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacement-extra-petit);
+}
+
+.accountForm__field label {
+    color: var(--color-main-text);
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+}
+
+.accountForm__field input {
+    height: 48px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--color-private-black);
+    background: var(--color-cursed-black);
+    color: var(--color-main-text);
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+    padding: 0 var(--espacement-petit);
+    box-sizing: border-box;
+}
+
+.accountForm__field input[type="file"] {
+    height: auto;
+    padding: var(--espacement-petit);
+}
+
+.accountForm__field input::placeholder {
+    color: var(--color-steel-wool);
+}
+
+.accountForm__field input:focus {
+    outline: none;
+    border-color: var(--color-yellow);
+    box-shadow: var(--shadow-gold-little);
+}
+
+.accountForm__field input[readonly] {
+    opacity: 0.8;
+}
+
+.accountForm__submit {
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+}
+
+.accountMsg {
+    min-height: 1.2em;
+    text-align: center;
+    color: var(--color-main-text);
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+}
+
+.accountMsg.is-error {
+    color: var(--color-red);
+}
+
+.accountMsg.is-success {
+    color: var(--color-green);
+}
+
+@media (max-width: 1200px) {
+    #accountSection {
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    #accountSection__left,
+    #accountSection__right {
+        width: 100%;
+    }
+
+    #accountSection__left h2 {
+        font-size: 5.5rem;
+    }
+
+    #accountSection__left p {
+        max-width: none;
+        font-size: var(--text-size-main-big);
+    }
+}
+
+@media (max-width: 768px) {
+    #accountSection {
+        gap: var(--espacement-normal-large);
+    }
+
+    #accountSection__left h2 {
+        font-size: 4rem;
+    }
+}

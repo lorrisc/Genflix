@@ -71,18 +71,31 @@ def call_gemini(user):
 
 @api.route("/api/register", methods=["POST"])
 def register():
-    # TODO: ajouter l'enregistrement des champs age et country en base
     data = request.get_json() or {}
     username = data.get("username", "").strip()
     password = data.get("password", "").strip()
+    age_raw = data.get("age")
+    country = (data.get("country") or "").strip() or None
+
+    age = None
+    if age_raw not in (None, ""):
+        try:
+            age = int(age_raw)
+        except (ValueError, TypeError):
+            return {"error": "Age invalide"}, 400
 
     if not username or not password:
         return {"error": "Champs requis"}, 400
 
     if User.get_by_username(username) is not None:
-        return {"error": "Nom d'utilisateur dÃ©jÃ  utilisÃ©"}, 400
+        return {"error": "Nom d'utilisateur déjà utilisé"}, 400
 
-    User.add_user(username, generate_password_hash(password))
+    User.add_user(
+        username,
+        generate_password_hash(password),
+        age=age,
+        country=country,
+    )
     session["user"] = username
     return {"ok": True}
 
@@ -121,6 +134,45 @@ def login():
 @login_required
 def logout():
     session.clear()
+    return {"ok": True}
+@api.route("/api/account/me", methods=["GET"])
+@login_required
+def account_me():
+    user = g.user
+    return {
+        "ok": True,
+        "user": {
+            "username": user.username,
+            "age": user.age,
+            "country": user.country,
+            "photo_url": user.photo_url,
+        },
+    }
+
+
+@api.route("/api/account/update", methods=["POST"])
+@login_required
+def account_update():
+    data = request.get_json() or {}
+    age_raw = data.get("age")
+    country = (data.get("country") or "").strip() or None
+    photo_url = data.get("photo_url")
+
+    age = None
+    if age_raw not in (None, ""):
+        try:
+            age = int(age_raw)
+        except (ValueError, TypeError):
+            return {"error": "Age invalide"}, 400
+
+    user = g.user
+    user.age = age
+    user.country = country
+    # Upload image backend à faire plus tard: on autorise seulement un chemin déjà résolu.
+    if isinstance(photo_url, str):
+        user.photo_url = photo_url.strip() or None
+
+    db.session.commit()
     return {"ok": True}
 
 @api.route("/api/recommandation", methods=["POST"])
@@ -234,6 +286,7 @@ def get_network_info(show_id):
         return {"network_info": result}
     except requests.exceptions.RequestException:
         return {"error": "TVmaze API unreachable"}, 502
+
 
 
 
