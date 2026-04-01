@@ -17,10 +17,14 @@ function displayRecommendations(data) {
         const group = createElement("div", parentContainer, { class: "group", attributes:attrs })
 
         series.forEach((show, index) => {
-            const card = createElement("div", group, { class: "card" });
+            const cardContainer = createElement("div", group, { class: "cardContainer" });
+            const card = createElement("div", cardContainer, { class: "card" });
             createElement("span", card, { class: "cardFilm__rank", text: (index + 1) })
             createElement("img", card, { attributes: { "src": show.image, "alt": "Affiche de " + show.name } });
             createElement("p", card, { class: "cardFilm__titre", text: show.name });
+            const containerBtns = createElement("div", cardContainer, { class: "recommandationContent__carsouselContainer__containerBtns"})
+            const btnWatchList = createElement("button", containerBtns, { class: "recommandationContent__carsouselContainer__containerBtns__btnWatchList", text: '💾', attributes: { 'title': 'Enregistrer dans ma watchlist'}})
+            const btnNeMinteressePas = createElement("button", containerBtns, { class: "recommandationContent__carsouselContainer__containerBtns__btnNeMinteressePas", text: '👎', attributes: { 'title': 'Cette série ne m\'interesse pas'}})
         });
     };
 
