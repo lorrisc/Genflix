@@ -15,6 +15,7 @@
     <link href="{{url_for('static', filename='css/pages/dashboard/addSerie.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/dashboard/popup.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/dashboard/popup-search.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/dashboard/modalSerie.css') }}" rel="stylesheet">
 
     <script src="{{url_for('static', filename='js/fct-generiques.js') }}"></script>
     <script src="{{url_for('static', filename='js/components/slider.js') }}"></script>
@@ -22,6 +23,7 @@
     <script src="{{url_for('static', filename='js/pages/dashboard/addSeries.js') }}" defer></script>
     <script src="{{url_for('static', filename='js/pages/dashboard/historiqueViewed.js') }}" defer></script>
     <script src="{{url_for('static', filename='js/pages/dashboard/recommandation.js') }}" defer></script>
+    <script src="{{url_for('static', filename='js/pages/dashboard/modalSerie.js') }}" defer></script>
     <script src="{{url_for('static', filename='js/pages/dashboard/dashboard.js') }}" defer></script>
 
     {% include 'elements/meta-favicon.html' %}
@@ -87,7 +89,7 @@
     <div id="popupViewMovie" class="popup">
         <div class="popup__content">
             <div class="popup__content__header">
-                <h2>Titre</h2>
+                <h2>Voir une série</h2>
                 <button class="popup__content__close">✕</button>
             </div>
             <div class="popup__content__content"></div>

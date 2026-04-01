@@ -86,6 +86,9 @@ function displayRecommendations(data) {
 
         series.forEach((show, index) => {
             const cardContainer = createElement("div", group, { class: "cardContainer" });
+            cardContainer.addEventListener('click', () => {
+                buildModalMovie(show.id)
+            })
             const card = createElement("div", cardContainer, { class: "card" });
             createElement("span", card, { class: "cardFilm__rank", text: (index + 1) })
             createElement("img", card, { attributes: { "src": show.image, "alt": "Affiche de " + show.name } });

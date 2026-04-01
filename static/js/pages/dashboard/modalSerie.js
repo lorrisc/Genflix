@@ -1,0 +1,159 @@
+async function getMovieInfo(idMovie) {
+    try {
+        const response = await fetch(`/api/shows/${encodeURIComponent(idMovie)}`);
+
+        if (!response.ok) {
+            console.error("Erreur lors de la recherche (Statut:", response.status, ")")
+            return [];
+        }
+
+        const data = await response.json();
+
+        if (data.error) {
+            console.error("Erreur API backend:", data.error)
+            return [];
+        }
+        return data.show || []
+
+    } catch (error) {
+        console.error("Une erreur réseau est survenue:", error);
+        return []
+    }
+}
+
+async function getMovieNetwork(idMovie) {
+        try {
+        const response = await fetch(`/api/network/${encodeURIComponent(idMovie)}`);
+
+        if (!response.ok) {
+            console.error("Erreur lors de la recherche (Statut:", response.status, ")")
+            return [];
+        }
+
+        const data = await response.json();
+
+        if (data.error) {
+            console.error("Erreur API backend:", data.error)
+            return [];
+        }
+
+        return data.network_info || []
+
+    } catch (error) {
+        console.error("Une erreur réseau est survenue:", error);
+        return []
+    }
+}
+
+async function buildModalMovie(idMovie) {
+    // Affiche la popup d'un film pour afficher ces informations
+    const basicInfo = await getMovieInfo(idMovie);
+    const networkInfo = await getMovieNetwork(idMovie);
+
+    const popupViewMovie = document.getElementById('popupViewMovie');
+    const content = popupViewMovie.querySelector('.popup__content__content');
+    const closeBtn = popupViewMovie.querySelector('.popup__content__close');
+    closeBtn.addEventListener('click', (e) => {
+        popupViewMovie.classList.remove('active')
+        return
+    });
+    content.innerHTML = "";
+
+    const infoSerieContainer = createElement("div", content, {id: 'popupViewMovie__infoSerie'})
+    console.log(basicInfo);
+    
+    const infoSerieContainer__img = createElement("div", infoSerieContainer, {id: 'popupViewMovie__infoSerie__imgContainer'})
+    createElement("img", infoSerieContainer__img, { attributes:{src:basicInfo.image}})
+
+    const infoSerieContainer__texte = createElement("div", infoSerieContainer, {id: 'popupViewMovie__infoSerie__textContainer'})
+    const texteTopLine = createElement("div", infoSerieContainer__texte, { id: 'popupViewMovie__infoSerie__textContainer__topLine'})
+    createElement("h3", texteTopLine, { text: basicInfo.name})
+    const texteTopLineRight = createElement("div", texteTopLine)
+    const texteTopLineRightNote = createElement("div", texteTopLineRight, {id: 'popupViewMovie__infoSerie__textContainer__topLine__rateC'})
+    texteTopLineRightNote.innerHTML = `
+        <svg width="800px" height="800px" viewBox="0 -0.5 33 33" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+            <title>star</title>
+            <desc>Created with Sketch.</desc>
+            <defs>
+
+        </defs>
+            <g id="Vivid.JS" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                <g id="Vivid-Icons" transform="translate(-903.000000, -411.000000)" fill="#EBBE4D">
+                    <g id="Icons" transform="translate(37.000000, 169.000000)">
+                        <g id="star" transform="translate(858.000000, 234.000000)">
+                            <g transform="translate(7.000000, 8.000000)" id="Shape">
+                                <polygon points="27.865 31.83 17.615 26.209 7.462 32.009 9.553 20.362 0.99 12.335 12.532 10.758 17.394 0 22.436 10.672 34 12.047 25.574 20.22">
+
+        </polygon>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </svg>
+    `
+    createElement('p', texteTopLineRightNote, { text:basicInfo.rating})
+
+    const offLink = createElement('a', texteTopLineRight, { attributes: { href: networkInfo.official_site, 'target': '_blank' }})
+    offLink.innerHTML = `
+        <svg width="800px" height="800px" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M7.05025 1.53553C8.03344 0.552348 9.36692 0 10.7574 0C13.6528 0 16 2.34721 16 5.24264C16 6.63308 15.4477 7.96656 14.4645 8.94975L12.4142 11L11 9.58579L13.0503 7.53553C13.6584 6.92742 14 6.10264 14 5.24264C14 3.45178 12.5482 2 10.7574 2C9.89736 2 9.07258 2.34163 8.46447 2.94975L6.41421 5L5 3.58579L7.05025 1.53553Z" fill="#EAEAEA"/>
+        <path d="M7.53553 13.0503L9.58579 11L11 12.4142L8.94975 14.4645C7.96656 15.4477 6.63308 16 5.24264 16C2.34721 16 0 13.6528 0 10.7574C0 9.36693 0.552347 8.03344 1.53553 7.05025L3.58579 5L5 6.41421L2.94975 8.46447C2.34163 9.07258 2 9.89736 2 10.7574C2 12.5482 3.45178 14 5.24264 14C6.10264 14 6.92742 13.6584 7.53553 13.0503Z" fill="#EAEAEA"/>
+        <path d="M5.70711 11.7071L11.7071 5.70711L10.2929 4.29289L4.29289 10.2929L5.70711 11.7071Z" fill="#EAEAEA"/>
+        </svg>
+    `
+
+    const lineTwo = createElement("div", infoSerieContainer__texte, { id: 'popupViewMovie__infoSerie__textContainer__lineTwo'})
+    basicInfo.genres.forEach(genre => {
+        createElement('div', lineTwo, { class:'bulle', text: genre})
+    });
+    
+    const lineThree = createElement("div", infoSerieContainer__texte, { id: 'popupViewMovie__infoSerie__textContainer__lineThree'})
+    lineThree.innerHTML = basicInfo.summary
+    
+    const lineFour = createElement("div", infoSerieContainer__texte, { id: 'popupViewMovie__infoSerie__textContainer__lineFour'})
+    if (networkInfo.streaming) {
+        createElement('p', lineFour, { text: 'Disponibilité Streaming : ' + networkInfo.streaming})
+    }
+    if (networkInfo.tv_network) {
+        createElement('p', lineFour, { text: 'Disponibilité TV : ' + networkInfo.tv_network})
+    }
+    // TODO : rendre plus beau l'affichage des disponible tv_network et streaming avec logo et url si possible des plateformes
+
+    // TODO : ajouter film proche. Faire une demande à Gemini
+
+    // TODO : ajouter la modal de lecture
+    // Si URL connu alors l'afficher sinon afficher un input text qui attend le format pour le player
+
+    popupViewMovie.classList.add('active');
+}
+
+
+// @api.route("/api/network/<int:show_id>", methods=["GET"])
+// @api.route("/api/shows/<int:show_id>", methods=["GET"])
+
+// {
+//     "show": {
+//         "genres": [
+//             "Comedy",
+//             "Family"
+//         ],
+//         "id": 26020,
+//         "image": "https://static.tvmaze.com/uploads/images/medium_portrait/513/1283060.jpg",
+//         "language": "English",
+//         "name": "Young Sheldon",
+//         "rating": 7.4,
+//         "summary": "<p>For young Sheldon Cooper, it isn't easy growing up in East Texas. Being a once-in-a-generation mind capable of advanced mathematics and science isn't always helpful in a land where church and football are king. And while the vulnerable, gifted and somewhat na\u00efve Sheldon deals with the world, his very normal family must find a way to deal with him. His father, George, is struggling to find his way as a high school football coach and as father to a boy he doesn't understand. Sheldon's mother, Mary, fiercely protects and nurtures her son in a town where he just doesn't fit in. Sheldon's older brother, Georgie, does the best he can in high school, but it's tough to be cool when you're in the same classes with your odd younger brother. Sheldon's twin sister, Missy, sometimes resents all the attention Sheldon gets, but also remains the one person who can reliably tell Sheldon the truth. Finally, there's Sheldon's beloved Meemaw, his foul-mouthed, hard-drinking Texas grandmother who is very supportive of her grandson and his unique gifts. For 12 years on <i>The Big Bang Theory</i>, audiences have come to know the iconic, eccentric, and extraordinary Sheldon Cooper. This single-camera, half-hour comedy allows us the chance to meet him in childhood, as he embarks on his innocent, awkward, and hopeful journey toward the man he will become.</p>"
+//     }
+// }
+
+// {
+//   "network_info": {
+//     "imdb_link": "https://www.imdb.com/title/tt6226232/",
+//     "name": "Young Sheldon",
+//     "official_site": "http://www.cbs.com/shows/young-sheldon/",
+//     "streaming": null,
+//     "tv_network": "CBS"
+//   }
+// }
