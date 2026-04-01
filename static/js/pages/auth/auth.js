@@ -24,4 +24,4 @@ form.addEventListener('submit', async (e) => {
         const errorHTML = form.querySelector('.errorMsg');
         errorHTML.innerHTML = "Erreur technique, veuillez-ressayer";
     }
-})
+});
