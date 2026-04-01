@@ -464,3 +464,33 @@ def get_viewed():
             "image": show["image"] if show else None,
         })
     return {"ok": True, "viewed": result}
+
+
+
+@api.route('/api/delete/<user_id>', methods=['DELETE'])
+@login_required
+def delete_user(user_id):
+    delete_user_data(user_id)
+    user = User.query.filter_by(id = user_id)
+    
+    try:
+        db.session.delete(user)
+        db.session.commit()
+        
+        return {"message": "L'utilisateur a bien été supprimé."}, 200
+    
+    except Exception as e:
+        db.session.rollback()
+        return {"error": "Impossible de supprimer l'utilisateur"}, 500
+
+def delete_user_data(user_id):
+    delete_user_viewed(user_id)
+    delete_user_watchlist(user_id)
+
+def delete_user_viewed(user_id):
+    user_history = Viewed.query.filter_by(user_id=user_id).all()
+    for item in user_history:
+        db.session.delete(item)
+
+def delete_user_watchlist(user_id):
+   
