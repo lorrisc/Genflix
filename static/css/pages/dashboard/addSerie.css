@@ -1,10 +1,10 @@
-#recommandationContent__addSerieContainer {
+#viewHistContent__addSerieContainer {
     display: flex;
     flex-direction: column;
     gap: var(--espacement-normal);
     align-items: center;
 }
-#recommandationContent__addSerieContainer__btn {
+#viewHistContent__addSerieContainer__btn {
     width: 55px;
     height: 55px;
     border-radius: 50%;
@@ -17,14 +17,14 @@
         border var(--transition-second) var(--transition-type),
         color var(--transition-second) var(--transition-type);}
 
-#recommandationContent__addSerieContainer__btn:hover,
-#recommandationContent__addSerieContainer__btn:focus {
+#viewHistContent__addSerieContainer__btn:hover,
+#viewHistContent__addSerieContainer__btn:focus {
     background: var(--color-cursed-black);
     border: solid 1px var(--color-yellow);
     color: var(--color-yellow);
 }
 
-#recommandationContent__addSerieContainer label {
+#viewHistContent__addSerieContainer label {
     
     font-family: var(--font-secondary);
 }

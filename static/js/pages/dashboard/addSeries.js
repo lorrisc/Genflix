@@ -1,0 +1,122 @@
+async function getSeries(searchValue) {
+    if (!searchValue || searchValue.trim() === "") {
+        return [];
+    }
+
+    try {
+        const response = await fetch(`/api/search?name_movie=${encodeURIComponent(searchValue)}`);
+
+        if (!response.ok) {
+            console.error("Erreur lors de la recherche (Statut:", response.status, ")")
+            return [];
+        }
+
+        const data = await response.json();
+
+        if (data.error) {
+            console.error("Erreur API backend:", data.error)
+            return [];
+        }
+
+        return data.shows || []
+
+    } catch (error) {
+        console.error("Une erreur réseau est survenue:", error);
+        return []
+    }
+}
+function sendNotation(btnJaimepas, btnneutre, btnjaime, element) {
+    const submitRating = async (rate) => {
+        try {
+            const response = await fetch('/addviewed', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    show_id: element.id,
+                    rate: rate
+                })
+            });
+
+            if (!response.ok) {
+                console.error("Erreur HTTP lors de l'enregistrement de la note :", response.status);
+                return;
+            }
+
+            const data = await response.json();
+
+            if (data.error) {
+                console.error("Erreur serveur :", data.error);
+            } else if (data.ok) {
+                console.log(`La note ${rate} pour "${element.name}" a bien été enregistrée !`);
+            }
+
+        } catch (error) {
+            console.error("Une erreur réseau est survenue :", error);
+        }
+    };
+
+    // Attribution des événements click avec les notes correspondantes
+    btnJaimepas.addEventListener('click', (e) => {
+        submitRating(-1);
+    });
+    
+    btnneutre.addEventListener('click', (e) => {
+        submitRating(0);
+    });
+    
+    btnjaime.addEventListener('click', (e) => {
+        submitRating(1);
+    });
+}
+
+function addSerieManager() {
+    const btnAddSerie = document.getElementById('viewHistContent__addSerieContainer__btn');
+    
+    btnAddSerie.addEventListener('click', (e) => {
+        const popupAddView = document.getElementById('popupAddView');
+        const content = popupAddView.querySelector('.popup__content__content');
+        const closeBtn = popupAddView.querySelector('.popup__content__close');
+        closeBtn.addEventListener('click', (e) => {
+            popupAddView.classList.remove('active')
+            return
+        });
+        
+        content.innerHTML = "";
+
+        const inputSearch = createElement("input", content, { attributes: { "type": "text", "placeholder": "Rechercher une série..." }});
+        const resultSearchContainer = createElement("div", content);
+
+        inputSearch.addEventListener('input', async (event) => {
+            const searchValue = event.target.value.trim();
+            resultSearchContainer.innerHTML = "";
+
+            if (searchValue.length > 2) { 
+                const loadingText = createElement("p", resultSearchContainer, { text: "Recherche en cours..." });
+                const data = await getSeries(searchValue);
+                loadingText.remove();
+
+                if (data.length === 0) {
+                    createElement("p", resultSearchContainer, { text: "Aucun résultat trouvé." });
+                    return;
+                }
+
+                data.forEach(element => {
+                    createElement("p", resultSearchContainer, { text: element.name });
+                    const eltContainer = createElement("div", resultSearchContainer, { class: "searchPopup_movie"})
+                    const card = createElement("div", eltContainer, { class: "card" })
+                    createElement("img", card, {attributes:{"src":element.image}})
+                    const notation = createElement("div", eltContainer, { class: "searchPopup_movie__notation"})
+                    const btnJaimepas = createElement("button", notation, { class: "searchPopup_movie__notation__btn__jaimepas", attributes: {'value': '👎'}})
+                    const btnneutre = createElement("button", notation, { class: "searchPopup_movie__notation__btn__neutre", attributes: {'value': '😐'}})
+                    const btnjaime = createElement("button", notation, { class: "searchPopup_movie__notation__btn__jaime", attributes: {'value': '🧡'}})
+                    sendNotation(btnJaimepas, btnneutre, btnjaime, element)
+                    createElement("h3", eltContainer, { text: element.name})
+                });
+            }
+        });
+
+        popupAddView.classList.add('active');
+    });
+}

@@ -1,4 +1,5 @@
 import os
+from datetime import date
 
 from flask import Blueprint, request, session, g, send_file, render_template
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -6,8 +7,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from extensions import db
 from models import User, Viewed
 
-# from google import genai
-import google.generativeai as genai
+from google import genai
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 from typing import List, Optional
@@ -34,7 +34,82 @@ def login_required(f):
     wrapper.__name__ = f.__name__
     return wrapper
 
-class recommandation(BaseModel):
+
+class ShowCache:
+    # Cache en mémoire pour éviter de requêter TVmaze en permanence
+    # Les shows sont indexés par leur id TVmaze et par leur nom
+    _by_id = {}
+    _by_name = {}
+
+    @classmethod
+    def get_by_id(cls, show_id):
+        return cls._by_id.get(str(show_id))
+
+    @classmethod
+    def get_by_name(cls, name):
+        show_id = cls._by_name.get(name.lower())
+        return cls._by_id.get(show_id) if show_id else None
+
+    @classmethod
+    def store(cls, show):
+        if not show or not show.get("id"):
+            return show
+        key = str(show["id"])
+        cls._by_id[key] = show
+        if show.get("name"):
+            cls._by_name[show["name"].lower()] = key
+        return show
+
+
+def _format_show(raw):
+    # Normalise un objet show brut retourné par TVmaze
+    return {
+        "id": raw.get("id"),
+        "name": raw.get("name"),
+        "language": raw.get("language"),
+        "genres": raw.get("genres"),
+        "image": raw.get("image", {}).get("medium") if raw.get("image") else None,
+        "summary": raw.get("summary"),
+        "rating": raw.get("rating", {}).get("average"),
+    }
+
+
+def fetch_show_by_id(show_id):
+    # Récupère un show par son id TVmaze
+    # Utilistation du cache si disponible
+    cached = ShowCache.get_by_id(show_id)
+    if cached:
+        return cached
+    try:
+        response = requests.get(f"https://api.tvmaze.com/shows/{show_id}", timeout=5)
+        if response.status_code == 404:
+            return None
+        response.raise_for_status()
+        return ShowCache.store(_format_show(response.json()))
+    except requests.exceptions.RequestException:
+        return None
+
+
+def fetch_show_by_name(name):
+    # Récupère le meilleur résultat TVmaze pour un nom donné
+    cached = ShowCache.get_by_name(name)
+    if cached:
+        return cached
+    try:
+        response = requests.get(
+            "https://api.tvmaze.com/singlesearch/shows",
+            params={"q": name},
+            timeout=5,
+        )
+        if response.status_code == 404:
+            return None
+        response.raise_for_status()
+        return ShowCache.store(_format_show(response.json()))
+    except requests.exceptions.RequestException:
+        return None
+
+
+class Recommandation(BaseModel):
     films: List[str] = Field(description="Liste de films recommandé selon les données de l'utilisateur")
     series: List[str] = Field(description="Liste de séries recommandé selon les données de l'utilisateur")
 
@@ -44,15 +119,22 @@ def build_prompt(user):
     """
 
     if user.viewed:
-        prompt += f"Films favoris de l'utilisateur: {', '.join([v.film for v in user.viewed if v.film])}\n"
+        shows = [fetch_show_by_id(v.show_id) for v in user.viewed]
+        shows = [s for s in shows if s]  # filtre les None
 
-    if user.viewed:
-        prompt += f"Séries favorites de l'utilisateur: {', '.join([v.series for v in user.viewed if v.series])}\n"
+        names = [s["name"] for s in shows if s.get("name")]
+        if names:
+            prompt += f"Séries et films déjà vus par l'utilisateur : {', '.join(names)}\n"
 
-    if user.genre:
-        prompt += f"Genres préférés de l'utilisateur: {', '.join(user.genre)}\n"
+        genres = {g for s in shows for g in (s.get("genres") or [])}
+        if genres:
+            prompt += f"Genres déjà appréciés : {', '.join(genres)}\n"
+
+    if getattr(user, "genre", None):
+        prompt += f"Genres préférés de l'utilisateur : {', '.join(user.genre)}\n"
 
     return prompt
+
 
 def call_gemini(user):
     API_KEY = os.getenv("API_KEY")
@@ -63,10 +145,10 @@ def call_gemini(user):
         contents=build_prompt(user),
         config={
             "response_mime_type": "application/json",
-            "response_json_schema": recommandation.model_json_schema(),
-        }
+            "response_json_schema": Recommandation.model_json_schema(),
+        },
     )
-    return recommandation.model_validate_json(response.text)
+    return Recommandation.model_validate_json(response.text)
 
 
 @api.route("/api/register", methods=["POST"])
@@ -100,7 +182,7 @@ def register():
     return {"ok": True}
 
 @api.route("/api/test-username", methods=["POST"])
-def testUsername():
+def test_username():
     # Route testant si un utilisateur existe avant même de créer un utilisateur
     # Besoin car chemin utilisateur de création de compte dans deux modals différentes.
     data = request.get_json() or {}
@@ -168,7 +250,7 @@ def account_update():
     user = g.user
     user.age = age
     user.country = country
-    # Upload image backend � faire plus tard: on autorise seulement un chemin d�j� r�solu.
+    # Upload image backend � faire plus tard: on autorise seulement un chemin d�j� r�solu.
     if isinstance(photo_url, str):
         user.photo_url = photo_url.strip() or None
 
@@ -178,31 +260,38 @@ def account_update():
 @api.route("/api/recommandation", methods=["POST"])
 @login_required
 def recommandation_():
-    data = request.get_json() or {}
+    # Manage la création de recommandation pour l'utilisateur
+    # Demande à gemini puis récupérer les infos précise via tvmaze
+    gemini_result = call_gemini(user=g.user)
 
-    return call_gemini(user=g.user).model_dump()
+    enriched_series = []
+    for name in gemini_result.series:
+        show = fetch_show_by_name(name)
+        if show:
+            enriched_series.append({
+                "id": show["id"],
+                "name": show["name"],
+                "image": show["image"],
+            })
+
+    print(gemini_result.films)
+    print(enriched_series)
+    return {
+        "films": gemini_result.films,
+        "series": enriched_series,
+    }
 
 @api.route("/addviewed", methods=["POST"])
 @login_required
 def add_viewed():
     data = request.get_json() or {}
-    user_id = g.user.id
-    if(data.get("type") == "film"):
-        film = data.get("name", "").strip()
-        series = None
-    else:        
-        series = data.get("name", "").strip()
-        film = None
-    genre_or = data.get("genre", [])
-    if isinstance(genre_or, str):
-        genre = [g.strip() for g in genre_or.split(",") if g.strip()]
-    elif isinstance(genre_or, list):
-        genre = [str(g).strip() for g in genre_or if str(g).strip()]
-    else:
-        genre = []
+    show_id = data.get("show_id")
     rate = data.get("rate", 0)
 
-    Viewed.add_viewed(user_id, film, series, genre, rate)
+    if not show_id:
+        return {"error": "show_id requis"}, 400
+
+    Viewed.add_viewed(user_id=g.user.id, show_id=show_id, rate=rate)
     return {"ok": True}
 
 @api.route("/api/search", methods=["GET"])
@@ -217,20 +306,11 @@ def search_tvmaze():
     try:
         response = requests.get(url, timeout=5)
         response.raise_for_status()
-        data = response.json()
-
-        results = []
-        for item in data:
-            show = item.get("show", {})
-            results.append({
-                "id": show.get("id"),
-                "name": show.get("name"),
-                "language": show.get("language"),
-                "genres": show.get("genres"),
-                "image": show.get("image", {}).get("medium") if show.get("image") else None,
-                "summary": show.get("summary"),
-                "rating": show.get("rating", {}).get("average")
-            })
+        results = [
+            ShowCache.store(_format_show(item.get("show", {})))
+            for item in response.json()
+            if item.get("show", {}).get("id")
+        ]
         return {"shows": results}
     except requests.exceptions.RequestException:
         return {"error": "TVmaze API unreachable"}, 502
@@ -243,31 +323,29 @@ def get_single_show():
     if not query:
         return {"error": "Query is required"}, 400
 
-    url = f"https://api.tvmaze.com/singlesearch/shows?q={query}"
-    
-    try:
-        response = requests.get(url, timeout=5)
-        response.raise_for_status()
-        show = response.json()
+    show = fetch_show_by_name(query)
+    if show is None:
+        return {"error": "Show non trouvé"}, 404
 
-        result = {
-            "id": show.get("id"),
-            "name": show.get("name"),
-            "language": show.get("language"),
-            "genres": show.get("genres"),
-            "image": show.get("image", {}).get("medium") if show.get("image") else None,
-            "summary": show.get("summary"),
-            "rating": show.get("rating", {}).get("average")
-        }
-        return {"show": result}
-    except requests.exceptions.RequestException:
-        return {"error": "TVmaze API unreachable or show not found"}, 502
+    return {"show": show}
 
-@api.route("/api/network/<show_id>", methods=["GET"])
+
+@api.route("/api/shows/<int:show_id>", methods=["GET"])
+@login_required
+def get_show_by_id(show_id):
+    # Récupère les détails complets d'une série via son id TVmaze
+    show = fetch_show_by_id(show_id)
+    if show is None:
+        return {"error": "Show non trouvé"}, 404
+
+    return {"show": show}
+
+
+@api.route("/api/network/<int:show_id>", methods=["GET"])
 @login_required
 def get_network_info(show_id):
+    # Ou est diffuser la série
     url = f"https://api.tvmaze.com/shows/{show_id}"
-    
     try:
         response = requests.get(url, timeout=5)
         if response.status_code == 404:
@@ -275,19 +353,65 @@ def get_network_info(show_id):
         response.raise_for_status()
         
         data = response.json()
-        
+
+        # Mis à jou du cache
+        ShowCache.store(_format_show(data))
+
         result = {
             "name": data.get("name"),
             "official_site": data.get("officialSite"),
             "streaming": data.get("webChannel", {}).get("name") if data.get("webChannel") else None,
             "tv_network": data.get("network", {}).get("name") if data.get("network") else None,
-            "imdb_link": f"https://www.imdb.com/title/{data.get('externals', {}).get('imdb')}/" if data.get('externals', {}).get('imdb') else None
+            "imdb_link": (
+                f"https://www.imdb.com/title/{data['externals']['imdb']}/"
+                if data.get('externals', {}).get('imdb')
+                else None
+            ),
         }
         return {"network_info": result}
     except requests.exceptions.RequestException:
         return {"error": "TVmaze API unreachable"}, 502
 
 
+@api.route("/api/top10", methods=["GET"])
+@login_required
+def top10_shows():
+    # Retourne le top10 du jour selon tvmaze
+    today = date.today().isoformat()
+    url = "https://api.tvmaze.com/schedule"
+    try:
+        response = requests.get(url, params={"date": today}, timeout=5)
+        response.raise_for_status()
+
+        seen_ids = set()
+        shows = []
+        for entry in response.json():
+            raw_show = entry.get("show", {})
+            show_id = raw_show.get("id")
+            if not show_id or show_id in seen_ids:
+                continue
+            seen_ids.add(show_id)
+            show = ShowCache.store(_format_show(raw_show))
+            if show.get("rating"):
+                shows.append(show)
+
+        top10 = sorted(shows, key=lambda s: s["rating"], reverse=True)[:10]
+        return {"shows": top10}
+    except requests.exceptions.RequestException:
+        return {"error": "TVmaze API unreachable"}, 502
 
 
-
+@api.route("/api/viewed", methods=["GET"])
+@login_required
+def get_viewed():
+    # Historiques des séries vue par l'utilisateur
+    result = []
+    for v in g.user.viewed:
+        show = fetch_show_by_id(v.show_id)
+        result.append({
+            "show_id": v.show_id,
+            "rate": v.rate,
+            "name": show["name"] if show else None,
+            "image": show["image"] if show else None,
+        })
+    return {"ok": True, "viewed": result}
