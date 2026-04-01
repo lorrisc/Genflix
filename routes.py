@@ -7,7 +7,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 
 from extensions import db
-from models import User, Viewed
+from models import User, Viewed, Watchlist
 
 from google import genai
 from dotenv import load_dotenv
@@ -489,7 +489,7 @@ def delete_user(user_id):
 @api.route('/api/addwatchlist/<show_id>', methods=['POST'])
 @login_required
 def add_to_watchlist(show_id):
-    user_id = current_user.id 
+    user_id = g.user.id
     exists = Watchlist.query.filter_by(user_id=user_id, show_id=show_id).first()
     
     if exists:
@@ -512,7 +512,7 @@ def add_to_watchlist(show_id):
 @api.route('/api/deletewatchlist/<show_id>', methods=['DELETE'])
 @login_required
 def delete_from_watchlist(show_id):
-    user_id = current_user.id
+    user_id = g.user.id
 
     try:
         show_to_delete = Watchlist.remove_from_watchlist(show_id=show_id, user_id=user_id)
@@ -530,7 +530,7 @@ def delete_from_watchlist(show_id):
 @api.route('/api/getshowswatchlist', methods=['GET'])
 @login_required
 def get_watchlist_ids():
-    user_id = current_user.id
+    user_id = g.user.id
     
     try:
         items = Watchlist.query.filter_by(user_id=user_id).all()
@@ -541,7 +541,7 @@ def get_watchlist_ids():
                 "count": 0,
                 "message": "La watchlist est vide"
             }, 200
-            
+
         watchlist_shows_ids = [show.show_id for show in shows]
         return {
             "status": "success",
