@@ -11,4 +11,20 @@
     background: var(--color-nero);
     border: solid 1px var(--color-main-text);
     cursor: pointer;
+    color: var(--color-main-text);
+    transition: 
+        background var(--transition-second) var(--transition-type),
+        border var(--transition-second) var(--transition-type),
+        color var(--transition-second) var(--transition-type);}
+
+#recommandationContent__addSerieContainer__btn:hover,
+#recommandationContent__addSerieContainer__btn:focus {
+    background: var(--color-cursed-black);
+    border: solid 1px var(--color-yellow);
+    color: var(--color-yellow);
+}
+
+#recommandationContent__addSerieContainer label {
+    
+    font-family: var(--font-secondary);
 }
