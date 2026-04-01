@@ -38,6 +38,20 @@ def home():
         return render_template("dashboard.html", page="dashboard", user_connect=True, user=user)
     return render_template("home.html", page="home")
 
+@app.route("/dashboard-with-player", methods=["GET"])
+def dashboardPlayer():
+    # Route temporaire contenant le fonctionnement du player
+    # TODO: développer le vraie dashboard.html et incomporer la mécanique du player.
+    username = session.get("user")
+    if username is not None:
+        user = User.get_by_username(username)
+        if user is None:
+            session.clear()
+            return redirect("/")
+
+        return render_template("pourplayer-dashboard.html", page="dashboard", user_connect=True, user=user)
+    return render_template("home.html", page="home")
+
 @app.route("/account", methods=["GET"])
 def account():
     username = session.get("user")
@@ -80,7 +94,7 @@ def player_page():
         return redirect("/")
 
     return render_template(
-        "player.html",
+        "pourplayer-player.html",
         poster_url="https://image.tmdb.org/t/p/w1280/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg",
         stream_url=os.getenv("VIDEO_STREAM_UTL"),
         #a mettre dans votre .env : VIDEO_STREAM_UTL=https://zebi.xalaflix.design/tv/87108/S1/E1/free-h8pfuj/master.m3u8
