@@ -1,0 +1,14 @@
+#recommandationContent__addSerieContainer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacement-normal);
+    align-items: center;
+}
+#recommandationContent__addSerieContainer__btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: var(--color-nero);
+    border: solid 1px var(--color-main-text);
+    cursor: pointer;
+}

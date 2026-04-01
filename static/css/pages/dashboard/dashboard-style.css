@@ -1,0 +1,10 @@
+main > section h2 {
+    font-family: var(--font-sensationnel);
+    font-weight: var(--text-bold);
+    font-size: var(--text-size-extra-big);
+}
+
+main > section > p {
+    font-size: var(--text-size-main);
+    color: var(--color-secondary-text);
+}

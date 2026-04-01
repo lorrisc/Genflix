@@ -4,6 +4,8 @@ const streamUrl = page.dataset.streamUrl;
 
 if (video.canPlayType("application/vnd.apple.mpegurl")) {
     video.src = streamUrl;
+    console.log(streamUrl);
+    
 } else if (window.Hls && Hls.isSupported()) {
     const hls = new Hls();
     hls.loadSource(streamUrl);
