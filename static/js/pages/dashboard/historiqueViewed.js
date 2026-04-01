@@ -4,6 +4,9 @@ function displayHistorique(series) {
     historiqueSlider.innerHTML = ""
     series.forEach((show, index) => {
         const card = createElement("div", historiqueSlider, { class: "card" })
+        card.addEventListener('click', () => {
+            buildModalMovie(show.show_id)
+        })
         createElement("img", card, { attributes: { "src": show.image, alt:"Affiche de " + show.name } })
         createElement("p", card, { class: "cardFilm__titre", text: show.name })
 
