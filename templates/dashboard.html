@@ -13,6 +13,7 @@
     <link href="{{url_for('static', filename='css/components/carousel.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/components/slider.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/dashboard/addSerie.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/dashboard/popup.css') }}" rel="stylesheet">
 
     <script src="{{url_for('static', filename='js/components/slider.js') }}"></script>
 
@@ -275,8 +276,23 @@
 
     </main>
 
-    <div id="popupAddView"></div>
-    <div id="popupViewMovie"></div>
+    <div id="popupAddView" class="popup active">
+        <div class="popup__content">
+            <div class="popup__content__header">
+                <h2>Titre</h2>
+                <button class="popup__content__close">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="popupViewMovie" class="popup">
+        <div class="popup__content">
+            <div class="popup__content__header">
+                <h2>Titre</h2>
+                <button class="popup__content__close">✕</button>
+            </div>
+        </div>
+    </div>
 
     {% include 'elements/footer.html' %}
 </body>
