@@ -88,7 +88,7 @@ def register():
         return {"error": "Champs requis"}, 400
 
     if User.get_by_username(username) is not None:
-        return {"error": "Nom d'utilisateur déjà utilisé"}, 400
+        return {"error": "Nom d'utilisateur deja utilise"}, 400
 
     User.add_user(
         username,
