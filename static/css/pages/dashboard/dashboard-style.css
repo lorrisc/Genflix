@@ -87,6 +87,7 @@ main > section > p {
     border: solid 1px var(--color-red) !important;
 }
 
-
-
-
+#recommandationContent__carsouselContainer .cardContainer .recommandationContent__carsouselContainer__containerBtns button.desactive {
+    background: var(--color-rainy-grey) !important;
+    border-color: var(--color-rainy-grey) !important;
+}

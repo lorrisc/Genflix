@@ -1,3 +1,53 @@
+async function addMovieInWatchList(showID, btn) {
+    try {
+        const response = await fetch(`/api/addwatchlist/${showID}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            console.log("Succès:", data.message);
+            btn.classList.add('desactive')
+        } else {
+            console.error("Erreur backend:", data.error || data.message);
+        }
+
+    } catch (error) {
+        console.error("Erreur réseau:", error);
+    }
+}
+async function removeMovieInWatchList(showID, btn) {
+    try {
+        const response = await fetch(`/api/deletewatchlist/${showID}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            console.log("Succès:", data.message);
+            btn.classList.remove('desactive')
+        } else {
+            console.error("Erreur backend");
+        }
+
+    } catch (error) {
+        console.error("Erreur réseau:", error);
+    }
+}
+
+
+function rejectMovie(showID) {
+    
+}
+
 function displayRecommendations(data) {
     const carouselContainer = document.getElementById('recommandationContent__carsouselContainer');
     const carousel = carouselContainer.querySelector('.carousel'); 
@@ -25,6 +75,16 @@ function displayRecommendations(data) {
             const containerBtns = createElement("div", cardContainer, { class: "recommandationContent__carsouselContainer__containerBtns"})
             const btnWatchList = createElement("button", containerBtns, { class: "recommandationContent__carsouselContainer__containerBtns__btnWatchList", text: '💾', attributes: { 'title': 'Enregistrer dans ma watchlist'}})
             const btnNeMinteressePas = createElement("button", containerBtns, { class: "recommandationContent__carsouselContainer__containerBtns__btnNeMinteressePas", text: '👎', attributes: { 'title': 'Cette série ne m\'interesse pas'}})
+            btnWatchList.addEventListener('click', (e) => {
+                if (btnWatchList.classList.contains("desactive")) {
+                    removeMovieInWatchList(show.id, btnWatchList)
+                } else {
+                    addMovieInWatchList(show.id, btnWatchList)
+                }
+            });
+            btnNeMinteressePas.addEventListener('click', (e) => {
+                addMovieInWatchList(show.id)
+            });
         });
     };
 
