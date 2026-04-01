@@ -50,9 +50,6 @@ async function valider_step1(form) {
     
     if (userAvailable) {
         showStep("step2");
-    } else {
-        const errorHTML = step1.querySelector('.errorMsg');
-        errorHTML.innerHTML = result.error;
     }
 }
 

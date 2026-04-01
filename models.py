@@ -7,14 +7,23 @@ class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
     password_hash = db.Column(db.String(255), nullable=False)
+    age = db.Column(db.Integer, nullable=True)
+    country = db.Column(db.String(100), nullable=True)
+    photo_url = db.Column(db.String(255), nullable=True)
 
     @classmethod
     def get_by_username(cls, username):
         return cls.query.filter_by(username=username).first()
 
     @classmethod
-    def add_user(cls, username, password_hash):
-        user = cls(username=username, password_hash=password_hash)
+    def add_user(cls, username, password_hash, age=None, country=None, photo_url=None):
+        user = cls(
+            username=username,
+            password_hash=password_hash,
+            age=age,
+            country=country,
+            photo_url=photo_url,
+        )
         db.session.add(user)
         db.session.commit()
         return user

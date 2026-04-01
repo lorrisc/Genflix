@@ -9,8 +9,7 @@
     <link href="{{url_for('static', filename='css/style.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
-    <link href="{{url_for('static', filename='css/pages/auth/auth.css') }}" rel="stylesheet">
-    <link href="{{url_for('static', filename='css/pages/auth/auth-gen.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/account/account.css') }}" rel="stylesheet">
 
     {% include 'elements/meta-favicon.html' %}
 </head>
@@ -18,22 +17,93 @@
     {% include 'elements/header.html' %}
 
     <main>
-        <section id="authSection">
-            <div style="flex-direction: column;" temp="ELEMENT A SUPPRIMER">
-                <p>Page de mon compte</p>
-                <p>Ajouter les inputs pour voir et modifier ses infos de compte</p>
-                <p>Username et mot de passe non modifiable.</p>
-                <p>Possibilité d'ajouter une photo car aucune de base.</p>
-                <p>Pour prévisualiser la photo upload dans le input file c'est un peu technique. </p>
-                <p>Voici un tuto pas mal : </p>
-                <p>https://dev.to/mirzaleka/upload-the-image-with-a-preview-using-html-css-javascript-53cb</p>
-            </div>
-        </section>
+        <section id="accountSection">
+            <article id="accountSection__left">
+                <h2>
+                    <span>Votre</span>
+                    <span class="text-c-yellow">compte</span>
+                    <span>Genflix</span>
+                </h2>
+                <p>
+                    Consultez vos informations personnelles et mettez a jour votre profil.
+                </p>
+            </article>
 
-        
+            <article id="accountSection__right">
+                <div class="accountCard">
+                    <div class="accountCard__topActions">
+                        <a href="/" class="accountBackLink">&larr; Retour au dashboard</a>
+                    </div>
+
+                    <h3>Mon compte</h3>
+                    <p class="accountCard__subtitle">Certaines informations sont en lecture seule.</p>
+
+                    <form id="accountForm" action="#" method="post" class="accountForm">
+                        <div class="accountForm__field">
+                            <label for="account_username">Nom d'utilisateur (non modifiable)</label>
+                            <input
+                                type="text"
+                                id="account_username"
+                                name="username"
+                                value="{{ user.username if user is defined else '' }}"
+                                readonly
+                            >
+                        </div>
+
+                        <div class="accountForm__field">
+                            <label for="account_password">Mot de passe (non modifiable)</label>
+                            <input
+                                type="password"
+                                id="account_password"
+                                name="password_hidden"
+                                value="********"
+                                readonly
+                            >
+                        </div>
+
+                        <div class="accountForm__field">
+                            <label for="account_age">Age</label>
+                            <input
+                                type="number"
+                                id="account_age"
+                                name="age"
+                                min="13"
+                                max="120"
+                                value="{{ user.age if user is defined and user.age is not none else '' }}"
+                                placeholder="ex: 24"
+                            >
+                        </div>
+
+                        <div class="accountForm__field">
+                            <label for="account_country">Country</label>
+                            <input
+                                type="text"
+                                id="account_country"
+                                name="country"
+                                value="{{ user.country if user is defined and user.country else '' }}"
+                                placeholder="ex: France"
+                            >
+                        </div>
+
+                        <div class="accountForm__field">
+                            <label for="account_photo">Photo de profil</label>
+                            <!-- Inspiration pour une future preview de l'image:
+                                 https://dev.to/mirzaleka/upload-the-image-with-a-preview-using-html-css-javascript-53cb -->
+                            <input type="file" id="account_photo" name="photo" accept="image/*">
+                        </div>
+
+                        <p id="accountMsg" class="accountMsg" aria-live="polite"></p>
+
+                        <button type="submit" class="btn main-btn accountForm__submit">
+                            Enregistrer les modifications
+                        </button>
+                    </form>
+                </div>
+            </article>
+        </section>
     </main>
 
     {% include 'elements/footer.html' %}
-    <script src="{{url_for('static', filename='js/pages/auth/auth.js') }}" defer></script>
+    <script src="{{url_for('static', filename='js/pages/account/account.js') }}" defer></script>
 </body>
 </html>
