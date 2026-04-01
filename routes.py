@@ -540,9 +540,24 @@ def get_watchlist_ids():
             }, 200
 
         watchlist_shows_ids = [show.show_id for show in shows]
+
+        result = []
+        for show_id in watchlist_shows_ids :
+            show = fetch_show_by_id(show_id)
+            result.append({
+                "id" : show["id"],
+                "name" : show["name"],
+                "image" : show["image"],
+                "rate" : show["rating"]
+            })
+
         return {
             "status": "success",
+<<<<<<< backend/watchlist
+            "watchlist": result,
+=======
             "watchlist_shows_ids": watchlist_shows_ids,
+>>>>>>> main
             "count": len(watchlist_shows_ids)
         }, 200
 
