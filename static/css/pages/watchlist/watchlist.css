@@ -72,3 +72,7 @@
     border: none;
     cursor: pointer;
 }
+
+.watchlistCard__poster {
+    cursor: pointer;
+}

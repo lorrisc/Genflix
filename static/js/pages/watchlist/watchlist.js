@@ -48,13 +48,16 @@ function createWatchlistCard(show) {
         attributes: { "data-show-id": show.id }
     });
 
-    createElement("img", card, {
+    const img = createElement("img", card, {
         class: "watchlistCard__poster",
         attributes: {
             src: show.image || "",
             alt: "Affiche de " + (show.name || "serie")
         }
     });
+    img.addEventListener('click', () => {
+        buildModalMovie(show.id)
+    })
 
     const content = createElement("div", card, { class: "watchlistCard__content" });
     createElement("h3", content, {

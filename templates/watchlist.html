@@ -10,9 +10,12 @@
     <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/watchlist/watchlist.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/dashboard/popup.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/dashboard/modalSerie.css') }}" rel="stylesheet">
 
     <script src="{{url_for('static', filename='js/fct-generiques.js') }}"></script>
     <script src="{{url_for('static', filename='js/pages/watchlist/watchlist.js') }}" defer></script>
+    <script src="{{url_for('static', filename='js/pages/dashboard/modalSerie.js') }}" defer></script>
 
     {% include 'elements/meta-favicon.html' %}
 </head>
@@ -30,6 +33,16 @@
             <div id="watchlistContent" class="watchlistGrid"></div>
         </section>
     </main>
+
+    <div id="popupViewMovie" class="popup">
+        <div class="popup__content">
+            <div class="popup__content__header">
+                <h2>Voir une série</h2>
+                <button class="popup__content__close">✕</button>
+            </div>
+            <div class="popup__content__content"></div>
+        </div>
+    </div>
 
     {% include 'elements/footer.html' %}
 </body>
