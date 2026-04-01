@@ -43,33 +43,22 @@ class User(db.Model):
 class Viewed(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
-    film = db.Column(db.String(80), nullable=True)
-    series = db.Column(db.String(80), nullable=True)
-
-    # Attention db.ARRAY ne marchait pas quand j'ai démarré app.py (Lorris)
-    # Encore en développement ? Testé ? J'ai donc modifié pour JSON pour le moment
-    # Modifié pour que ça marche de mon côté, aux dev backend de prendre une décision
-    # genre = db.Column(db.ARRAY(db.String(80)), nullable=True)
-    genre = db.Column(JSON)
+    show_id = db.Column(db.Integer, nullable=False)
     rate = db.Column(db.Integer, nullable=True)
     user = db.relationship("User", backref="viewed")
 
     @classmethod
-    def add_viewed(cls, user_id, film=None, series=None, genre=None, rate=None):
-        if not film and not series:
+    def add_viewed(cls, user_id, show_id, rate=None):
+        if not show_id:
             return None
-        
-        if film:
-            viewed_entry = cls.query.filter_by(user_id=user_id, film=film).first()
-        else:
-            viewed_entry = cls.query.filter_by(user_id=user_id, series=series).first()
-        
+
+        viewed_entry = cls.query.filter_by(user_id=user_id, show_id=show_id).first()
+
         if viewed_entry is None:
-            viewed_entry = cls(user_id=user_id, film=film, series=series, genre=genre, rate=rate)
+            viewed_entry = cls(user_id=user_id, show_id=show_id, rate=rate)
             db.session.add(viewed_entry)
-            db.session.commit()
         else:
-            viewed_entry.genre = genre
             viewed_entry.rate = rate
+
         db.session.commit()
         return viewed_entry
