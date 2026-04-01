@@ -1,0 +1,123 @@
+#playerCollection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacement-large);
+}
+
+#playerCollection__head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--espacement-normal);
+}
+
+#playerCollection__head h2 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    font-family: var(--font-sensationnel);
+    font-size: var(--text-size-extra-big);
+}
+
+#playerCollection__head p {
+    max-width: 720px;
+    color: var(--color-secondary-text);
+    font-size: var(--text-size-main);
+    line-height: 1.65;
+}
+
+#playerCollection__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--espacement-normal-large);
+}
+
+.playerRecoCard {
+    position: relative;
+    min-height: 420px;
+    padding: var(--espacement-normal);
+    display: flex;
+    align-items: end;
+    border-radius: 26px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--color-main-text);
+    border: solid 1px rgba(235, 190, 77, 0.12);
+    box-shadow: var(--shadow-black);
+    transition:
+        transform var(--transition-second) var(--transition-type),
+        box-shadow var(--transition-second) var(--transition-type);
+}
+
+.playerRecoCard:hover,
+.playerRecoCard:focus {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-black), var(--shadow-gold-little);
+}
+
+.playerRecoCard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(19, 19, 19, 0.18) 0%, rgba(19, 19, 19, 0.94) 88%);
+    z-index: 1;
+}
+
+.playerRecoCard img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.playerRecoCard__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacement-petit);
+}
+
+.playerRecoCard__type {
+    width: fit-content;
+    padding: 8px 12px;
+    border-radius: var(--border-radius-extra-large);
+    background: rgba(235, 190, 77, 0.14);
+    color: var(--color-extra-text);
+    border: solid 1px rgba(235, 190, 77, 0.18);
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-little);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.playerRecoCard__title {
+    font-size: var(--text-size-big-big);
+    font-weight: var(--text-bold);
+}
+
+.playerRecoCard__text {
+    color: var(--color-secondary-text);
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+    line-height: 1.6;
+}
+
+@media (max-width: 1100px) {
+    #playerCollection__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .playerRecoCard {
+        min-height: 340px;
+    }
+}
+
+@media (max-width: 768px) {
+    #playerCollection__head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

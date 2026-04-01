@@ -1,8 +1,10 @@
 from flask import Flask, render_template, session, redirect
+import os
 
 from extensions import db, sess
 from models import User
 from routes import api
+from dotenv import load_dotenv
 
 app = Flask(__name__)
 
@@ -12,6 +14,8 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 app.config["SESSION_TYPE"] = "sqlalchemy"
 app.config["SESSION_SQLALCHEMY"] = db
+
+load_dotenv()
 
 db.init_app(app)
 sess.init_app(app)
@@ -56,6 +60,19 @@ def register_page():
 @app.route("/forgot-password", methods=["GET"])
 def forgot_password_page():
     return render_template("forgot_password.html", page="auth", auth_mode="forgot")
+
+@app.route("/player", methods=["GET"])
+def player_page():
+    if session.get("user") is not None and User.get_by_username(session.get("user")) is None:
+        session.clear()
+        return redirect("/")
+
+    return render_template(
+        "player.html",
+        poster_url="https://image.tmdb.org/t/p/w1280/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg",
+        stream_url=os.getenv("VIDEO_STREAM_UTL"),
+        #a mettre dans votre .env : VIDEO_STREAM_UTL=https://zebi.xalaflix.design/tv/87108/S1/E1/free-h8pfuj/master.m3u8
+    )
     
 @app.route("/legal", methods=["GET"])
 def legal():
@@ -74,4 +91,4 @@ if __name__ == "__main__":
     # app.run(host="127.0.0.1", port=5000, debug=True)
     # Pour ouverture sur l'extérieur (exemple : sur son mobile dans le meme réseau)
     # Récupérer ipv4 via ipconfig pour tester sur mobile
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=5001, debug=True)

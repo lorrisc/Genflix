@@ -1,6 +1,6 @@
 import os
 
-from flask import Blueprint, request, session, g, send_file
+from flask import Blueprint, request, session, g, send_file, render_template
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from extensions import db

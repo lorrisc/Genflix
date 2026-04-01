@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Test - Genflix</title>
+
+    <link href="{{url_for('static', filename='css/reset.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/style.css') }}?v=260331" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% include 'elements/header.html' %}
+
+    <main
+        id="playerPage"
+        data-stream-url="{{ stream_url }}"
+    >
+        <section style="padding-top: 140px;">
+            <h2 style="font-family: var(--font-sensationnel); font-size: 3rem; margin-bottom: 20px;">
+                Page de test player
+            </h2>
+
+            <p style="margin-bottom: 10px;">
+                <strong>Titre :</strong> {{ content_title|default('Chernobyl') }}
+            </p>
+            <p style="margin-bottom: 10px;">
+                <strong>Saison / Episode :</strong> S{{ season_number|default('1') }} E{{ episode_number|default('1') }}
+            </p>
+
+            <video
+                id="playerVideo"
+                controls
+                poster="{{ poster_url|default('') }}"
+                style="width: 100%; max-width: 960px; background: #000; border: 1px solid #333; border-radius: 12px;"
+            >
+                Votre navigateur ne prend pas en charge la lecture video HTML5.
+            </video>
+
+            <div style="margin-top: 30px;">
+                <a href="/" class="btn secondary-btn">Retour dashboard</a>
+            </div>
+        </section>
+    </main>
+
+    {% include 'elements/footer.html' %}
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <script src="{{url_for('static', filename='js/pages/player/player.js') }}" defer></script>
+</body>
+</html>
