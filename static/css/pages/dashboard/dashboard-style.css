@@ -8,3 +8,31 @@ main > section > p {
     font-size: var(--text-size-main);
     color: var(--color-secondary-text);
 }
+
+
+.card .card__avisUser {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: var(--text-size-main-big);
+    padding: var(--espacement-extra-petit);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0.8;
+}
+.card .card__avisUser.pasbien {
+    background: var(--color-red);
+    border: solid 1px var(--color-red);
+}
+.card .card__avisUser.neutre {
+    background: var(--color-yellow);
+    border: solid 1px var(--color-yellow);
+}
+.card .card__avisUser.good {
+    background: var(--color-green);
+    border: solid 1px var(--color-green);
+}

@@ -491,6 +491,3 @@ def delete_user_viewed(user_id):
     user_history = Viewed.query.filter_by(user_id=user_id).all()
     for item in user_history:
         db.session.delete(item)
-
-def delete_user_watchlist(user_id):
-   
