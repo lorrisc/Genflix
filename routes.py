@@ -7,7 +7,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 
 from extensions import db
-from models import User, Viewed, Watchlist
+from models import User, Viewed, Watchlist, Hatelist
 
 from google import genai
 from dotenv import load_dotenv
@@ -119,26 +119,35 @@ def fetch_show_by_name(name):
 class Recommandation(BaseModel):
     films: List[str] = Field(description="Liste de films recommandé selon les données de l'utilisateur")
     series: List[str] = Field(description="Liste de séries recommandé selon les données de l'utilisateur")
+    explanations : str = Field(description="Explications détaillées des recommandations faites à l'utilisateur")
 
 def build_prompt(user):
     prompt = """
     Tu es un expert en recommandation de films et séries. En te basant sur les données suivantes de l'utilisateur, recommande lui 5 films et 5 séries qu'il pourrait aimer.
+    Tu ne recommanderas pas les films présent dans la liste des films/séries déjà vus par l'utilisateur, ni ceux présent dans sa liste de films/séries qu'il n'aime pas.
+    De plus tu genereras pour chaque recommandation une courte explication de 2-3 phrases sur pourquoi cette recommandation correspond aux goûts de l'utilisateur.
     """
 
     if user.viewed:
         shows = [fetch_show_by_id(v.show_id) for v in user.viewed]
-        shows = [s for s in shows if s]  # filtre les None
+        shows = [s for s in shows if s]
+        
+        genre = {g for s in shows for g in s.get("genres", [])}
 
         names = [s["name"] for s in shows if s.get("name")]
         if names:
             prompt += f"Séries et films déjà vus par l'utilisateur : {', '.join(names)}\n"
+        
+        if genre:
+            prompt += f"Genres des séries et films déjà vus : {', '.join(genre)}\n"
 
-        genres = {g for s in shows for g in (s.get("genres") or [])}
-        if genres:
-            prompt += f"Genres déjà appréciés : {', '.join(genres)}\n"
+    if user.hatelist:
+        shows = [fetch_show_by_id(h.show_id) for h in user.hatelist]
+        shows = [s for s in shows if s]
 
-    if getattr(user, "genre", None):
-        prompt += f"Genres préférés de l'utilisateur : {', '.join(user.genre)}\n"
+        names = [s["name"] for s in shows if s.get("name")]
+        if names:
+            prompt += f"Séries et films qu'il n'aime pas : {', '.join(names)}\n"
 
     return prompt
 
@@ -187,6 +196,7 @@ def register():
     )
     session["user"] = username
     return {"ok": True}
+
 
 @api.route("/api/test-username", methods=["POST"])
 def test_username():
@@ -328,6 +338,7 @@ def recommandation_():
     return {
         "films": gemini_result.films,
         "series": enriched_series,
+        "explanations": gemini_result.explanations,
     }
 
 @api.route("/addviewed", methods=["POST"])
@@ -495,7 +506,7 @@ def add_to_watchlist(show_id):
         return {"message": "Cette série est déjà dans votre liste"}, 200
 
     try:
-        new_show = Watchlist.add_watchlist(show_id=show_id, user_id=user_id)
+        Watchlist.add_watchlist(show_id=show_id, user_id=user_id)
         result = {
             "status": "success",
             "message": "Série ajoutée à la watchlist"
@@ -512,7 +523,7 @@ def delete_from_watchlist(show_id):
     user_id = g.user.id
 
     try:
-        show_to_delete = Watchlist.remove_from_watchlist(show_id=show_id, user_id=user_id)
+        Watchlist.remove_from_watchlist(show_id=show_id, user_id=user_id)
         result = {
             "status": "success",
             "message": "Série bien supprimée"
@@ -559,3 +570,42 @@ def get_watchlist_ids():
 
     except Exception:
         return {"error": "Impossible de récupérer la liste"}, 500
+    
+
+@api.route('/api/addhatelist/<show_id>', methods=['POST'])
+@login_required
+def add_to_hatelist(show_id):
+    user_id = g.user.id
+    if(Hatelist.query.filter_by(user_id=user_id, show_id=show_id).first()):
+        return {"error" : "serie deja dans la liste"}
+    else:
+        Hatelist.add_hatelist(show_id=show_id, user_id=user_id)
+        db.session.commit()
+        return {"ok": True}
+    
+    
+@api.route('/api/deletehatelist/<show_id>', methods=['DELETE'])
+@login_required
+def delete_from_hatelist(show_id):
+    user_id = g.user.id
+    
+    if(Hatelist.query.filter_by(user_id=user_id, show_id=show_id).first()):
+        db.session.delete(Hatelist.query.filter_by(user_id=user_id, show_id=show_id).first())
+        db.session.commit()
+        return {"ok": True}
+    
+    else:
+        return {"error" : "serie non presente dans la hateliste"}
+    
+@api.route("/api/getshowshatlist", methods=["GET"])
+@login_required
+def get_hatelist():
+    user_id = g.user.id
+    if not Hatelist.query.filter_by(user_id=user_id).all():
+        return {"hatelist": [],
+                "count": 0}
+    else:
+        return {
+            "hatelist" : [show.show_id for show in Hatelist.query.filter_by(user_id=user_id).all()],
+            "count" : len(Hatelist.query.filter_by(user_id=user_id).all())
+        }

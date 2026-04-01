@@ -14,6 +14,7 @@ class User(db.Model):
     viewed = db.relationship('Viewed', cascade="all, delete-orphan", backref='owner_user')
     #pour supprimer tous les watchlists en cascade
     watchlist_items = db.relationship('Watchlist', cascade="all, delete-orphan", backref='owner_user')
+    hatelist = db.relationship('Hatelist', cascade="all, delete-orphan", backref='owner_user')
 
     @classmethod
     def get_by_username(cls, username):
@@ -31,18 +32,7 @@ class User(db.Model):
         db.session.add(user)
         db.session.commit()
         return user
-
-    @property
-    def genre(self):
-        values =[]
-        for viewed in self.viewed:
-            origin = viewed.genre
-            it = origin if isinstance(origin, list) else [origin] if origin else []
-            for i in it:
-                i = str(i).strip()
-                if i and i not in values:
-                    values.append(i)
-        return values
+    
 
 class Viewed(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -86,6 +76,30 @@ class Watchlist(db.Model):
 
     @classmethod
     def remove_from_watchlist(cls, user_id, show_id):
+        item = cls.query.filter_by(user_id=user_id, show_id=show_id).first()
+        if item:
+            db.session.delete(item)
+            db.session.commit()
+            return True
+        return False
+
+class Hatelist(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    show_id = db.Column(db.Integer, nullable="False")
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    
+    @classmethod
+    def add_hatelist(cls, show_id, user_id):
+        hatelist = cls(
+            show_id=show_id,
+            user_id = user_id,
+        )
+        db.session.add(hatelist)
+        db.session.commit()
+        return hatelist
+    
+    @classmethod
+    def remove_from_hatelist(cls, user_id, show_id):
         item = cls.query.filter_by(user_id=user_id, show_id=show_id).first()
         if item:
             db.session.delete(item)
