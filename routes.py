@@ -485,7 +485,6 @@ def delete_user(user_id):
         db.session.rollback()
         return {"error": "Impossible de supprimer l'utilisateur"}, 500
 
-
 @api.route('/api/addwatchlist/<show_id>', methods=['POST'])
 @login_required
 def add_to_watchlist(show_id):
@@ -506,8 +505,6 @@ def add_to_watchlist(show_id):
     except Exception:
         db.session.rollback()
         return {"error": "Erreur lors de l'ajout à la watchlist"}, 500
-
-
 
 @api.route('/api/deletewatchlist/<show_id>', methods=['DELETE'])
 @login_required
@@ -551,4 +548,3 @@ def get_watchlist_ids():
 
     except Exception:
         return {"error": "Impossible de récupérer la liste"}, 500
-
