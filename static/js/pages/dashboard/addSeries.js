@@ -106,6 +106,9 @@ function addSerieManager() {
                     const eltContainer = createElement("div", resultSearchContainer, { class: "searchPopup_movie"})
                     const card = createElement("div", eltContainer, { class: "card" })
                     createElement("img", card, {attributes:{"src":element.image}})
+                    card.addEventListener('click', () => {
+                        buildModalMovie(element.id)
+                    })
                     const notation = createElement("div", eltContainer, { class: "searchPopup_movie__notation"})
                     const btnJaimepas = createElement("button", notation, { class: "searchPopup_movie__notation__btn__jaimepas", text: '👎'})
                     const btnneutre = createElement("button", notation, { class: "searchPopup_movie__notation__btn__neutre", text: '😐'})

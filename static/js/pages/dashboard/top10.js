@@ -4,6 +4,9 @@ function displayTop10(series) {
     top10Slider.innerHTML = ""
     series.forEach((show, index) => {
         const card = createElement("div", top10Slider, { class: "card" })
+        card.addEventListener('click', () => {
+            buildModalMovie(show.id)
+        })
         createElement("span", card, { class: "cardFilm__rank", text: index + 1 })
         createElement("img", card, { attributes: { "src": show.image, alt:"Affiche de " + show.name } })
         createElement("p", card, { class: "cardFilm__titre", text: show.name })
