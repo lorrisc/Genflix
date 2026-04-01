@@ -470,8 +470,10 @@ def get_viewed():
 @api.route('/api/delete/<user_id>', methods=['DELETE'])
 @login_required
 def delete_user(user_id):
-    delete_user_data(user_id)
-    user = User.query.filter_by(id = user_id)
+    user = User.query.filter_by(id = user_id).first()
+
+    if not user:
+        return {"error": "Utilisateur non trouvé"}, 404
     
     try:
         db.session.delete(user)
@@ -483,14 +485,70 @@ def delete_user(user_id):
         db.session.rollback()
         return {"error": "Impossible de supprimer l'utilisateur"}, 500
 
-def delete_user_data(user_id):
-    delete_user_viewed(user_id)
-    delete_user_watchlist(user_id)
 
-def delete_user_viewed(user_id):
-    user_history = Viewed.query.filter_by(user_id=user_id).all()
-    for item in user_history:
-        db.session.delete(item)
+@api.route('/api/addwatchlist/<show_id>', methods=['POST'])
+@login_required
+def add_to_watchlist(show_id):
+    user_id = current_user.id 
+    exists = Watchlist.query.filter_by(user_id=user_id, show_id=show_id).first()
+    
+    if exists:
+        return {"message": "Cette série est déjà dans votre liste"}, 200
 
-def delete_user_watchlist(user_id):
-   
+    try:
+        new_show = Watchlist.add_watchlist(show_id=show_id, user_id=user_id)
+        result = {
+            "status": "success",
+            "message": "Série ajoutée à la watchlist"
+        }
+        return result, 201
+
+    except Exception:
+        db.session.rollback()
+        return {"error": "Erreur lors de l'ajout à la watchlist"}, 500
+
+
+
+@api.route('/api/deletewatchlist/<show_id>', methods=['DELETE'])
+@login_required
+def delete_from_watchlist(show_id):
+    user_id = current_user.id
+
+    try:
+        show_to_delete = Watchlist.remove_from_watchlist(show_id=show_id, user_id=user_id)
+        result = {
+            "status": "success",
+            "message": "Série bien supprimée"
+        }
+        return result, 200
+
+    except Exception:
+        db.session.rollback()
+        return {"error": "Erreur lors de la suppression de la série à la watchlist"}, 500
+
+
+@api.route('/api/getshowswatchlist', methods=['GET'])
+@login_required
+def get_watchlist_ids():
+    user_id = current_user.id
+    
+    try:
+        items = Watchlist.query.filter_by(user_id=user_id).all()
+        if not items:
+            return {
+                "status": "success",
+                "watchlist_shows_ids": [],
+                "count": 0,
+                "message": "La watchlist est vide"
+            }, 200
+            
+        watchlist_shows_ids = [show.show_id for show in shows]
+        return {
+            "status": "success",
+            "watchlist_shows_ids": watchlist_shows_ids,
+            "count": len(watchlist_ids)
+        }, 200
+
+    except Exception:
+        return {"error": "Impossible de récupérer la liste"}, 500
+
