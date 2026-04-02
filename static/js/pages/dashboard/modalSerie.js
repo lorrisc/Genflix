@@ -240,6 +240,7 @@ async function buildModalMovie(idMovie, idMovieOnClose) {
     if (networkInfo.tv_network) {
         createElement('p', lineFour, { text: 'Disponibilité TV : ' + networkInfo.tv_network})
     }
+    const realisateurTxt = createElement("p", lineFour)
     // TODO : rendre plus beau l'affichage des disponible tv_network et streaming avec logo et url si possible des plateformes
 
     const actionContainer = createElement("div", infoSerieContainer__texte, { id: "popupViewMovie__actions", class: "internContainer" });
@@ -352,6 +353,7 @@ async function buildModalMovie(idMovie, idMovieOnClose) {
 
     // Film du meme realisateur container
     const dataRealisateur = await getRealisateurSerie(idMovie)
+    realisateurTxt.innerHTML = "Réalisateur : " + dataRealisateur.director_name
     if (dataRealisateur.shows.length > 0) {
         const popupViewMovie__realisateur = document.querySelectorAll('.popupViewMovie__realisateur')
         popupViewMovie__realisateur.forEach(el => {
