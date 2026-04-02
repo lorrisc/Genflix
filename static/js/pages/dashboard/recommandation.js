@@ -12,11 +12,14 @@ async function addMovieInWatchList(showID, btn) {
         if (response.ok) {
             console.log("Succès:", data.message);
             btn.classList.add('desactive')
+            showNotification('success', data.message);
         } else {
+            showNotification('error', data.error || data.message);
             console.error("Erreur backend:", data.error || data.message);
         }
-
+        
     } catch (error) {
+        showNotification('error', "Erreur réseau:" + error);
         console.error("Erreur réseau:", error);
     }
 }
@@ -34,18 +37,21 @@ async function removeMovieInWatchList(showID, btn) {
         if (response.ok) {
             console.log("Succès:", data.message);
             btn.classList.remove('desactive')
+            showNotification('success', data.message);
         } else {
             console.error("Erreur backend");
+            showNotification('error', "Erreur backend");
         }
-
+        
     } catch (error) {
+        showNotification('error', "Erreur réseau:" + error);
         console.error("Erreur réseau:", error);
     }
 }
 
 async function rejectMovie(showID, btn) {
     try {
-        const response = await fetch(`/api/recommandation-refuse/${showID}`, { // TODO : Confirmer l'URL de la route une fois codé dans le backend
+        const response = await fetch(`/api/addhatelist/${showID}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -57,12 +63,15 @@ async function rejectMovie(showID, btn) {
         if (response.ok) {
             console.log("Succès:", data.message);
             btn.classList.add('desactive')
+            showNotification('success', "Succès: cette série a été ajouter à votre hate list !");
         } else {
             console.error("Erreur backend:", data.error || data.message);
+            showNotification('error', data.error || data.message);
         }
-
+        
     } catch (error) {
         console.error("Erreur réseau:", error);
+        showNotification('error', "Erreur réseau:" + error);
     }
 }
 
@@ -89,7 +98,7 @@ function displayRecommendations(data) {
             cardContainer.addEventListener('click', () => {
                 buildModalMovie(show.id)
             })
-            const card = createElement("div", cardContainer, { class: "card" });
+            const card = createElement("div", cardContainer, { class: "card", attributes: {'title': 'Afficher info série'} });
             createElement("span", card, { class: "cardFilm__rank", text: (index + 1) })
             createElement("img", card, { attributes: { "src": show.image, "alt": "Affiche de " + show.name } });
             createElement("p", card, { class: "cardFilm__titre", text: show.name });
@@ -125,6 +134,7 @@ async function getRecommandations() {
         if (!response.ok) {
             if (response.status === 401) {
                 console.error("Erreur 401: Utilisateur non connecté.");
+                showNotification('error', "Erreur 401: Utilisateur non connecté.");
                 return null;
             }
             console.error("Erreur lors de la récupération (Statut:", response.status, ")");
@@ -135,6 +145,7 @@ async function getRecommandations() {
         
         if (data.error) {
             console.error("Erreur API backend:", data.error);
+            showNotification('error', "Erreur API backend");
             return null;
         }
 
@@ -142,6 +153,7 @@ async function getRecommandations() {
 
     } catch (error) {
         console.error("Une erreur réseau est survenue:", error);
+        showNotification('error', "Une erreur réseau est survenue");
         return null;
     }
 }

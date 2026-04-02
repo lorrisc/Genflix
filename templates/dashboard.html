@@ -9,6 +9,7 @@
     <link href="{{url_for('static', filename='css/style.css') }}?v=260331" rel="stylesheet">
     <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/toast.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/dashboard/dashboard-style.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/components/carousel.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/components/slider.css') }}" rel="stylesheet">
@@ -17,6 +18,8 @@
     <link href="{{url_for('static', filename='css/pages/dashboard/popup-search.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/dashboard/modalSerie.css') }}" rel="stylesheet">
 
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    
     <script src="{{url_for('static', filename='js/fct-generiques.js') }}"></script>
     <script src="{{url_for('static', filename='js/components/slider.js') }}"></script>
     <script src="{{url_for('static', filename='js/pages/dashboard/top10.js') }}" defer></script>
@@ -37,6 +40,7 @@
             <p>Les séries que notre algorithme vous recommande selon vos goûts et vos informations de base.</p>
             <div id="recommandationContent__carsouselContainer" class="carouselContainer">
                 <article class="carousel">
+                    <span class="loader abs-center"></span>
                 </article>
             </div>
         </section>
@@ -50,7 +54,9 @@
 
 
                 <div class="slider">
-                    <div class="sliderContent"></div>
+                    <div class="sliderContent">
+                        <span class="loader abs-center"></span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -95,6 +101,8 @@
             <div class="popup__content__content"></div>
         </div>
     </div>
+
+    <div id="toast-container"></div>
 
     {% include 'elements/footer.html' %}
 </body>

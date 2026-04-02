@@ -3,7 +3,7 @@ function displayHistorique(series) {
     const historiqueSlider = historiqueContainer.querySelector('.sliderContent');
     historiqueSlider.innerHTML = ""
     series.forEach((show, index) => {
-        const card = createElement("div", historiqueSlider, { class: "card" })
+        const card = createElement("div", historiqueSlider, { class: "card", attributes: {'title': 'Afficher info série'} })
         card.addEventListener('click', () => {
             buildModalMovie(show.show_id)
         })
@@ -37,7 +37,8 @@ async function getHistorique() {
 
         if (!response.ok) {
             if (response.status === 401) {
-                console.error("Vous devez être connecté pour voir le Top 10");
+                console.error("Vous devez être connecté pour voir votre historique");
+                showNotification('error', "Erreur 401");
                 return;
             }
         }
@@ -53,5 +54,6 @@ async function getHistorique() {
 
     } catch (error) {
         console.error("Erreur:", error);
+        showNotification('error', "Erreur technique");
     }
 }

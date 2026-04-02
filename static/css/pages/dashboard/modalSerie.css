@@ -1,6 +1,9 @@
 #popupViewMovie .popup__content__content {
     padding: var(--espacement-petit) var(--espacement-normal);
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacement-normal);
 }
 
 #popupViewMovie__infoSerie {
@@ -55,4 +58,12 @@
     display: flex;
     gap: var(--espacement-normal);
     text-align: center;
+}
+
+#popupViewMovie #popupViewMovie__player {
+    height: 600px;
+}
+#popupViewMovie #popupViewMovie__player  video{
+    width: 100%;
+    height: 100%;
 }

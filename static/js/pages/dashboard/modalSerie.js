@@ -1,9 +1,37 @@
+async function getm3u8(idMovie) {
+    try {
+        const response = await fetch(`/api/getm3u8/${encodeURIComponent(idMovie)}`);
+
+        if (!response.ok) {
+            console.error("Erreur lors de la récupération du flux")
+            showNotification('error', "Erreur lors de la récupération du flux");
+            return [];
+        }
+
+        const data = await response.json();
+        console.log(data.link);
+        
+
+        if (data.error) {
+            console.error("Erreur API backend:", data.error)
+            showNotification('error', "Erreur lors de la récupération du flux");
+            return [];
+        }
+        return data
+
+    } catch (error) {
+        console.error("Une erreur réseau est survenue:", error);
+        showNotification('error', "Erreur lors de la récupération du flux");
+        return []
+    }
+}
 async function getMovieInfo(idMovie) {
     try {
         const response = await fetch(`/api/shows/${encodeURIComponent(idMovie)}`);
 
         if (!response.ok) {
             console.error("Erreur lors de la recherche (Statut:", response.status, ")")
+            showNotification('error', "Erreur");
             return [];
         }
 
@@ -11,12 +39,14 @@ async function getMovieInfo(idMovie) {
 
         if (data.error) {
             console.error("Erreur API backend:", data.error)
+            showNotification('error', "Erreur");
             return [];
         }
         return data.show || []
 
     } catch (error) {
         console.error("Une erreur réseau est survenue:", error);
+        showNotification('error', "Erreur");
         return []
     }
 }
@@ -27,6 +57,7 @@ async function getMovieNetwork(idMovie) {
 
         if (!response.ok) {
             console.error("Erreur lors de la recherche (Statut:", response.status, ")")
+            showNotification('error', "Erreur");
             return [];
         }
 
@@ -34,6 +65,7 @@ async function getMovieNetwork(idMovie) {
 
         if (data.error) {
             console.error("Erreur API backend:", data.error)
+            showNotification('error', "Erreur");
             return [];
         }
 
@@ -41,6 +73,7 @@ async function getMovieNetwork(idMovie) {
 
     } catch (error) {
         console.error("Une erreur réseau est survenue:", error);
+        showNotification('error', "Erreur");
         return []
     }
 }
@@ -56,6 +89,18 @@ async function buildModalMovie(idMovie) {
     closeBtn.addEventListener('click', (e) => {
         popupViewMovie.classList.remove('active')
         return
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            popupViewMovie.classList.remove('active');
+            return
+        }
+    });
+    popupViewMovie.addEventListener('click', (e) => {
+        if (e.target === popupViewMovie) {
+            popupViewMovie.classList.remove('active');
+            return
+        }
     });
     content.innerHTML = "";
 
@@ -123,9 +168,25 @@ async function buildModalMovie(idMovie) {
 
     // TODO : ajouter film proche. Faire une demande à Gemini
 
-    // TODO : ajouter la modal de lecture
-    // Si URL connu alors l'afficher sinon afficher un input text qui attend le format pour le player
+    const playerContainer = createElement("div", content, { id: "popupViewMovie__player"})
+    const video = createElement("video", playerContainer, { 
+        id: "popupViewMovie__player__video", text: "Votre navigateur ne prend pas en charge la lecture video HTML5.",
+        attributes: { controls: null, poster:  basicInfo.image}
+    });
 
+    const link = await getm3u8(idMovie)
+
+    if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        video.src = link.link;
+    } else if (window.Hls && Hls.isSupported()) {
+        const hls = new Hls();
+        hls.loadSource(link.link);
+        hls.attachMedia(video);
+    } else {
+        console.error("ca marche pas, change de navigateur");
+        showNotification('error', 'Erreur : veuillez-changer de navigateur.');
+    }
+    
     popupViewMovie.classList.add('active');
 }
 

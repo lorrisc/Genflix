@@ -9,6 +9,7 @@
     <link href="{{url_for('static', filename='css/style.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/toast.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/watchlist/watchlist.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/dashboard/popup.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/dashboard/modalSerie.css') }}" rel="stylesheet">
@@ -30,7 +31,9 @@
             </div>
 
             <div id="watchlistStatus" class="watchlistStatus">Chargement...</div>
-            <div id="watchlistContent" class="watchlistGrid"></div>
+            <div id="watchlistContent" class="watchlistGrid">
+                <span class="loader abs-center"></span>
+            </div>
         </section>
     </main>
 
@@ -43,6 +46,8 @@
             <div class="popup__content__content"></div>
         </div>
     </div>
+
+    <div id="toast-container"></div>
 
     {% include 'elements/footer.html' %}
 </body>

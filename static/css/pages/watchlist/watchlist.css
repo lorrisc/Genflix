@@ -45,6 +45,7 @@
     aspect-ratio: 2 / 3;
     object-fit: cover;
     display: block;
+    cursor: pointer;
 }
 
 .watchlistCard__content {
@@ -70,9 +71,5 @@
 .watchlistCard__remove {
     width: 100%;
     border: none;
-    cursor: pointer;
-}
-
-.watchlistCard__poster {
     cursor: pointer;
 }
