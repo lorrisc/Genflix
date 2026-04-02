@@ -1,0 +1,82 @@
+#hatelistSection {
+    padding-top: 150px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacement-normal);
+}
+
+.hatelistHeader h2 {
+    font-family: var(--font-sensationnel);
+    font-weight: var(--text-bold);
+    font-size: var(--text-size-extra-big);
+}
+
+.hatelistHeader p {
+    color: var(--color-secondary-text);
+    font-size: var(--text-size-main);
+}
+
+.hatelistStatus {
+    color: var(--color-secondary-text);
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+}
+
+.hatelistGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: var(--espacement-normal);
+}
+
+.hatelistCard {
+    background: var(--color-nero);
+    border: 1px solid var(--color-private-black);
+    border-radius: var(--border-radius-large);
+    overflow: hidden;
+    box-shadow: var(--shadow-black);
+    display: flex;
+    flex-direction: column;
+}
+
+.hatelistCard__poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+}
+
+.hatelistCard__content {
+    padding: var(--espacement-petit);
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacement-extra-petit);
+}
+
+.hatelistCard__title {
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-big);
+    color: var(--color-main-text);
+    line-height: 1.2;
+}
+
+.hatelistCard__meta {
+    color: var(--color-secondary-text);
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+}
+
+.hatelistCard__remove {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    background: var(--color-red-soft);
+    color: var(--color-main-text);
+}
+
+.hatelistCard__remove:hover,
+.hatelistCard__remove:focus {
+    background: var(--color-red);
+}
