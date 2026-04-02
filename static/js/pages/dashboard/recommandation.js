@@ -75,7 +75,82 @@ async function rejectMovie(showID, btn) {
     }
 }
 
-function displayRecommendations(data) {
+async function getHatelistIds() {
+    try {
+        const response = await fetch('/api/getshowshatlist', {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+
+        if (!response.ok) {
+            return new Set();
+        }
+
+        const data = await response.json();
+        const list = Array.isArray(data.hatelist) ? data.hatelist : [];
+        return new Set(list.map(id => Number(id)));
+    } catch (error) {
+        console.error("Erreur lors du chargement de la hatelist:", error);
+        return new Set();
+    }
+}
+
+async function addToHatelist(showID) {
+    const response = await fetch(`/api/addhatelist/${showID}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    });
+    return response.json();
+}
+
+async function removeFromHatelist(showID) {
+    const response = await fetch(`/api/deletehatelist/${showID}`, {
+        method: 'DELETE',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    });
+    return response.json();
+}
+
+async function toggleHatelist(showID, btn, currentHatelistIds) {
+    const isAlreadyInHatelist = currentHatelistIds.has(Number(showID));
+    btn.disabled = true;
+
+    try {
+        if (isAlreadyInHatelist) {
+            const data = await removeFromHatelist(showID);
+            if (data.error) {
+                showNotification('error', data.error);
+                return;
+            }
+            currentHatelistIds.delete(Number(showID));
+            btn.classList.remove('desactive');
+            showNotification('success', "Retire de votre hatelist");
+            return;
+        }
+
+        const data = await addToHatelist(showID);
+        if (data.error) {
+            showNotification('error', data.error);
+            return;
+        }
+        currentHatelistIds.add(Number(showID));
+        btn.classList.add('desactive');
+        showNotification('success', "Ajoute a votre hatelist");
+    } catch (error) {
+        showNotification('error', "Erreur reseau");
+        console.error("Erreur reseau hatelist:", error);
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+function displayRecommendations(data, hatelistIds) {
     const recommandationContainer = document.getElementById('recommandationContent')
     const carouselContainer = document.getElementById('recommandationContent__carsouselContainer');
     const carousel = carouselContainer.querySelector('.carousel'); 
@@ -153,15 +228,20 @@ function displayRecommendations(data) {
             const containerBtns = createElement("div", cardContainer, { class: "recommandationContent__carsouselContainer__containerBtns"})
             const btnWatchList = createElement("button", containerBtns, { class: "recommandationContent__carsouselContainer__containerBtns__btnWatchList", text: '💾', attributes: { 'title': 'Enregistrer dans ma watchlist'}})
             const btnNeMinteressePas = createElement("button", containerBtns, { class: "recommandationContent__carsouselContainer__containerBtns__btnNeMinteressePas", text: '👎', attributes: { 'title': 'Cette série ne m\'interesse pas'}})
+            if (hatelistIds.has(Number(show.id))) {
+                btnNeMinteressePas.classList.add('desactive');
+            }
             btnWatchList.addEventListener('click', (e) => {
+                e.stopPropagation();
                 if (btnWatchList.classList.contains("desactive")) {
                     removeMovieInWatchList(show.id, btnWatchList)
                 } else {
                     addMovieInWatchList(show.id, btnWatchList)
                 }
             });
-            btnNeMinteressePas.addEventListener('click', (e) => {
-                rejectMovie(show.id, btnNeMinteressePas)
+            btnNeMinteressePas.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                await toggleHatelist(show.id, btnNeMinteressePas, hatelistIds);
             });
         });
     };
@@ -204,7 +284,8 @@ async function getRecommandations(humeurForm) {
             return null;
         }
 
-        displayRecommendations(data)
+        const hatelistIds = await getHatelistIds();
+        displayRecommendations(data, hatelistIds)
 
     } catch (error) {
         console.error("Une erreur réseau est survenue:", error);
