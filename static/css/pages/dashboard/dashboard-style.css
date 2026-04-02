@@ -83,6 +83,12 @@ main > section > p {
     transition: border var(--transition-second) var(--transition-type);
     border-radius: 0; /* Gérer par le parent */
 }
+#recommandationContent__carsouselContainer .cardContainer .recommandationContent__carsouselContainer__containerBtns button:first-child {
+    border-bottom-left-radius: var(--border-radius-large);
+}
+#recommandationContent__carsouselContainer .cardContainer .recommandationContent__carsouselContainer__containerBtns button:last-child {
+    border-bottom-right-radius: var(--border-radius-large);
+}
 
 .recommandationContent__carsouselContainer__containerBtns__btnWatchList {
     background: var(--color-green-soft) !important;

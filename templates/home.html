@@ -19,6 +19,10 @@
     <script src="{{url_for('static', filename='js/fct-generiques.js') }}"></script>
     <script src="{{url_for('static', filename='js/pages/home/top10.js') }}" defer></script>
     {% include 'elements/meta-favicon.html' %}
+
+    <script type="module" src="https://unpkg.com/deep-chat@latest/dist/deepChat.bundle.js"></script>
+    <script src="{{url_for('static', filename='js/chatBot.js') }}" defer></script>
+
 </head>
 <body>
     {% include 'elements/header.html' %}
@@ -208,6 +212,11 @@ c-1168 0 -2123 -3 -2122 -7 0 -5 23 -25 50 -46 28 -21 571 -438 1207 -926 636
         </section>
 
     </main>
+
+    <button id="chat-toggle-btn" class="chat-btn">💬</button>
+    <div id="chat-window" class="chat-window hidden">
+        <deep-chat connect='{"url": "/api/chat", "method": "POST", "headers": {"Content-Type": "application/json"}} ' textInput='{"placeholder": {"text": "Écrivez votre message ici..."}}' ></deep-chat>
+    </div>
 
     {% include 'elements/footer.html' %}
 </body>

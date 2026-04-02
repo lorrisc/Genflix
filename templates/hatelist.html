@@ -18,6 +18,9 @@
     <script src="{{url_for('static', filename='js/pages/hatelist/hatelist.js') }}" defer></script>
     <script src="{{url_for('static', filename='js/pages/dashboard/modalSerie.js') }}" defer></script>
 
+    <script type="module" src="https://unpkg.com/deep-chat@latest/dist/deepChat.bundle.js"></script>
+    <script src="{{url_for('static', filename='js/chatBot.js') }}" defer></script>
+
     {% include 'elements/meta-favicon.html' %}
 </head>
 <body>
@@ -48,6 +51,12 @@
     </div>
 
     <div id="toast-container"></div>
+
+
+    <button id="chat-toggle-btn" class="chat-btn">💬</button>
+    <div id="chat-window" class="chat-window hidden">
+        <deep-chat connect='{"url": "/api/chat", "method": "POST", "headers": {"Content-Type": "application/json"}} ' textInput='{"placeholder": {"text": "Écrivez votre message ici..."}}' ></deep-chat>
+    </div>
 
     {% include 'elements/footer.html' %}
 </body>

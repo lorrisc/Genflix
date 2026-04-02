@@ -11,6 +11,10 @@
     <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
     <link href="{{url_for('static', filename='css/pages/conformite/conformite.css') }}" rel="stylesheet">
 
+
+    <script type="module" src="https://unpkg.com/deep-chat@latest/dist/deepChat.bundle.js"></script>
+    <script src="{{url_for('static', filename='js/chatBot.js') }}" defer></script>
+
     {% include 'elements/meta-favicon.html' %}
 </head>
 <body>
@@ -54,6 +58,11 @@
             </article>
         </section>
     </main>
+
+    <button id="chat-toggle-btn" class="chat-btn">💬</button>
+    <div id="chat-window" class="chat-window hidden">
+        <deep-chat connect='{"url": "/api/chat", "method": "POST", "headers": {"Content-Type": "application/json"}} ' textInput='{"placeholder": {"text": "Écrivez votre message ici..."}}' ></deep-chat>
+    </div>
 
     {% include 'elements/footer.html' %}
 </body>

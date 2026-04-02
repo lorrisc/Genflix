@@ -276,3 +276,47 @@ main > section {
     transform: rotate(360deg);
   }
 } 
+
+
+
+.chat-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--color-nero);
+    color: white;
+    border: none;
+    box-shadow: var(--shadow-black);
+    font-size: var(--text-size-big);
+    cursor: pointer;
+    z-index: 9990001;
+    transition: transform 0.2s ease;
+}
+
+.chat-btn:hover {
+    transform: scale(1.1);
+}
+
+.chat-window {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    background-color: var(--color-nero);
+    border-radius: 12px;
+    box-shadow: var(--shadow-black);
+    overflow: hidden;
+    z-index: 9990001;
+    
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform-origin: bottom right;
+}
+
+
+.chat-window.hidden {
+    opacity: 0;
+    transform: scale(0);
+    pointer-events: none;
+}
