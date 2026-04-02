@@ -622,3 +622,72 @@ def get_m3u8link(show_id):
         return { "link" : "https://zebi.xalaflix.design/tv/87108/S1/E1/free-h8pfuj/master.m3u8" }
     else: 
         return { "error" : "Flux non disponible."}
+
+
+
+def fetch_director_shows(show_id):
+    try:
+        crew_url = f"https://api.tvmaze.com/shows/{show_id}/crew"
+        response = requests.get(crew_url, timeout=5)
+        response.raise_for_status()
+        crew_data = response.json()
+
+        director = next((member for member in crew_data if member.get("type") == "Executive Producer"), None)
+        
+        if not director:
+            return []
+
+        person_id = director["person"]["id"]
+        director_name = director["person"]["name"]
+        
+        person_url = f"https://api.tvmaze.com/people/{person_id}/crewcredits?embed=show"
+        response = requests.get(person_url, timeout=5)
+        response.raise_for_status()
+        data = response.json()
+
+        other_shows = []
+        for d in data:
+            if d.get("type") == "Executive Producer":
+                raw_show = d.get("_embedded", {}).get("show")
+                if raw_show:
+                    s_id = raw_show.get("id")
+
+                    if str(s_id) != str(show_id):
+                        formatted_show = ShowCache.store(_format_show(raw_show))
+                        other_shows.append(formatted_show)
+        
+        return {
+            "director_name" : director_name,
+            "other_shows" : other_shows[:5]
+        }
+    except Exception as e:
+        print(f"Erreur TVmaze Director: {e}")
+        return []
+
+
+
+@api.route("/api/get5shows", methods=["GET"])
+@login_required
+def get5shows():
+    show_id = request.args.get("show_id", "")
+    response = fetch_director_shows(show_id)
+    all_shows = response["other_shows"]
+    director_name = response["director_name"]
+
+    shows = []
+    for show in all_shows:
+        shows.append({
+            "id" : show["id"],
+            "name" : show["name"],
+            "image" : show["image"],
+            "rate" : show["rating"]
+        })
+
+    if not all_shows:
+        return {"message": "Aucune autre série trouvée pour ce réalisateur", "shows": []}, 200
+
+    return {
+        "status": "success",
+        "director_name" : director_name,
+        "shows": shows
+    }, 200
