@@ -75,6 +75,18 @@ def watchlist_page():
 
         return render_template("watchlist.html", page="watchlist", user_connect=True, user=user)
     return render_template("home.html", page="home")
+
+@app.route("/hatelist", methods=["GET"])
+def hatelist_page():
+    username = session.get("user")
+    if username is not None:
+        user = User.get_by_username(username)
+        if user is None:
+            session.clear()
+            return redirect("/")
+
+        return render_template("hatelist.html", page="hatelist", user_connect=True, user=user)
+    return render_template("home.html", page="home")
     
 @app.route("/login", methods=["GET"])
 def login_page():

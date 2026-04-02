@@ -78,31 +78,107 @@ async function getMovieNetwork(idMovie) {
     }
 }
 
-async function buildModalMovie(idMovie) {
+async function getRealisateurSerie(idMovie) {
+    // récupérer les séries du même réalisateur
+        try {
+        const response = await fetch(`/api/get_5_dir_shows?show_id=${encodeURIComponent(idMovie)}`);
+
+        if (!response.ok) {
+            console.error("Erreur lors de la recherche (Statut:", response.status, ")")
+            showNotification('error', "Erreur");
+            return [];
+        }
+
+        const data = await response.json();
+
+        if (data.error) {
+            console.error("Erreur API backend:", data.error)
+            showNotification('error', "Erreur");
+            return [];
+        }
+
+        return data
+
+    } catch (error) {
+        console.error("Une erreur réseau est survenue:", error);
+        showNotification('error', "Erreur");
+        return []
+    }
+}
+
+function getRateLabel(rate) {
+    if (rate === 1) return "Aimee";
+    if (rate === -1) return "Pas aimee";
+    return "Neutre";
+}
+
+async function setWatchlistState(showId, shouldAdd) {
+    const url = shouldAdd ? `/api/addwatchlist/${showId}` : `/api/deletewatchlist/${showId}`;
+    const method = shouldAdd ? "POST" : "DELETE";
+
+    const response = await fetch(url, {
+        method: method,
+        headers: { "Content-Type": "application/json" }
+    });
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || "Erreur watchlist");
+    }
+    return data;
+}
+
+async function saveViewedRate(showId, rate) {
+    const response = await fetch("/addviewed", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ show_id: showId, rate: Number(rate) })
+    });
+    const data = await response.json();
+
+    if (!response.ok || data.error) {
+        throw new Error((data && data.error) || "Erreur mise a jour note");
+    }
+    return data;
+}
+
+async function buildModalMovie(idMovie, idMovieOnClose) {
+    // Le parametre idMovieOnClose permet de rouvrir une modal pour l'id cible, exemple je clique sur un movie du réalisateur, je ferme la modal, je veux revenir sur la série initiale
     // Affiche la popup d'un film pour afficher ces informations
-    const basicInfo = await getMovieInfo(idMovie);
-    const networkInfo = await getMovieNetwork(idMovie);
+
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    const closeModal = () => {
+        controller.abort(); // Détruit tous les listener
+        
+        popupViewMovie.classList.remove('active');
+        
+        if (idMovieOnClose) {
+            buildModalMovie(idMovieOnClose);
+        }
+    };
 
     const popupViewMovie = document.getElementById('popupViewMovie');
     const content = popupViewMovie.querySelector('.popup__content__content');
     const closeBtn = popupViewMovie.querySelector('.popup__content__close');
-    closeBtn.addEventListener('click', (e) => {
-        popupViewMovie.classList.remove('active')
-        return
-    });
+
+    closeBtn.addEventListener('click', closeModal, { signal });
+
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            popupViewMovie.classList.remove('active');
-            return
-        }
-    });
+        if (e.key === 'Escape') closeModal();
+    }, { signal });
+
     popupViewMovie.addEventListener('click', (e) => {
-        if (e.target === popupViewMovie) {
-            popupViewMovie.classList.remove('active');
-            return
-        }
-    });
-    content.innerHTML = "";
+        if (e.target === popupViewMovie) closeModal();
+    }, { signal });
+
+    content.innerHTML = `<span class="loader abs-center"></span>`;
+    popupViewMovie.classList.add('active');
+
+    const basicInfo = await getMovieInfo(idMovie);
+    const networkInfo = await getMovieNetwork(idMovie);
+    content.innerHTML = ""
 
     const infoSerieContainer = createElement("div", content, {id: 'popupViewMovie__infoSerie'})
     console.log(basicInfo);
@@ -166,9 +242,96 @@ async function buildModalMovie(idMovie) {
     }
     // TODO : rendre plus beau l'affichage des disponible tv_network et streaming avec logo et url si possible des plateformes
 
-    // TODO : ajouter film proche. Faire une demande à Gemini
+    const actionContainer = createElement("div", infoSerieContainer__texte, { id: "popupViewMovie__actions", class: "internContainer" });
+    const statusContainer = createElement("div", actionContainer, { class: "popupViewMovie__statusList" });
+    const watchlistActionContainer = createElement("div", actionContainer, { class: "popupViewMovie__actionGroup" });
+    const viewedActionContainer = createElement("div", actionContainer, { class: "popupViewMovie__actionGroup" });
 
-    const playerContainer = createElement("div", content, { id: "popupViewMovie__player"})
+    const watchlistBtn = createElement("button", watchlistActionContainer, {
+        class: ["btn", "secondary-btn", "popupViewMovie__watchlistBtn"]
+    });
+
+    createElement("p", viewedActionContainer, {
+        text: "Modifier ma note",
+        class: "popupViewMovie__actionTitle"
+    });
+    const rateSelect = createElement("select", viewedActionContainer, {
+        class: "popupViewMovie__rateSelect",
+        attributes: { id: "popupViewMovie__rateSelect" }
+    });
+    createElement("option", rateSelect, { text: "👍 Aimee", attributes: { value: "1" } });
+    createElement("option", rateSelect, { text: "😐 Neutre", attributes: { value: "0" } });
+    createElement("option", rateSelect, { text: "👎 Pas aimee", attributes: { value: "-1" } });
+
+    const saveRateBtn = createElement("button", viewedActionContainer, {
+        class: ["btn", "main-btn", "popupViewMovie__saveRateBtn"],
+        text: "Enregistrer la note"
+    });
+
+    let isInWatchlist = Boolean(basicInfo.is_in_watchlist);
+    let isViewed = Boolean(basicInfo.is_viewed);
+    let currentRate = typeof basicInfo.user_rate === "number" ? basicInfo.user_rate : 0;
+    rateSelect.value = String(currentRate);
+
+    function renderPopupState() {
+        statusContainer.innerHTML = "";
+
+        if (isInWatchlist) {
+            createElement("span", statusContainer, {
+                class: "popupViewMovie__badge",
+                text: "💾 Deja en watchlist"
+            });
+        }
+        if (isViewed) {
+            createElement("span", statusContainer, {
+                class: "popupViewMovie__badge",
+                text: "👁 Deja vu"
+            });
+            createElement("span", statusContainer, {
+                class: "popupViewMovie__badge",
+                text: "Note: " + getRateLabel(currentRate)
+            });
+        }
+        if (!isInWatchlist && !isViewed) {
+            createElement("span", statusContainer, {
+                class: "popupViewMovie__badge",
+                text: "Aucun statut enregistre"
+            });
+        }
+
+        watchlistBtn.textContent = isInWatchlist
+            ? "Retirer de ma watchlist"
+            : "Ajouter a ma watchlist";
+    }
+
+    renderPopupState();
+
+    watchlistBtn.addEventListener("click", async function () {
+        try {
+            await setWatchlistState(idMovie, !isInWatchlist);
+            isInWatchlist = !isInWatchlist;
+            renderPopupState();
+            showNotification("success", isInWatchlist ? "Ajoute a la watchlist" : "Retire de la watchlist");
+        } catch (error) {
+            showNotification("error", error.message || "Erreur watchlist");
+        }
+    }, { signal });
+
+    saveRateBtn.addEventListener("click", async function () {
+        try {
+            currentRate = Number(rateSelect.value);
+            await saveViewedRate(idMovie, currentRate);
+            isViewed = true;
+            renderPopupState();
+            showNotification("success", "Note enregistree");
+        } catch (error) {
+            showNotification("error", error.message || "Erreur lors de la mise a jour");
+        }
+    }, { signal });
+
+    // Player CONTAINER
+    const playerContainer = createElement("div", content, { id: "popupViewMovie__player", class:"internContainer"})
+    createElement("h4", playerContainer, { text: "Voir la série"})
     const video = createElement("video", playerContainer, { 
         id: "popupViewMovie__player__video", text: "Votre navigateur ne prend pas en charge la lecture video HTML5.",
         attributes: { controls: null, poster:  basicInfo.image}
@@ -186,8 +349,28 @@ async function buildModalMovie(idMovie) {
         console.error("ca marche pas, change de navigateur");
         showNotification('error', 'Erreur : veuillez-changer de navigateur.');
     }
-    
-    popupViewMovie.classList.add('active');
+
+    // Film du meme realisateur container
+    const dataRealisateur = await getRealisateurSerie(idMovie)
+    if (dataRealisateur.shows.length > 0) {
+        const popupViewMovie__realisateur = document.querySelectorAll('.popupViewMovie__realisateur')
+        popupViewMovie__realisateur.forEach(el => {
+            el.remove()
+        });
+        const realisateurContainer = createElement("div", content, { id: "popupViewMovie__realisateur", class:["internContainer", "popupViewMovie__realisateur"]})
+        createElement("h4", realisateurContainer, { text: "Série du même réalisateur"})
+        const realisateurContainer_content = createElement("div", realisateurContainer)
+        console.log(dataRealisateur);
+        dataRealisateur.shows.forEach(element => {
+            const cardReal = createElement("div", realisateurContainer_content, {class: "card", attributes:{"title":"Afficher info série"}})
+            createElement("img", cardReal, {attributes: {src: element.image}})
+            createElement("p", cardReal, {text: element.name})
+            cardReal.addEventListener('click', (e) => {
+                controller.abort();
+                buildModalMovie(element.id, idMovie)
+            }, { signal });
+        });
+    }
 }
 
 

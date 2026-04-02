@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hatelist - Genflix</title>
+
+    <link href="{{url_for('static', filename='css/reset.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/header.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/footer.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/toast.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/hatelist/hatelist.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/dashboard/popup.css') }}" rel="stylesheet">
+    <link href="{{url_for('static', filename='css/pages/dashboard/modalSerie.css') }}" rel="stylesheet">
+
+    <script src="{{url_for('static', filename='js/fct-generiques.js') }}"></script>
+    <script src="{{url_for('static', filename='js/pages/hatelist/hatelist.js') }}" defer></script>
+    <script src="{{url_for('static', filename='js/pages/dashboard/modalSerie.js') }}" defer></script>
+
+    {% include 'elements/meta-favicon.html' %}
+</head>
+<body>
+    {% include 'elements/header.html' %}
+
+    <main>
+        <section id="hatelistSection">
+            <div class="hatelistHeader">
+                <h2>Mes dislikes</h2>
+                <p>Retrouvez ici les series que vous avez marquees comme non interessantes.</p>
+            </div>
+
+            <div id="hatelistStatus" class="hatelistStatus">Chargement...</div>
+            <div id="hatelistContent" class="hatelistGrid">
+                <span class="loader abs-center"></span>
+            </div>
+        </section>
+    </main>
+
+    <div id="popupViewMovie" class="popup">
+        <div class="popup__content">
+            <div class="popup__content__header">
+                <h2>Voir une série</h2>
+                <button class="popup__content__close">✕</button>
+            </div>
+            <div class="popup__content__content"></div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    {% include 'elements/footer.html' %}
+</body>
+</html>

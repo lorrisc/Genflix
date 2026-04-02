@@ -123,3 +123,68 @@ main > section > p {
     /* Text shadow car -webkit-text-stroke ne permet pas de créer une petite bordure */
     /* -webkit-text-stroke: 0.1px var(--color-yellow-soft); */
 }
+
+
+.cardFilm__motscle {
+    position: absolute;
+    z-index: 4;
+    margin-bottom: 5px;
+    font-size: var(--text-size-main-big);
+    text-align: right;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacement-extra-petit);
+    color: var(--color-cursed-black);
+    top: 5px;
+    left: 5px;
+}
+
+.cardFilm__motscle .bulle {
+    padding: var(--espacement-extra-petit);
+    font-size: var(--text-size-little);
+    background: var(--color-yellow);
+    width: fit-content;
+    min-width: 0;
+}
+
+#recommandationContent__humeur {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacement-normal);
+}
+#recommandationContent__humeur p {
+    font-family: var(--font-secondary);
+    text-align: center;
+} 
+
+#recommandationContent__humeur__btnUpdHumeur {
+    width: fit-content;
+    margin: auto;
+}
+
+#popupHumeur .popup__content__content {
+
+    padding: var(--espacement-petit) var(--espacement-normal);
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacement-normal);
+}
+
+#popupHumeur .popup__content__content form{
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacement-normal);
+}
+
+#popupHumeur .popup__content__content textarea {
+  resize: vertical;
+  padding: var(--espacement-normal);
+  box-sizing: border-box;
+  font-size: var(--text-size-big);
+  background: var(--color-nero);
+  color: var(--color-main-text)
+}
+#popupHumeur .popup__content__content input {
+    margin: auto;
+    min-width: 200px;
+}
