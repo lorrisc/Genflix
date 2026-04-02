@@ -750,17 +750,18 @@ def ask_gemini(message, history):
 @api.route("/api/chat", methods=["POST"])
 def chat():
     data = request.get_json() or {}
-    message = data.get("message", "").strip()
+    messages = data.get("messages", [])
 
-    if not message:
+    if not messages:
         return {"error": "Message vide"}, 400
-
+    
+    user_message = messages[-1].get("text", "")
     history = session.get("chat_history", [])
 
     try:
-        reply = ask_gemini(message, history)
+        reply = ask_gemini(user_message, history)
 
-        history.append({"role": "user", "parts": [{"text": message}]})
+        history.append({"role": "user", "parts": [{"text": user_message}]})
         history.append({"role": "model", "parts": [{"text": reply}]})
         
         session["chat_history"] = history
@@ -769,8 +770,7 @@ def chat():
         print("History : ", history)
 
         return {
-            "status": "success",
-            "reply": reply
+            "text": reply
         }, 200
 
     except Exception as e:

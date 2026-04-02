@@ -86,6 +86,8 @@ main > section > p {
     justify-content: center;
     align-items: center;
 }
+
+
 #recommandationContent__carsouselContainer .cardContainer .recommandationContent__carsouselContainer__containerBtns button svg{
     width: 28px;
     fill: var(--color-main-text);
