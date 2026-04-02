@@ -171,12 +171,13 @@ function displayRecommendations(data, hatelistIds) {
             return
         });
         document.addEventListener('keydown', (e) => {
-            popup.classList.remove('active')
-            return
+            if (e.key === 'Escape')  {
+                popup.classList.remove('active')
+                return
+            }
         });
         popup.addEventListener('click', (e) => {
-            popup.classList.remove('active')
-            return
+            if (e.target === popup) closeModal();
         });
 
         const form = popup.querySelector('form')
