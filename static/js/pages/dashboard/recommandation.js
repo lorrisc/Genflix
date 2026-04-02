@@ -157,28 +157,33 @@ function displayRecommendations(data, hatelistIds) {
     carousel.innerHTML = "";
 
     // Raison de ses choix en dessous
+    document.getElementById('recommandationContent__humeur')?.remove();
     const autreContainer = createElement("div", recommandationContainer, {id: "recommandationContent__humeur"})
     autreContainer.innerHTML = ""
     createElement("p", autreContainer, { text : data.explanations})
+    let popupAbortController = null;
     const btnUpdateHumeur = createElement("button", autreContainer, {id: 'recommandationContent__humeur__btnUpdHumeur', text:"Quelle est votre humeur aujourd'hui ?", class: ["btn", "secondary-btn"]})
     btnUpdateHumeur.addEventListener('click', (e) => {
         const popup = document.getElementById('popupHumeur')
         const content = popup.querySelector('.popup__content__content');
         const closeBtn = popup.querySelector('.popup__content__close');
+
+        // Annule tous les anciens listeners liés au popup
+        if (popupAbortController) popupAbortController.abort();
+        popupAbortController = new AbortController();
+        const signal = popupAbortController.signal;
         
-        closeBtn.addEventListener('click', (e) => {
-            popup.classList.remove('active')
-            return
-        });
+        const closeModal = () => popup.classList.remove('active');
+
+        closeBtn.addEventListener('click', closeModal, { signal });
+
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape')  {
-                popup.classList.remove('active')
-                return
-            }
-        });
+            if (e.key === 'Escape') closeModal();
+        }, { signal });
+
         popup.addEventListener('click', (e) => {
             if (e.target === popup) closeModal();
-        });
+        }, { signal });
 
         const form = popup.querySelector('form')
         form.addEventListener('submit', async (e) => {
@@ -186,9 +191,15 @@ function displayRecommendations(data, hatelistIds) {
             const formData = new FormData(form);
             lastSubmittedData = Object.fromEntries(formData);
 
+            // Annule immédiatement pour éviter tout double submit
+            popupAbortController.abort();
+
+            closeModal();
+
             try {
                 getRecommandations(lastSubmittedData)
                 popup.classList.remove('active')
+                autreContainer.remove() 
                 // Reset html recommandation, affichage loader.
                 carouselContainer.innerHTML = `
                 <article class="carousel">
@@ -202,7 +213,7 @@ function displayRecommendations(data, hatelistIds) {
                 console.error('Erreur :', error);
                 showNotification('error', "Erreur 401: Utilisateur non connecté.");
             }
-        })
+        }, { signal })
         popup.classList.add('active')
     });
 
