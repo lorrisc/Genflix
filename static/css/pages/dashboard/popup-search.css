@@ -82,7 +82,16 @@
     font-size: var(--text-size-big);
     cursor: pointer;
     transition: border var(--transition-second) var(--transition-type);
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
+
+.popup__content__content__containerCard .searchPopup_movie__notation > button svg{
+    width: 28px;
+    fill: var(--color-main-text);
+}
+
 .popup__content__content__containerCard h3 {
     width: 100%;
     text-align: center;

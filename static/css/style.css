@@ -286,7 +286,7 @@ main > section {
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    background-color: var(--color-nero);
+    background-color: var(--color-secondary-text2);
     color: white;
     border: none;
     box-shadow: var(--shadow-black);
@@ -294,6 +294,13 @@ main > section {
     cursor: pointer;
     z-index: 9990001;
     transition: transform 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.chat-btn > svg {
+    width: 28px;
+    fill: var(--color-nero);
 }
 
 .chat-btn:hover {

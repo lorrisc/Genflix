@@ -82,6 +82,13 @@ main > section > p {
     cursor: pointer;
     transition: border var(--transition-second) var(--transition-type);
     border-radius: 0; /* Gérer par le parent */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#recommandationContent__carsouselContainer .cardContainer .recommandationContent__carsouselContainer__containerBtns button svg{
+    width: 28px;
+    fill: var(--color-main-text);
 }
 #recommandationContent__carsouselContainer .cardContainer .recommandationContent__carsouselContainer__containerBtns button:first-child {
     border-bottom-left-radius: var(--border-radius-large);
