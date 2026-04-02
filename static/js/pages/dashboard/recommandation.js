@@ -76,9 +76,52 @@ async function rejectMovie(showID, btn) {
 }
 
 function displayRecommendations(data) {
+    const recommandationContainer = document.getElementById('recommandationContent')
     const carouselContainer = document.getElementById('recommandationContent__carsouselContainer');
     const carousel = carouselContainer.querySelector('.carousel'); 
     carousel.innerHTML = "";
+
+    // Raison de ses choix en dessous
+    const autreContainer = createElement("div", recommandationContainer, {id: "recommandationContent__humeur"})
+    autreContainer.innerHTML = ""
+    createElement("p", autreContainer, { text : data.explanations})
+    const btnUpdateHumeur = createElement("button", autreContainer, {id: 'recommandationContent__humeur__btnUpdHumeur', text:"Quelle est votre humeur aujourd'hui ?", class: ["btn", "secondary-btn"]})
+    btnUpdateHumeur.addEventListener('click', (e) => {
+        const popup = document.getElementById('popupHumeur')
+        const content = popup.querySelector('.popup__content__content');
+        const closeBtn = popup.querySelector('.popup__content__close');
+        
+        closeBtn.addEventListener('click', (e) => {
+            popup.classList.remove('active')
+            return
+        });
+
+        const form = popup.querySelector('form')
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            lastSubmittedData = Object.fromEntries(formData);
+
+            try {
+                getRecommandations(lastSubmittedData)
+                popup.classList.remove('active')
+                // Reset html recommandation, affichage loader.
+                carouselContainer.innerHTML = `
+                <article class="carousel">
+                <span class="loader abs-center"></span>
+                </article>
+                `
+                autreContainer.innerHTML = ""
+
+                return
+            } catch (error) {
+                console.error('Erreur :', error);
+                showNotification('error', "Erreur 401: Utilisateur non connecté.");
+            }
+        })
+        popup.classList.add('active')
+    });
+
 
     const series = data.series || [];
     if (series.length === 0) {
@@ -102,6 +145,11 @@ function displayRecommendations(data) {
             createElement("span", card, { class: "cardFilm__rank", text: (index + 1) })
             createElement("img", card, { attributes: { "src": show.image, "alt": "Affiche de " + show.name } });
             createElement("p", card, { class: "cardFilm__titre", text: show.name });
+            const containerMotCles = createElement("div", card, { class: "cardFilm__motscle"})
+            const motsCles = Array.isArray(show.explanation_mots_cle) ? show.explanation_mots_cle : [];
+            motsCles.forEach(element => {
+                createElement("div", containerMotCles, { class: 'bulle', text: element})
+            });
             const containerBtns = createElement("div", cardContainer, { class: "recommandationContent__carsouselContainer__containerBtns"})
             const btnWatchList = createElement("button", containerBtns, { class: "recommandationContent__carsouselContainer__containerBtns__btnWatchList", text: '💾', attributes: { 'title': 'Enregistrer dans ma watchlist'}})
             const btnNeMinteressePas = createElement("button", containerBtns, { class: "recommandationContent__carsouselContainer__containerBtns__btnNeMinteressePas", text: '👎', attributes: { 'title': 'Cette série ne m\'interesse pas'}})
@@ -122,13 +170,16 @@ function displayRecommendations(data) {
     createGroup(carousel, true); // Pour l'animation CSS infini
 }
 
-async function getRecommandations() {
+async function getRecommandations(humeurForm) {
+    console.log(humeurForm);
+    
     try {
         const response = await fetch('/api/recommandation', {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json'
-            }
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(humeurForm)
         });
 
         if (!response.ok) {
@@ -136,6 +187,10 @@ async function getRecommandations() {
                 console.error("Erreur 401: Utilisateur non connecté.");
                 showNotification('error', "Erreur 401: Utilisateur non connecté.");
                 return null;
+            } else if (response.status === 500) {
+                showNotification('error', response.message);
+            } else {
+                showNotification('error', "Erreur interne");
             }
             console.error("Erreur lors de la récupération (Statut:", response.status, ")");
             return null;

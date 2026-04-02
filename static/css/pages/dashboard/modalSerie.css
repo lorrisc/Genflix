@@ -67,3 +67,55 @@
     width: 100%;
     height: 100%;
 }
+
+#popupViewMovie__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacement-petit);
+    border: 1px solid var(--color-private-black);
+    border-radius: var(--border-radius);
+    padding: var(--espacement-petit);
+    background: var(--color-nero);
+}
+
+.popupViewMovie__statusList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacement-extra-petit);
+}
+
+.popupViewMovie__badge {
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-little);
+    color: var(--color-cursed-black);
+    background: var(--color-yellow);
+    border-radius: var(--border-radius);
+    padding: 4px 8px;
+}
+
+.popupViewMovie__actionGroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacement-extra-petit);
+}
+
+.popupViewMovie__actionTitle {
+    font-family: var(--font-secondary);
+    font-size: var(--text-size-main-little);
+    color: var(--color-secondary-text);
+}
+
+.popupViewMovie__watchlistBtn,
+.popupViewMovie__saveRateBtn {
+    width: fit-content;
+}
+
+.popupViewMovie__rateSelect {
+    background: var(--color-cursed-black);
+    color: var(--color-main-text);
+    border: 1px solid var(--color-private-black);
+    border-radius: var(--border-radius);
+    padding: var(--espacement-extra-petit);
+    font-family: var(--font-secondary);
+    width: fit-content;
+}
