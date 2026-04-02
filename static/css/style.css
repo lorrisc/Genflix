@@ -160,11 +160,6 @@ main > section {
     }
 }
 
-@media (max-width: 1600px) {
-    main > section {
-        padding: 60px var(--main-padding);
-    }
-}
 @media (max-width: 430px) {
     main > section {
         padding: 60px 20px;
