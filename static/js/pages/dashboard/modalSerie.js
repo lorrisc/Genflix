@@ -146,34 +146,33 @@ async function buildModalMovie(idMovie, idMovieOnClose) {
     // Le parametre idMovieOnClose permet de rouvrir une modal pour l'id cible, exemple je clique sur un movie du réalisateur, je ferme la modal, je veux revenir sur la série initiale
     // Affiche la popup d'un film pour afficher ces informations
 
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    const closeModal = () => {
+        controller.abort(); // Détruit tous les listener
+        
+        popupViewMovie.classList.remove('active');
+        
+        if (idMovieOnClose) {
+            buildModalMovie(idMovieOnClose);
+        }
+    };
+
     const popupViewMovie = document.getElementById('popupViewMovie');
     const content = popupViewMovie.querySelector('.popup__content__content');
     const closeBtn = popupViewMovie.querySelector('.popup__content__close');
-    closeBtn.addEventListener('click', (e) => {
-        popupViewMovie.classList.remove('active')
-        if (idMovieOnClose) {
-            buildModalMovie(idMovieOnClose)
-        }
-        return
-    });
+
+    closeBtn.addEventListener('click', closeModal, { signal });
+
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            popupViewMovie.classList.remove('active');
-            if (idMovieOnClose) {
-                buildModalMovie(idMovieOnClose)
-            }
-            return
-        }
-    });
+        if (e.key === 'Escape') closeModal();
+    }, { signal });
+
     popupViewMovie.addEventListener('click', (e) => {
-        if (e.target === popupViewMovie) {
-            popupViewMovie.classList.remove('active');
-            if (idMovieOnClose) {   
-                buildModalMovie(idMovieOnClose)
-            }
-            return
-        }
-    });
+        if (e.target === popupViewMovie) closeModal();
+    }, { signal });
+
     content.innerHTML = `<span class="loader abs-center"></span>`;
     popupViewMovie.classList.add('active');
 
@@ -316,7 +315,7 @@ async function buildModalMovie(idMovie, idMovieOnClose) {
         } catch (error) {
             showNotification("error", error.message || "Erreur watchlist");
         }
-    });
+    }, { signal });
 
     saveRateBtn.addEventListener("click", async function () {
         try {
@@ -328,7 +327,7 @@ async function buildModalMovie(idMovie, idMovieOnClose) {
         } catch (error) {
             showNotification("error", error.message || "Erreur lors de la mise a jour");
         }
-    });
+    }, { signal });
 
     // Player CONTAINER
     const playerContainer = createElement("div", content, { id: "popupViewMovie__player", class:"internContainer"})
@@ -367,8 +366,9 @@ async function buildModalMovie(idMovie, idMovieOnClose) {
             createElement("img", cardReal, {attributes: {src: element.image}})
             createElement("p", cardReal, {text: element.name})
             cardReal.addEventListener('click', (e) => {
+                controller.abort();
                 buildModalMovie(element.id, idMovie)
-            });
+            }, { signal });
         });
     }
 }
