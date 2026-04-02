@@ -80,8 +80,6 @@ async function getMovieNetwork(idMovie) {
 
 async function buildModalMovie(idMovie) {
     // Affiche la popup d'un film pour afficher ces informations
-    const basicInfo = await getMovieInfo(idMovie);
-    const networkInfo = await getMovieNetwork(idMovie);
 
     const popupViewMovie = document.getElementById('popupViewMovie');
     const content = popupViewMovie.querySelector('.popup__content__content');
@@ -102,7 +100,12 @@ async function buildModalMovie(idMovie) {
             return
         }
     });
-    content.innerHTML = "";
+    content.innerHTML = `<span class="loader abs-center"></span>`;
+    popupViewMovie.classList.add('active');
+
+    const basicInfo = await getMovieInfo(idMovie);
+    const networkInfo = await getMovieNetwork(idMovie);
+    content.innerHTML = ""
 
     const infoSerieContainer = createElement("div", content, {id: 'popupViewMovie__infoSerie'})
     console.log(basicInfo);
@@ -168,6 +171,7 @@ async function buildModalMovie(idMovie) {
 
     // TODO : ajouter film proche. Faire une demande à Gemini
 
+
     const playerContainer = createElement("div", content, { id: "popupViewMovie__player"})
     const video = createElement("video", playerContainer, { 
         id: "popupViewMovie__player__video", text: "Votre navigateur ne prend pas en charge la lecture video HTML5.",
@@ -187,7 +191,6 @@ async function buildModalMovie(idMovie) {
         showNotification('error', 'Erreur : veuillez-changer de navigateur.');
     }
     
-    popupViewMovie.classList.add('active');
 }
 
 
