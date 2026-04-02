@@ -78,6 +78,34 @@ async function getMovieNetwork(idMovie) {
     }
 }
 
+async function getRealisateurSerie(idMovie) {
+    // récupérer les séries du même réalisateur
+        try {
+        const response = await fetch(`/api/get_5_dir_shows?show_id=${encodeURIComponent(idMovie)}`);
+
+        if (!response.ok) {
+            console.error("Erreur lors de la recherche (Statut:", response.status, ")")
+            showNotification('error', "Erreur");
+            return [];
+        }
+
+        const data = await response.json();
+
+        if (data.error) {
+            console.error("Erreur API backend:", data.error)
+            showNotification('error', "Erreur");
+            return [];
+        }
+
+        return data
+
+    } catch (error) {
+        console.error("Une erreur réseau est survenue:", error);
+        showNotification('error', "Erreur");
+        return []
+    }
+}
+
 function getRateLabel(rate) {
     if (rate === 1) return "Aimee";
     if (rate === -1) return "Pas aimee";
@@ -114,7 +142,8 @@ async function saveViewedRate(showId, rate) {
     return data;
 }
 
-async function buildModalMovie(idMovie) {
+async function buildModalMovie(idMovie, idMovieOnClose) {
+    // Le parametre idMovieOnClose permet de rouvrir une modal pour l'id cible, exemple je clique sur un movie du réalisateur, je ferme la modal, je veux revenir sur la série initiale
     // Affiche la popup d'un film pour afficher ces informations
 
     const popupViewMovie = document.getElementById('popupViewMovie');
@@ -122,17 +151,26 @@ async function buildModalMovie(idMovie) {
     const closeBtn = popupViewMovie.querySelector('.popup__content__close');
     closeBtn.addEventListener('click', (e) => {
         popupViewMovie.classList.remove('active')
+        if (idMovieOnClose) {
+            buildModalMovie(idMovieOnClose)
+        }
         return
     });
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             popupViewMovie.classList.remove('active');
+            if (idMovieOnClose) {
+                buildModalMovie(idMovieOnClose)
+            }
             return
         }
     });
     popupViewMovie.addEventListener('click', (e) => {
         if (e.target === popupViewMovie) {
             popupViewMovie.classList.remove('active');
+            if (idMovieOnClose) {   
+                buildModalMovie(idMovieOnClose)
+            }
             return
         }
     });
@@ -205,7 +243,7 @@ async function buildModalMovie(idMovie) {
     }
     // TODO : rendre plus beau l'affichage des disponible tv_network et streaming avec logo et url si possible des plateformes
 
-    const actionContainer = createElement("div", infoSerieContainer__texte, { id: "popupViewMovie__actions" });
+    const actionContainer = createElement("div", infoSerieContainer__texte, { id: "popupViewMovie__actions", class: "internContainer" });
     const statusContainer = createElement("div", actionContainer, { class: "popupViewMovie__statusList" });
     const watchlistActionContainer = createElement("div", actionContainer, { class: "popupViewMovie__actionGroup" });
     const viewedActionContainer = createElement("div", actionContainer, { class: "popupViewMovie__actionGroup" });
@@ -292,10 +330,9 @@ async function buildModalMovie(idMovie) {
         }
     });
 
-    // TODO : ajouter film proche. Faire une demande à Gemini
-
-
-    const playerContainer = createElement("div", content, { id: "popupViewMovie__player"})
+    // Player CONTAINER
+    const playerContainer = createElement("div", content, { id: "popupViewMovie__player", class:"internContainer"})
+    createElement("h4", playerContainer, { text: "Voir la série"})
     const video = createElement("video", playerContainer, { 
         id: "popupViewMovie__player__video", text: "Votre navigateur ne prend pas en charge la lecture video HTML5.",
         attributes: { controls: null, poster:  basicInfo.image}
@@ -313,7 +350,27 @@ async function buildModalMovie(idMovie) {
         console.error("ca marche pas, change de navigateur");
         showNotification('error', 'Erreur : veuillez-changer de navigateur.');
     }
-    
+
+    // Film du meme realisateur container
+    const dataRealisateur = await getRealisateurSerie(idMovie)
+    if (dataRealisateur.shows.length > 0) {
+        const popupViewMovie__realisateur = document.querySelectorAll('.popupViewMovie__realisateur')
+        popupViewMovie__realisateur.forEach(el => {
+            el.remove()
+        });
+        const realisateurContainer = createElement("div", content, { id: "popupViewMovie__realisateur", class:["internContainer", "popupViewMovie__realisateur"]})
+        createElement("h4", realisateurContainer, { text: "Série du même réalisateur"})
+        const realisateurContainer_content = createElement("div", realisateurContainer)
+        console.log(dataRealisateur);
+        dataRealisateur.shows.forEach(element => {
+            const cardReal = createElement("div", realisateurContainer_content, {class: "card", attributes:{"title":"Afficher info série"}})
+            createElement("img", cardReal, {attributes: {src: element.image}})
+            createElement("p", cardReal, {text: element.name})
+            cardReal.addEventListener('click', (e) => {
+                buildModalMovie(element.id, idMovie)
+            });
+        });
+    }
 }
 
 
