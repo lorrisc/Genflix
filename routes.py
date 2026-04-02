@@ -693,7 +693,6 @@ def get5shows():
         "shows": shows
     }, 200
 
-
 def ask_gemini(message, history):
     API_KEY = os.getenv("API_KEY")
     client = genai.Client(api_key=API_KEY)
@@ -702,6 +701,7 @@ def ask_gemini(message, history):
         "Tu es un assistant expert en séries TV. "
         "Tu aides l'utilisateur à découvrir, comparer et choisir des séries. "
         "Réponds toujours en français."
+        "Sois concis et répond de manière courte."
     )
 
     chat_session = client.chats.create(
@@ -715,29 +715,30 @@ def ask_gemini(message, history):
     response = chat_session.send_message(message)
     return response.text
 
-
 @api.route("/api/chat", methods=["POST"])
-# @login_required
 def chat():
     data = request.get_json() or {}
     message = data.get("message", "").strip()
-    history = data.get("history", [])  
 
     if not message:
         return {"error": "Message vide"}, 400
 
+    history = session.get("chat_history", [])
+
     try:
         reply = ask_gemini(message, history)
 
-        updated_history = history + [
-            {"role": "user", "parts": [{"text": message}]},
-            {"role": "model", "parts": [{"text": reply}]}
-        ]
+        history.append({"role": "user", "parts": [{"text": message}]})
+        history.append({"role": "model", "parts": [{"text": reply}]})
+        
+        session["chat_history"] = history
+        session.modified = True
+
+        print("History : ", history)
 
         return {
             "status": "success",
-            "reply": reply,
-            "history": updated_history
+            "reply": reply
         }, 200
 
     except Exception as e:
