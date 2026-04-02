@@ -31,5 +31,9 @@ document.addEventListener("DOMContentLoaded", () => {
         slider.addEventListener('scroll', updateButtons);
         // État initial (bouton gauche caché au départ)
         updateButtons();
+
+        sliderContainer.addEventListener('mouseenter', () => {
+            updateButtons();
+        });
     });
 });

@@ -655,7 +655,10 @@ def fetch_director_shows(show_id):
         director = next((member for member in crew_data if member.get("type") == "Executive Producer"), None)
         
         if not director:
-            return []
+            return {
+                "director_name": None,
+                "other_shows": []
+            }
 
         person_id = director["person"]["id"]
         director_name = director["person"]["name"]
@@ -682,13 +685,16 @@ def fetch_director_shows(show_id):
         }
     except Exception as e:
         print(f"Erreur TVmaze Director: {e}")
-        return []
+        return {
+            "director_name": None,
+            "other_shows": []
+        }
 
 
 
-@api.route("/api/get5shows", methods=["GET"])
+@api.route("/api/get_5_dir_shows", methods=["GET"])
 @login_required
-def get5shows():
+def get5dirshows():
     show_id = request.args.get("show_id", "")
     response = fetch_director_shows(show_id)
     all_shows = response["other_shows"]

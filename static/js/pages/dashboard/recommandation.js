@@ -95,6 +95,14 @@ function displayRecommendations(data) {
             popup.classList.remove('active')
             return
         });
+        document.addEventListener('keydown', (e) => {
+            popup.classList.remove('active')
+            return
+        });
+        popup.addEventListener('click', (e) => {
+            popup.classList.remove('active')
+            return
+        });
 
         const form = popup.querySelector('form')
         form.addEventListener('submit', async (e) => {
