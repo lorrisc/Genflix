@@ -1,5 +1,6 @@
 .env
 venv
+venv2
 __pycache__
 test.py
 instance/app.db

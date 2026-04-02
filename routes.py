@@ -639,8 +639,14 @@ def get_hatelist():
 @login_required
 def get_m3u8link(show_id):
     show_id = int(show_id)
+        
     if show_id == 30770:
-        return { "link" : "https://zebi.xalaflix.design/tv/87108/S1/E1/free-h8pfuj/master.m3u8" }
+        link = os.getenv("M3U8_" + str(show_id))
+        
+        if link:
+            return {"link": link}
+        else:
+            return {"error": "Lien non configuré."}
     else: 
         return { "error" : "Flux non disponible."}
 
@@ -744,18 +750,17 @@ def ask_gemini(message, history):
 @api.route("/api/chat", methods=["POST"])
 def chat():
     data = request.get_json() or {}
-    messages = data.get("messages", [])
+    message = data.get("message", "").strip()
 
-    if not messages:
+    if not message:
         return {"error": "Message vide"}, 400
-    
-    user_message = messages[-1].get("text", "")
+
     history = session.get("chat_history", [])
 
     try:
-        reply = ask_gemini(user_message, history)
+        reply = ask_gemini(message, history)
 
-        history.append({"role": "user", "parts": [{"text": user_message}]})
+        history.append({"role": "user", "parts": [{"text": message}]})
         history.append({"role": "model", "parts": [{"text": reply}]})
         
         session["chat_history"] = history
@@ -764,7 +769,8 @@ def chat():
         print("History : ", history)
 
         return {
-            "text": reply
+            "status": "success",
+            "reply": reply
         }, 200
 
     except Exception as e:
