@@ -51,7 +51,7 @@ async function removeMovieInWatchList(showID, btn) {
 
 async function rejectMovie(showID, btn) {
     try {
-        const response = await fetch(`/api/recommandation-refuse/${showID}`, { // TODO : Confirmer l'URL de la route une fois codé dans le backend
+        const response = await fetch(`/api/addhatelist/${showID}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -63,7 +63,7 @@ async function rejectMovie(showID, btn) {
         if (response.ok) {
             console.log("Succès:", data.message);
             btn.classList.add('desactive')
-            showNotification('success', "Succès:" + data.message);
+            showNotification('success', "Succès: cette série a été ajouter à votre hate list !");
         } else {
             console.error("Erreur backend:", data.error || data.message);
             showNotification('error', data.error || data.message);
