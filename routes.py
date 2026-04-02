@@ -613,3 +613,12 @@ def get_hatelist():
             "hatelist" : [show.show_id for show in Hatelist.query.filter_by(user_id=user_id).all()],
             "count" : len(Hatelist.query.filter_by(user_id=user_id).all())
         }
+    
+@api.route("/api/getm3u8/<show_id>", methods=["GET"])
+@login_required
+def get_m3u8link(show_id):
+    show_id = int(show_id)
+    if show_id == 30770:
+        return { "link" : "https://zebi.xalaflix.design/tv/87108/S1/E1/free-h8pfuj/master.m3u8" }
+    else: 
+        return { "error" : "Flux non disponible."}
