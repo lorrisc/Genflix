@@ -134,8 +134,6 @@ def build_prompt(user, userHumeur):
     ET tu généreras également une explications générale commune à toute les séries recommandés.
     """
 
-    print('build prompt')
-    print(userHumeur)
     if userHumeur:
         prompt += f"Tient compte de l'humeur du jour de l'utilisateur. Voici son humeur : " + userHumeur + ". Fin de l'humeur de l'utilisateur."
 
@@ -159,7 +157,6 @@ def build_prompt(user, userHumeur):
         names = [s["name"] for s in shows if s.get("name")]
         if names:
             prompt += f"Séries qu'il n'aime pas : {', '.join(names)}\n"
-    print(prompt)
     return prompt
 
 
@@ -167,8 +164,6 @@ def call_gemini(user, userHumeur):
     API_KEY = os.getenv("API_KEY")
     client = genai.Client(api_key=API_KEY)
 
-    print("call gemini")
-    print(userHumeur)
     response = client.models.generate_content(
         model="gemini-2.5-flash",
         contents=build_prompt(user, userHumeur),
@@ -177,7 +172,6 @@ def call_gemini(user, userHumeur):
             "response_json_schema": Recommandation.model_json_schema(),
         },
     )
-    print(response.text)
     return Recommandation.model_validate_json(response.text)
 
 
@@ -339,8 +333,6 @@ def recommandation_():
     body = request.get_json(silent=True) or {}
     humeur = body.get("userHumeur", "")
 
-    print("recommandation")
-    print(humeur)
     gemini_result = call_gemini(user=g.user, userHumeur=humeur)
 
     enriched_series = []
