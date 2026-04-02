@@ -10,6 +10,7 @@ from extensions import db
 from models import User, Viewed, Watchlist, Hatelist
 
 from google import genai
+from google.genai import types
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 from typing import List, Optional
@@ -717,3 +718,55 @@ def get5dirshows():
         "director_name" : director_name,
         "shows": shows
     }, 200
+
+def ask_gemini(message, history):
+    API_KEY = os.getenv("API_KEY")
+    client = genai.Client(api_key=API_KEY)
+    
+    system_instruction = (
+        "Tu es un assistant expert en séries TV. "
+        "Tu aides l'utilisateur à découvrir, comparer et choisir des séries. "
+        "Réponds toujours en français."
+        "Sois concis et répond de manière courte."
+    )
+
+    chat_session = client.chats.create(
+        model="gemini-2.5-flash", 
+        config=types.GenerateContentConfig(
+            system_instruction=system_instruction
+        ),
+        history=history
+    )
+
+    response = chat_session.send_message(message)
+    return response.text
+
+@api.route("/api/chat", methods=["POST"])
+def chat():
+    data = request.get_json() or {}
+    message = data.get("message", "").strip()
+
+    if not message:
+        return {"error": "Message vide"}, 400
+
+    history = session.get("chat_history", [])
+
+    try:
+        reply = ask_gemini(message, history)
+
+        history.append({"role": "user", "parts": [{"text": message}]})
+        history.append({"role": "model", "parts": [{"text": reply}]})
+        
+        session["chat_history"] = history
+        session.modified = True
+
+        print("History : ", history)
+
+        return {
+            "status": "success",
+            "reply": reply
+        }, 200
+
+    except Exception as e:
+        print(f"Erreur Chatbot Gemini: {e}")
+        return {"error": "Impossible de contacter l'IA"}, 500
