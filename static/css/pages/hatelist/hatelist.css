@@ -74,6 +74,7 @@
     cursor: pointer;
     background: var(--color-red-soft);
     color: var(--color-main-text);
+    transition: background var(--transition-second) var(--transition-type);
 }
 
 .hatelistCard__remove:hover,
