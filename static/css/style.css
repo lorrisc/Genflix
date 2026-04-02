@@ -212,6 +212,7 @@ main > section {
     font-weight: var(--text-bold);
     text-decoration: none;
     box-sizing: border-box;
+    cursor: pointer;
 }
 .main-btn {
     background: var(--color-yellow);

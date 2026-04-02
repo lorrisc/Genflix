@@ -116,17 +116,26 @@ def fetch_show_by_name(name):
         return None
 
 
+class Serie(BaseModel):
+    name: str = Field(description="Nom de la série recommandée")
+    raison: str = Field(description="Explication de 2 ou 3 phrases pourquoi cette série correspond aux goûts de l'utilisateur")
+    raison_mot_cles: List[str] = Field(description="2 mots clés résumant la recommandation")
+
 class Recommandation(BaseModel):
-    films: List[str] = Field(description="Liste de films recommandé selon les données de l'utilisateur")
-    series: List[str] = Field(description="Liste de séries recommandé selon les données de l'utilisateur")
+    series: List[Serie] = Field(description="Liste de 10 séries recommandées selon les données de l'utilisateur")
     explanations : str = Field(description="Explications détaillées des recommandations faites à l'utilisateur")
 
-def build_prompt(user):
+def build_prompt(user, userHumeur):
     prompt = """
-    Tu es un expert en recommandation de films et séries. En te basant sur les données suivantes de l'utilisateur, recommande lui 5 films et 5 séries qu'il pourrait aimer.
-    Tu ne recommanderas pas les films présent dans la liste des films/séries déjà vus par l'utilisateur, ni ceux présent dans sa liste de films/séries qu'il n'aime pas.
+    Tu es un expert en recommandation séries. En te basant sur les données suivantes de l'utilisateur, recommande lui 10 séries qu'il pourrait aimer.
+    Tu ne recommanderas pas les série présent dans la liste des séries déjà vus par l'utilisateur, ni ceux présent dans sa liste de séries qu'il n'aime pas.
     De plus tu genereras pour chaque recommandation une courte explication de 2-3 phrases sur pourquoi cette recommandation correspond aux goûts de l'utilisateur.
+    Tu genereras également uen version raccourci de cette explication avec 2 mots clés pour chaque série.
+    ET tu généreras également une explications générale commune à toute les séries recommandés.
     """
+
+    if userHumeur:
+        prompt += f"Tient compte de l'humeur du jour de l'utilisateur. Voici son humeur : " + userHumeur + ". Fin de l'humeur de l'utilisateur."
 
     if user.viewed:
         shows = [fetch_show_by_id(v.show_id) for v in user.viewed]
@@ -136,10 +145,10 @@ def build_prompt(user):
 
         names = [s["name"] for s in shows if s.get("name")]
         if names:
-            prompt += f"Séries et films déjà vus par l'utilisateur : {', '.join(names)}\n"
+            prompt += f"Séries déjà vus par l'utilisateur : {', '.join(names)}\n"
         
         if genre:
-            prompt += f"Genres des séries et films déjà vus : {', '.join(genre)}\n"
+            prompt += f"Genres des séries déjà vus : {', '.join(genre)}\n"
 
     if user.hatelist:
         shows = [fetch_show_by_id(h.show_id) for h in user.hatelist]
@@ -147,18 +156,17 @@ def build_prompt(user):
 
         names = [s["name"] for s in shows if s.get("name")]
         if names:
-            prompt += f"Séries et films qu'il n'aime pas : {', '.join(names)}\n"
-
+            prompt += f"Séries qu'il n'aime pas : {', '.join(names)}\n"
     return prompt
 
 
-def call_gemini(user):
+def call_gemini(user, userHumeur):
     API_KEY = os.getenv("API_KEY")
     client = genai.Client(api_key=API_KEY)
 
     response = client.models.generate_content(
         model="gemini-2.5-flash",
-        contents=build_prompt(user),
+        contents=build_prompt(user, userHumeur),
         config={
             "response_mime_type": "application/json",
             "response_json_schema": Recommandation.model_json_schema(),
@@ -321,22 +329,25 @@ def account_upload_photo():
 def recommandation_():
     # Manage la création de recommandation pour l'utilisateur
     # Demande à gemini puis récupérer les infos précise via tvmaze
-    gemini_result = call_gemini(user=g.user)
+
+    body = request.get_json(silent=True) or {}
+    humeur = body.get("userHumeur", "")
+
+    gemini_result = call_gemini(user=g.user, userHumeur=humeur)
 
     enriched_series = []
-    for name in gemini_result.series:
-        show = fetch_show_by_name(name)
+    for serie in gemini_result.series:
+        show = fetch_show_by_name(serie.name)
         if show:
             enriched_series.append({
                 "id": show["id"],
                 "name": show["name"],
                 "image": show["image"],
+                "explanation": serie.raison,
+                "explanation_mots_cle": serie.raison_mot_cles
             })
 
-    print(gemini_result.films)
-    print(enriched_series)
     return {
-        "films": gemini_result.films,
         "series": enriched_series,
         "explanations": gemini_result.explanations,
     }
