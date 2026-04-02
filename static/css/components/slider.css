@@ -20,8 +20,8 @@ main > section:has(.slider) {
     overflow-x: auto;
     scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
-    padding-left: var(--main-padding);
-    scroll-padding-left: var(--main-padding);
+    padding-left: 75px;
+    scroll-padding-left: 75px;
     scrollbar-width: none;
     -ms-overflow-style: none;
 }
