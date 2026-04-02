@@ -146,7 +146,8 @@ function displayRecommendations(data) {
             createElement("img", card, { attributes: { "src": show.image, "alt": "Affiche de " + show.name } });
             createElement("p", card, { class: "cardFilm__titre", text: show.name });
             const containerMotCles = createElement("div", card, { class: "cardFilm__motscle"})
-            show.explanation_mots_cle.forEach(element => {
+            const motsCles = Array.isArray(show.explanation_mots_cle) ? show.explanation_mots_cle : [];
+            motsCles.forEach(element => {
                 createElement("div", containerMotCles, { class: 'bulle', text: element})
             });
             const containerBtns = createElement("div", cardContainer, { class: "recommandationContent__carsouselContainer__containerBtns"})
