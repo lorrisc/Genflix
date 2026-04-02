@@ -409,7 +409,16 @@ def get_show_by_id(show_id):
     if show is None:
         return {"error": "Show non trouvé"}, 404
 
-    return {"show": show}
+    watchlist_item = Watchlist.query.filter_by(user_id=g.user.id, show_id=show_id).first()
+    viewed_item = Viewed.query.filter_by(user_id=g.user.id, show_id=show_id).first()
+
+    # Enrichit la réponse avec l'état utilisateur pour la popup (watchlist / déjà vu / note)
+    show_with_user_state = dict(show)
+    show_with_user_state["is_in_watchlist"] = watchlist_item is not None
+    show_with_user_state["is_viewed"] = viewed_item is not None
+    show_with_user_state["user_rate"] = viewed_item.rate if viewed_item else None
+
+    return {"show": show_with_user_state}
 
 
 @api.route("/api/network/<int:show_id>", methods=["GET"])
